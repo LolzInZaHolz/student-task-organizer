@@ -91,6 +91,37 @@ def test_ids_are_not_reused_after_a_middle_course_is_removed(client):
     assert len({course.id for course in courses_db}) == 3
 
 
+def test_delete_empty_course_returns_204(client):
+    created = add_course(client, name="Algebra").json()
+    response = client.delete(f"/api/courses/{created['id']}")
+    assert response.status_code == 204
+    assert len(courses_db) == 0
+
+
+def test_delete_course_with_task_returns_409(client):
+    course = add_course(client, name="Biology").json()
+    client.post(
+        "/api/tasks",
+        json={
+            "course_id": course["id"],
+            "title": "Lab report",
+            "type": "assignment",
+            "due_date": "2026-12-15",
+            "effort_hours": 2.0,
+        },
+    )
+    response = client.delete(f"/api/courses/{course['id']}")
+    assert response.status_code == 409
+    data = response.json()
+    assert "has tasks" in data["detail"].lower()
+    assert len(courses_db) == 1
+
+
+def test_delete_missing_course_returns_404(client):
+    response = client.delete("/api/courses/999")
+    assert response.status_code == 404
+
+
 def test_index_serves_the_ui(client):
     response = client.get("/")
     assert response.status_code == 200
