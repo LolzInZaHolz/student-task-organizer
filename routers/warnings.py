@@ -1,6 +1,7 @@
 from datetime import date, timedelta
+from typing import Literal, Optional
 
-from fastapi import APIRouter
+from fastapi import APIRouter, Query
 from pydantic import BaseModel
 
 from models import Task, TaskType
@@ -106,7 +107,11 @@ def _overloads() -> list[Warning]:
 
 
 @router.get("", response_model=WarningList)
-def get_warnings() -> WarningList:
+def get_warnings(
+    type: Optional[Literal["exam_clash", "overload"]] = Query(default=None),
+) -> WarningList:
     warnings = _exam_clashes() + _overloads()
+    if type is not None:
+        warnings = [warning for warning in warnings if warning.type == type]
     warnings.sort(key=lambda warning: (warning.date, warning.type))
     return WarningList(warnings=warnings)
