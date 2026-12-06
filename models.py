@@ -62,3 +62,24 @@ class TaskCreate(BaseModel):
 
 class Task(TaskCreate):
     id: int
+
+
+class TaskUpdate(BaseModel):
+    """Fields a client may change on an existing task."""
+
+    course_id: Optional[int] = Field(default=None, gt=0)
+    title: Optional[str] = Field(default=None, max_length=200)
+    type: Optional[TaskType] = None
+    due_date: Optional[date] = None
+    effort_hours: Optional[float] = Field(default=None, gt=0, le=100)
+    completed: Optional[bool] = None
+
+    @field_validator("title")
+    @classmethod
+    def strip_title(cls, value: Optional[str]) -> Optional[str]:
+        if value is None:
+            return None
+        value = value.strip()
+        if not value:
+            raise ValueError("Task title cannot be empty")
+        return value

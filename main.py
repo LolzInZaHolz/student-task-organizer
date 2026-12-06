@@ -10,8 +10,8 @@ BASE_DIR = Path(__file__).resolve().parent
 
 app = FastAPI(
     title="Student Task Organizer API",
-    version="0.1.0",
-    description="Walking skeleton for the student task organizer.",
+    version="1.0.0",
+    description="Plan courses, tasks and the week ahead, with deadline warnings.",
 )
 
 app.mount("/static", StaticFiles(directory=BASE_DIR / "static"), name="static")
@@ -24,6 +24,12 @@ app.include_router(warnings.router)
 
 def _page(name: str) -> FileResponse:
     return FileResponse(BASE_DIR / "static" / f"{name}.html")
+
+
+@app.get("/api/health", tags=["health"])
+def health() -> dict[str, str]:
+    """Health check used by the deployment platform."""
+    return {"status": "ok"}
 
 
 @app.get("/", include_in_schema=False, response_class=FileResponse)

@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Tasks · Student Task Organizer</title>
+  <title>Tasks &middot; Student Task Organizer</title>
   <link rel="stylesheet" href="/static/style.css">
 </head>
 <body>
@@ -17,12 +17,238 @@
 
     <header>
       <h1>Tasks</h1>
-      <p>Story 2.1 &middot; add an assignment with a due date and estimated effort.</p>
+      <p>Add an assignment or exam with a due date and an effort estimate.</p>
     </header>
 
     <section class="card">
-      <p class="empty">Member 2: build the form and the task list here.</p>
+      <h2>Add a task</h2>
+      <form id="task-form">
+        <div>
+          <label for="course">Course</label>
+          <select id="course" name="course" required></select>
+        </div>
+        <div>
+          <label for="title">Title</label>
+          <input id="title" name="title" type="text" placeholder="Database coursework" maxlength="200" required>
+        </div>
+        <div>
+          <label for="type">Type</label>
+          <select id="type" name="type">
+            <option value="assignment">Assignment</option>
+            <option value="exam">Exam</option>
+          </select>
+        </div>
+        <div>
+          <label for="due_date">Due date</label>
+          <input id="due_date" name="due_date" type="date" required>
+        </div>
+        <div>
+          <label for="effort_hours">Effort (h)</label>
+          <input id="effort_hours" name="effort_hours" type="number" min="0.5" max="100" step="0.5" value="2" required>
+        </div>
+        <button type="submit">Add</button>
+      </form>
+      <p class="error" id="error" role="alert"></p>
+    </section>
+
+    <section class="card">
+      <h2>Filters</h2>
+      <div class="filters">
+        <select id="filter-course">
+          <option value="">All courses</option>
+        </select>
+        <select id="filter-type">
+          <option value="">All types</option>
+          <option value="assignment">Assignments</option>
+          <option value="exam">Exams</option>
+        </select>
+        <select id="filter-completed">
+          <option value="">All statuses</option>
+          <option value="false">Open</option>
+          <option value="true">Completed</option>
+        </select>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>My tasks (<span id="count">0</span>)</h2>
+      <ul id="task-list"></ul>
+      <p class="empty" id="empty" hidden>No tasks match. Add one above.</p>
     </section>
   </main>
+
+  <script>
+    const form = document.querySelector("#task-form");
+    const courseSelect = document.querySelector("#course");
+    const titleInput = document.querySelector("#title");
+    const typeSelect = document.querySelector("#type");
+    const dueInput = document.querySelector("#due_date");
+    const effortInput = document.querySelector("#effort_hours");
+    const list = document.querySelector("#task-list");
+    const empty = document.querySelector("#empty");
+    const count = document.querySelector("#count");
+    const error = document.querySelector("#error");
+    const filterCourse = document.querySelector("#filter-course");
+    const filterType = document.querySelector("#filter-type");
+    const filterCompleted = document.querySelector("#filter-completed");
+
+    const courses = new Map();
+
+    function showError(message) {
+      error.textContent = message;
+    }
+
+    function formatDetail(body) {
+      const detail = body.detail;
+      if (Array.isArray(detail)) {
+        return detail.map((entry) => entry.msg).join(" ");
+      }
+      return detail || "Something went wrong.";
+    }
+
+    function render(tasks) {
+      list.replaceChildren();
+      count.textContent = tasks.length;
+      empty.hidden = tasks.length > 0;
+
+      for (const task of tasks) {
+        const item = document.createElement("li");
+        item.className = task.completed ? "done" : "";
+
+        const checkbox = document.createElement("input");
+        checkbox.type = "checkbox";
+        checkbox.checked = task.completed;
+        checkbox.title = "Mark complete";
+        checkbox.addEventListener("change", () => toggle(task, checkbox.checked));
+        item.append(checkbox);
+
+        const main = document.createElement("div");
+        main.className = "task-main";
+
+        const title = document.createElement("span");
+        title.className = "name";
+        title.textContent = task.title;
+        main.append(title);
+
+        const course = courses.get(task.course_id);
+        const meta = document.createElement("span");
+        meta.className = "meta";
+        meta.textContent = [
+          course ? course.name : `Course #${task.course_id}`,
+          task.type,
+          `due ${task.due_date}`,
+          `${task.effort_hours}h`,
+        ].join(" \u00b7 ");
+        main.append(meta);
+
+        item.append(main);
+
+        const remove = document.createElement("button");
+        remove.className = "link";
+        remove.type = "button";
+        remove.textContent = "Delete";
+        remove.addEventListener("click", () => removeTask(task));
+        item.append(remove);
+
+        list.append(item);
+      }
+    }
+
+    function query() {
+      const params = new URLSearchParams();
+      if (filterCourse.value) params.set("course_id", filterCourse.value);
+      if (filterType.value) params.set("type", filterType.value);
+      if (filterCompleted.value) params.set("completed", filterCompleted.value);
+      const suffix = params.toString();
+      return suffix ? `?${suffix}` : "";
+    }
+
+    async function loadTasks() {
+      const response = await fetch(`/api/tasks${query()}`);
+      if (!response.ok) {
+        showError("Could not load tasks.");
+        return;
+      }
+      render(await response.json());
+    }
+
+    async function loadCourses() {
+      const response = await fetch("/api/courses");
+      if (!response.ok) return;
+
+      const data = await response.json();
+      for (const course of data) courses.set(course.id, course);
+
+      courseSelect.replaceChildren();
+      filterCourse.replaceChildren(new Option("All courses", ""));
+      for (const course of data) {
+        courseSelect.append(new Option(course.name, course.id));
+        filterCourse.append(new Option(course.name, course.id));
+      }
+      courseSelect.disabled = data.length === 0;
+    }
+
+    async function toggle(task, completed) {
+      const response = await fetch(`/api/tasks/${task.id}`, {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ completed }),
+      });
+      if (!response.ok) {
+        showError("Could not update the task.");
+      }
+      await loadTasks();
+    }
+
+    async function removeTask(task) {
+      const response = await fetch(`/api/tasks/${task.id}`, { method: "DELETE" });
+      if (!response.ok) {
+        showError("Could not delete the task.");
+      }
+      await loadTasks();
+    }
+
+    form.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      showError("");
+
+      if (!courseSelect.value) {
+        showError("Create a course first.");
+        return;
+      }
+
+      const payload = {
+        course_id: Number(courseSelect.value),
+        title: titleInput.value,
+        type: typeSelect.value,
+        due_date: dueInput.value,
+        effort_hours: Number(effortInput.value),
+      };
+
+      const response = await fetch("/api/tasks", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload),
+      });
+
+      if (!response.ok) {
+        showError(formatDetail(await response.json().catch(() => ({}))));
+        return;
+      }
+
+      titleInput.value = "";
+      titleInput.focus();
+      await loadTasks();
+    });
+
+    for (const filter of [filterCourse, filterType, filterCompleted]) {
+      filter.addEventListener("change", loadTasks);
+    }
+
+    (async () => {
+      await loadCourses();
+      await loadTasks();
+    })();
+  </script>
 </body>
 </html>
