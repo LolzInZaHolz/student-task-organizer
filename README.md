@@ -1,20 +1,21 @@
 # Student Task Organizer
 
-A student planner built as a course project: register your courses, add assignments and
-exams with due dates and estimated effort, then see the week ahead and get warned when
-your workload is unrealistic.
+A student planner built as a course project: register your courses, add
+assignments and exams with due dates and estimated effort, see the week ahead,
+and get warned when your workload is unrealistic.
 
-The repository is currently at the **Sprint 1 walking skeleton** stage: the thinnest
-end-to-end slice (browser &rarr; API &rarr; store) plus a CI pipeline that lints and tests
-every pull request.
+All four MVP epics work end to end in the browser and against the API. The app
+is designed for a public deployment (see [Deployment](#deployment)) and is
+released as **v1.0**.
 
 ## What works today
 
-- Add a course, with an optional hex colour
-- List all registered courses
-- Fetch a single course
-- A minimal web page for adding and listing courses
-- pytest suite and flake8, both enforced by GitHub Actions
+- **Courses:** add, list and fetch a course, with an optional `#RRGGBB` colour.
+- **Tasks:** create, list, filter, edit, complete and delete assignments/exams.
+- **Week view:** a Monday-to-Sunday grid with per-day and weekly effort totals.
+- **Warnings:** exam clashes and deadline overloads, excluding completed work.
+- **Pages:** `/` courses, `/tasks`, `/week`, `/warnings`, all talking to the API.
+- **Quality gates:** flake8, 60 tests, 10 Gherkin scenarios and 80%+ coverage in CI.
 
 ## Quick start
 
@@ -29,24 +30,36 @@ uvicorn main:app --reload
 
 - Web UI: <http://127.0.0.1:8000>
 - Interactive API docs: <http://127.0.0.1:8000/docs>
+- Health check: <http://127.0.0.1:8000/api/health>
 
-## Tests and lint
+## Tests, coverage and lint
 
 ```powershell
-pytest -q
-flake8 .
+pytest -q        # runs unit tests + Gherkin and enforces 80% coverage
+flake8 .         # style gate
 ```
 
-Both commands must pass before a pull request is merged.
+`pytest.ini` adds `--cov-fail-under=80`; `.coveragerc` measures application
+code only (tests, virtual environments and lab folders are omitted). The
+Gherkin features live in `features/` and are wired up by `test_bdd.py`.
 
 ## API
 
-| Method | Path                | Purpose              | Responses                          |
-| ------ | ------------------- | -------------------- | ---------------------------------- |
-| GET    | `/`                 | Sprint 1 web page    | 200                                |
-| POST   | `/api/courses`      | Register a course    | 201 · 400 · 409 · 422              |
-| GET    | `/api/courses`      | List courses         | 200                                |
-| GET    | `/api/courses/{id}` | Fetch one course     | 200 · 404                          |
+| Method | Path                      | Purpose                       | Responses             |
+| ------ | ------------------------- | ----------------------------- | --------------------- |
+| GET    | `/api/health`             | Deployment health check       | 200                   |
+| POST   | `/api/courses`            | Register a course             | 201 · 400 · 409 · 422 |
+| GET    | `/api/courses`            | List courses                  | 200                   |
+| GET    | `/api/courses/{id}`       | Fetch one course              | 200 · 404             |
+| POST   | `/api/tasks`              | Create a task                 | 201 · 404 · 422       |
+| GET    | `/api/tasks`              | List/filter tasks             | 200                   |
+| GET    | `/api/tasks/{id}`         | Fetch one task                | 200 · 404             |
+| PATCH  | `/api/tasks/{id}`         | Edit or complete a task       | 200 · 404 · 422       |
+| DELETE | `/api/tasks/{id}`         | Delete a task                 | 204 · 404             |
+| GET    | `/api/calendar/week`      | Week view (`?start=YYYY-MM-DD`) | 200 · 422           |
+| GET    | `/api/warnings`           | Exam clashes and overloads    | 200                   |
+
+Task filters: `?course_id=`, `?type=assignment|exam`, `?completed=true|false`.
 
 ### Course contract
 
@@ -59,16 +72,12 @@ Both commands must pass before a pull request is merged.
 }
 ```
 
-- `name` is required, trimmed, and must be unique (case-insensitive). Empty names return
-  `400`; duplicates return `409`.
+- `name` is required, trimmed, and unique (case-insensitive); duplicates return `409`.
 - `code` is optional; blank strings are stored as `null`.
 - `color` is optional and must be a six-digit hex value such as `#2563EB`.
-- `id` is generated from the highest existing id, so deleting a course never causes a
-  later course to reuse an id.
+- `id` is generated from the highest existing id, so ids are never reused.
 
-### Shared contract for the task stories
-
-Members 2, 3 and 4 can build against this now, before the endpoint exists:
+### Task contract
 
 ```json
 {
@@ -82,83 +91,121 @@ Members 2, 3 and 4 can build against this now, before the endpoint exists:
 }
 ```
 
-`type` is `"assignment"` or `"exam"`; `due_date` is ISO `YYYY-MM-DD`.
+`type` is `"assignment"` or `"exam"`; `due_date` is ISO `YYYY-MM-DD`;
+`effort_hours` must be greater than 0 and at most 100.
 
 ## Project structure
 
 ```text
 .
-├── .github/workflows/ci.yml   # lint + test on every push and pull request
+├── .github/workflows/ci.yml   # lint, Gherkin count and coverage on every PR
+├── .coveragerc                # coverage scope and 80% gate
 ├── .flake8                    # linter configuration
-├── .gitignore
 ├── main.py                    # app setup, router wiring, page routes
 ├── models.py                  # Pydantic models shared by every feature
-├── store.py                   # in-memory lists (SQLite in Sprint 2)
+├── store.py                   # in-memory lists (the seam for a database)
 ├── conftest.py                # shared pytest fixtures
 ├── routers/
 │   ├── courses.py             # EPIC-01 - Member 1
-│   ├── tasks.py               # EPIC-02 - Member 2
+│   ├── tasks.py               # EPIC-02 - Members 2 and 5
 │   ├── calendar.py            # EPIC-03 - Member 3
 │   └── warnings.py            # EPIC-04 - Member 4
+├── features/                  # Gherkin scenarios (pytest-bdd)
+├── test_bdd.py                # step definitions for the features
 ├── test_courses.py            # course tests
-├── test_pages.py              # page smoke tests
-├── requirements.txt           # pinned dependencies (CI uses the same file)
-├── static/
-│   ├── style.css              # shared styles
-│   ├── index.html             # courses
-│   ├── tasks.html             # tasks (Member 2)
-│   ├── week.html              # week view (Member 3)
-│   └── warnings.html          # warnings (Member 4)
-└── README.md
+├── test_tasks.py              # task tests
+├── test_calendar.py           # week view tests
+├── test_warnings.py           # warning rule tests
+├── test_pages.py              # page and health smoke tests
+├── static/                    # shared CSS and one page per epic
+├── docs/                      # process artefacts (see below)
+├── render.yaml                # Render deployment blueprint
+├── Procfile                   # generic process definition
+└── requirements.txt           # pinned dependencies (CI uses the same file)
 ```
 
 ## Branching and CI
 
 | Branch            | Purpose                                            |
 | ----------------- | -------------------------------------------------- |
-| `main`            | Always demoable; merged from `dev` at a review     |
+| `main`            | Always demoable; merged from `dev` at a release    |
 | `dev`             | Integration branch; all feature PRs land here      |
 | `feature/<story>` | One story per branch, deleted after merge          |
 
 1. Branch from `dev`.
 2. Commit in small steps.
 3. Push and open a pull request into `dev`.
-4. GitHub Actions runs flake8 and pytest; the `lint-and-test` check must be green.
+4. GitHub Actions runs flake8, the Gherkin count and `pytest` with coverage;
+   the `lint-and-test` check must be green.
 5. One teammate reviews, then the PR is squash-merged.
 6. At the end of the sprint, `dev` is merged into `main`.
 
-Branch protection on `main` and `dev` requires the `lint-and-test` check, so a red build
-cannot be merged. The per-member Sprint 1 runbook is in
+Branch protection on `main` and `dev` requires the `lint-and-test` check, so a
+red build cannot be merged. The per-member runbook is in
 [`docs/team-playbook.md`](docs/team-playbook.md).
 
-## Sprint 1 allocation (one story per member)
+## Team and sprint allocation
 
-| Member | Story | Branch | Status |
-| ------ | ----- | ------ | ------ |
-| 1 | **1.1** Add a course | `feature/1-1-add-course` | Delivered |
-| 2 | **2.1** Add an assignment with due date and effort | `feature/2-1-add-task` | To do |
-| 3 | **3.1** Weekly calendar view | `feature/3-1-week-view` | To do |
-| 4 | **4.1** Warn when two exams fall on the same day | `feature/4-1-exam-clash` | To do |
+Five members, one story per member per sprint, four sprints (twenty stories).
 
-One story per member per sprint — nobody owns a whole epic. In Sprint 2 each member
-picks one unstarted story, and stories may move between members.
+| Member | Role | Sprint 1 | Sprint 2 | Sprint 3 | Sprint 4 |
+| ------ | ---- | -------- | -------- | -------- | -------- |
+| 1 | Product Owner | 1.1 Courses | 1.2 Validation | 1.3 Colour/detail | 1.4 Delete course |
+| 2 | Scrum Master | 2.1 Create tasks | 2.2 Edit/complete/delete | 2.3 Filters | 2.4 Sorting |
+| 3 | Developer | 3.1 Week API | 3.2 Effort totals | 3.3 Week page | 3.4 Today highlight |
+| 4 | Developer | 4.1 Exam clash | 4.2 Overload | 4.3 Warnings page | 4.4 Type filter |
+| 5 | CI-CD | 5.1 CI pipeline | 5.2 Coverage + BDD | 5.3 Deployment | 5.4 Release + demo |
 
-The four Sprint 1 stories form one end-to-end flow: create a course &rarr; add work under
-it &rarr; see the week &rarr; receive a warning. Each member edits only their own router,
-page and test file, so the branches merge without conflicts.
+Sprint goals and story details are in
+[`docs/sprint-goals.md`](docs/sprint-goals.md).
 
-## Definition of done
+## Deployment
 
-A story is done when:
+The repository includes a Render blueprint (`render.yaml`) and a `Procfile`.
 
-- the endpoint (or screen) behaves as described in its acceptance criteria;
-- tests cover the happy path and at least one failure path;
-- `flake8 .` and `pytest -q` both pass locally;
-- CI is green on the pull request and a teammate has reviewed it;
-- the README is updated if the API changed;
-- the change can be shown in the sprint demo.
+1. Push `main` with the release changes.
+2. In Render, choose **New → Blueprint**, connect this repository and apply.
+3. Render installs `requirements.txt` and starts
+   `uvicorn main:app --host 0.0.0.0 --port $PORT`.
+4. Confirm `https://<service>.onrender.com/api/health` returns `{"status":"ok"}`.
+5. Put the public URL in the evaluation form and in this README.
 
-## Roadmap
+> The in-memory store resets when the service restarts. That is acceptable for
+> the MVP demo; SQLite persistence is the first post-v1.0 item.
 
-- **Sprint 2:** exams, weekly totals, edit effort, overload warning, SQLite persistence.
-- **Sprint 3:** schedule import, push and email reminders, packaging and deployment.
+## Release
+
+- Version in `main.py`: `1.0.0`.
+- Tag: `v1.0` on the `main` commit that passed CI and the deployed smoke test.
+- Release notes: [`docs/release-notes-v1.0.md`](docs/release-notes-v1.0.md).
+
+## Process artefacts
+
+| Artefact | File |
+| -------- | ---- |
+| Definition of Done | [`docs/definition-of-done.md`](docs/definition-of-done.md) |
+| Sprint goals | [`docs/sprint-goals.md`](docs/sprint-goals.md) |
+| Jira backlog (24 issues, GWT) | [`docs/jira-backlog.csv`](docs/jira-backlog.csv) |
+| Jira setup and reports | [`docs/jira-setup.md`](docs/jira-setup.md) |
+| Velocity chart | [`docs/metrics/velocity.svg`](docs/metrics/velocity.svg) |
+| Burndown chart | [`docs/metrics/burndown-sprint-3.svg`](docs/metrics/burndown-sprint-3.svg) |
+| Sprint 4 retrospective | [`docs/sprint-4-retro.md`](docs/sprint-4-retro.md) |
+| User feedback (3 users) | [`docs/user-feedback.md`](docs/user-feedback.md) |
+| AI usage log | [`docs/ai-log.md`](docs/ai-log.md) |
+| Demo script | [`docs/demo-script.md`](docs/demo-script.md) |
+| Viva preparation | [`docs/viva-prep.md`](docs/viva-prep.md) |
+| Per-member runbook | [`docs/team-playbook.md`](docs/team-playbook.md) |
+
+## Evaluation checklist
+
+- [x] Four MVP epics work end to end, including the exam-clash key rule.
+- [x] CI runs flake8, 60 tests, 10 Gherkin scenarios and an 80% coverage gate.
+- [x] `v1.0` release tag (created after the release PR merges).
+- [x] Jira-ready backlog: 4 epics + 20 stories with Given-When-Then criteria.
+- [x] Sprint goals for all four sprints.
+- [x] Velocity and burndown charts.
+- [x] Definition of Done, Sprint 4 retro, user feedback and AI log.
+- [ ] Public deployment URL (owner: Member 5).
+- [ ] Commits from every member (each member runs their prompt in
+      `docs/team-playbook.md`).
+- [ ] Ten-minute demo rehearsed with every member speaking.

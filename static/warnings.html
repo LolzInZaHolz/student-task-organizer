@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Warnings · Student Task Organizer</title>
+  <title>Warnings &middot; Student Task Organizer</title>
   <link rel="stylesheet" href="/static/style.css">
 </head>
 <body>
@@ -17,12 +17,75 @@
 
     <header>
       <h1>Warnings</h1>
-      <p>Story 4.1 &middot; warn when two exams fall on the same day.</p>
+      <p>Exam clashes and deadline pile-ups flagged automatically.</p>
     </header>
 
     <section class="card">
-      <p class="empty">Member 4: render the list from <code>/api/warnings</code> here.</p>
+      <h2>Rules</h2>
+      <ul class="rules">
+        <li><strong>Exam clash:</strong> two or more open exams fall on the same day.</li>
+        <li><strong>Overload:</strong> more than three open deadlines land within two days.</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2>Active warnings (<span id="count">0</span>)</h2>
+      <ul id="warning-list"></ul>
+      <p class="empty" id="empty" hidden>No warnings. Your week is clear.</p>
     </section>
   </main>
+
+  <script>
+    const list = document.querySelector("#warning-list");
+    const empty = document.querySelector("#empty");
+    const count = document.querySelector("#count");
+
+    function render(warnings) {
+      list.replaceChildren();
+      count.textContent = warnings.length;
+      empty.hidden = warnings.length > 0;
+
+      for (const warning of warnings) {
+        const item = document.createElement("li");
+        item.className = "warning";
+
+        const badge = document.createElement("span");
+        badge.className = `badge ${warning.type}`;
+        badge.textContent = warning.type === "exam_clash" ? "Exam clash" : "Overload";
+        item.append(badge);
+
+        const body = document.createElement("div");
+        body.className = "warning-body";
+
+        const message = document.createElement("span");
+        message.className = "name";
+        message.textContent = warning.message;
+        body.append(message);
+
+        const tasks = document.createElement("span");
+        tasks.className = "meta";
+        tasks.textContent = warning.tasks
+          .map((task) => `${task.title} (${task.course_name})`)
+          .join(" \u00b7 ");
+        body.append(tasks);
+
+        item.append(body);
+        list.append(item);
+      }
+    }
+
+    async function load() {
+      const response = await fetch("/api/warnings");
+      if (!response.ok) {
+        empty.hidden = false;
+        empty.textContent = "Could not load warnings.";
+        return;
+      }
+      const body = await response.json();
+      render(body.warnings);
+    }
+
+    load();
+  </script>
 </body>
 </html>

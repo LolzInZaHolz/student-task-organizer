@@ -38,5 +38,11 @@ jobs:
       - name: Run linter (flake8)
         run: flake8 .
 
-      - name: Run tests (pytest)
+      - name: Verify Gherkin scenarios (at least 5)
+        run: |
+          count=$(grep -rh "Scenario:" features | wc -l)
+          echo "Gherkin scenarios found: $count"
+          test "$count" -ge 5
+
+      - name: Run tests with coverage (fails under 80%)
         run: pytest -q

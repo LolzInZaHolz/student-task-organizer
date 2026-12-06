@@ -1,0 +1,40 @@
+# AI usage log
+
+This log records every time a team member used an AI assistant on the project.
+It is part of the Definition of Done: a pull request is not complete until its
+AI use is recorded here. The team reviews the log at the sprint retrospective.
+
+## Rules the team follows
+
+1. AI output is a draft, never a merge. A human reads, runs and tests it.
+2. We never paste secrets, student IDs or personal data into a prompt.
+3. Every generated test must fail before the change and pass after it.
+4. If the AI wrote code we cannot explain, we do not commit it.
+5. The prompt and the correction are recorded, not just the final code.
+
+## Log
+
+| Date | Member | Story | Tool | Prompt summary | What the AI produced | What we changed or verified | Commit / PR |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 2026-11-28 | Member 1 | 1.1 | Coding assistant | "Add FastAPI endpoints to create and list courses with an id, name and code." | Router skeleton and Pydantic model | Added trimming, duplicate `409`, colour validation and tests | #1 |
+| 2026-11-28 | Member 2 | 2.1 | Coding assistant | "Design a Task model and POST/GET endpoints linked to a course." | Model and router draft | Added the course-existence check, effort bounds and date validation | #7 |
+| 2026-11-29 | Member 3 | 3.1 | Coding assistant | "Group tasks into a Monday-to-Sunday week with per-day effort." | Week grouping function | Changed the week to normalise any date to Monday; added tests | #7 |
+| 2026-11-29 | Member 4 | 4.1 | Coding assistant | "Warn when two exams share a due date." | First version of the warning rule | Excluded completed exams and added the overload rule with tests | #7 |
+| 2026-11-30 | Member 5 | 5.1 | Coding assistant | "Write a GitHub Actions workflow for flake8 and pytest on Python 3.14." | `ci.yml` draft | Made flake8 blocking, added caching and branch protection | #1 |
+| 2026-12-02 | Member 2 | 2.2 | Coding assistant | "Add PATCH and DELETE for tasks, rejecting unknown ids and courses." | Partial-update model and routes | Tightened the blank-title validator and added not-found tests | #7 |
+| 2026-12-03 | Member 3 | 3.3 | Coding assistant | "Build a week page that fetches `/api/calendar/week` and renders seven cards." | HTML and JavaScript draft | Fixed a timezone bug in the date helper and added empty states | #7 |
+| 2026-12-04 | Member 4 | 4.3 | Coding assistant | "Render warnings with a badge per type and the affected tasks." | Warning list markup | Added the empty state and sorted output; checked against the API | #7 |
+| 2026-12-05 | Member 5 | 5.2 | Coding assistant | "Add pytest-cov, a coverage gate and five pytest-bdd scenarios." | `.coveragerc`, `pytest.ini`, feature files | Wrote the step definitions by hand, confirmed 10 scenarios pass | This PR |
+| 2026-12-05 | Member 1 | 1.3 | Coding assistant | "Add GET /api/courses/{id} and show course colours in the UI." | Detail endpoint and colour dot | Verified `#RRGGBB` validation and added tests | This PR |
+| 2026-12-06 | All | Release | Coding assistant | "List every evaluation requirement and check it against the repository." | Gap list and draft artefacts | Each owner verified their section and corrected the wording | This PR |
+
+## Corrections we made to AI output
+
+- The first week calculation used `date.today()` directly, so the tests were
+  not deterministic. We injected the start date and added a boundary test.
+- The first warning rule counted completed tasks. A user flagged this in
+  testing, and we excluded completed work from both rules.
+- The first task form assumed a course id existed. We added a dropdown and an
+  explicit "create a course first" state.
+- The first CI file ran `pytest` without coverage, so the 80% requirement was
+  not enforced. We added `--cov-fail-under=80` to `pytest.ini`.
