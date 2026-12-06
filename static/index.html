@@ -84,8 +84,33 @@
         meta.textContent = [course.code, `#${course.id}`].filter(Boolean).join(" \u00b7 ");
         item.append(meta);
 
+        const delBtn = document.createElement("button");
+        delBtn.className = "delete-btn";
+        delBtn.textContent = "Delete";
+        delBtn.title = "Delete this empty course";
+        delBtn.addEventListener("click", () => deleteCourse(course.id));
+
+        item.append(delBtn);
+
         list.append(item);
       }
+    }
+
+    async function deleteCourse(id) {
+      const response = await fetch(`/api/courses/${id}`, { method: "DELETE" });
+
+      if (response.status === 204) {
+        render((await (await fetch("/api/courses")).json()).filter(c => c.id !== id));
+        return;
+      }
+
+      if (response.status === 409) {
+        const body = await response.json().catch(() => ({}));
+        showError(body.detail || "Cannot delete course — it has tasks.");
+        return;
+      }
+
+      showError("Could not delete the course.");
     }
 
     async function loadCourses() {
