@@ -1,7 +1,7 @@
-from fastapi import APIRouter, HTTPException
+from fastapi import APIRouter, HTTPException, Response
 
 from models import Course, CourseCreate
-from store import courses_db
+from store import courses_db, tasks_db
 
 router = APIRouter(prefix="/api/courses", tags=["courses"])
 
@@ -45,3 +45,29 @@ def get_course(course_id: int) -> Course:
         if course.id == course_id:
             return course
     raise HTTPException(status_code=404, detail="Course not found")
+
+
+@router.delete("/{course_id}", status_code=204, response_class=Response)
+def delete_course(course_id: int) -> Response:
+    course_index = None
+    for index, course in enumerate(courses_db):
+        if course.id == course_id:
+            course_index = index
+            break
+    if course_index is None:
+        raise HTTPException(status_code=404, detail="Course not found")
+
+    dependent_tasks = [
+        task for task in tasks_db if task.course_id == course_id
+    ]
+    if dependent_tasks:
+        raise HTTPException(
+            status_code=409,
+            detail=(
+                "Cannot delete course - it has tasks. "
+                f"{len(dependent_tasks)} task(s) found. Remove them first."
+            ),
+        )
+
+    courses_db.pop(course_index)
+    return Response(status_code=204)
