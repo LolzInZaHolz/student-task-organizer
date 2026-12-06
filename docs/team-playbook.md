@@ -147,7 +147,7 @@ PROCESS:
    git commit -m "feat(courses): delete an empty course safely"
 9. Push: git push -u origin feature/1-4-delete-course
    Then tell me the PR link and the exact commands I should run to open the PR
-   into dev with "Closes #<issue>".
+   into dev with "Closes #12".
 
 CONSTRAINTS:
 - Do not push to dev or main.
@@ -211,7 +211,7 @@ PROCESS:
    git commit -m "feat(tasks): sort tasks by due date, effort or title"
 9. Push: git push -u origin feature/2-4-task-sorting
    Then give me the PR link and the commands to open the PR into dev with
-   "Closes #<issue>".
+   "Closes #13".
 
 CONSTRAINTS:
 - Do not push to dev or main.
@@ -272,7 +272,7 @@ PROCESS:
    git commit -m "feat(calendar): highlight today and cover week boundaries"
 9. Push: git push -u origin feature/3-4-today-highlight
    Then give me the PR link and the commands to open the PR into dev with
-   "Closes #<issue>".
+   "Closes #14".
 
 CONSTRAINTS:
 - Do not push to dev or main.
@@ -337,7 +337,7 @@ PROCESS:
    git commit -m "feat(warnings): filter by warning type"
 9. Push: git push -u origin feature/4-4-warning-filter
    Then give me the PR link and the commands to open the PR into dev with
-   "Closes #<issue>".
+   "Closes #15".
 
 CONSTRAINTS:
 - Do not push to dev or main.
@@ -399,7 +399,7 @@ PROCESS:
    git commit -m "chore(release): add deployment smoke test and v1.0 notes"
 9. Push: git push -u origin feature/5-4-release-smoke-test
    Then give me the PR link and the commands to open the PR into dev with
-   "Closes #<issue>".
+   "Closes #16".
 
 AFTER THE PR MERGES (I will do these, but tell me the exact commands):
 - Deploy main on Render using render.yaml.

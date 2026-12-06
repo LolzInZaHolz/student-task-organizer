@@ -159,6 +159,13 @@ Five members, one story per member per sprint, four sprints (twenty stories).
 Sprint goals and story details are in
 [`docs/sprint-goals.md`](docs/sprint-goals.md).
 
+Sprint 4 issues (one per member, open for their own commit):
+[#12 delete a course](https://github.com/LolzInZaHolz/student-task-organizer/issues/12) ·
+[#13 task sorting](https://github.com/LolzInZaHolz/student-task-organizer/issues/13) ·
+[#14 today highlight](https://github.com/LolzInZaHolz/student-task-organizer/issues/14) ·
+[#15 warning filter](https://github.com/LolzInZaHolz/student-task-organizer/issues/15) ·
+[#16 release smoke test](https://github.com/LolzInZaHolz/student-task-organizer/issues/16).
+
 ## Deployment
 
 The repository includes a Render blueprint (`render.yaml`) and a `Procfile`.
