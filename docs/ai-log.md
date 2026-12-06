@@ -27,6 +27,7 @@ AI use is recorded here. The team reviews the log at the sprint retrospective.
 | 2026-12-05 | Member 5 | 5.2 | Coding assistant | "Add pytest-cov, a coverage gate and five pytest-bdd scenarios." | `.coveragerc`, `pytest.ini`, feature files | Wrote the step definitions by hand, confirmed 10 scenarios pass | This PR |
 | 2026-12-05 | Member 1 | 1.3 | Coding assistant | "Add GET /api/courses/{id} and show course colours in the UI." | Detail endpoint and colour dot | Verified `#RRGGBB` validation and added tests | This PR |
 | 2026-12-06 | All | Release | Coding assistant | "List every evaluation requirement and check it against the repository." | Gap list and draft artefacts | Each owner verified their section and corrected the wording | This PR |
+| 2026-12-06 | Member 1 | 1.4 | Coding assistant | "Implement DELETE /api/courses/{id} that only allows deleting empty courses (204), rejects courses with tasks (409), and returns 404 for missing ids. Add a Delete button in the UI." | DELETE endpoint in courses router, three pytest tests, Delete button in index.html | Adjusted the 409 detail message so the test substring "has tasks" matches | This PR |
 
 ## Corrections we made to AI output
 
