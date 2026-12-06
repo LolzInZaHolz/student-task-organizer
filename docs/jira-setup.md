@@ -1,0 +1,60 @@
+# Jira setup
+
+The brief requires a Jira board with 15+ stories that have Given-When-Then
+criteria, a goal for every sprint, and a burndown or velocity chart. This folder
+contains everything needed to recreate the board in a few minutes.
+
+## 1. Create the project
+
+1. Create a free Jira Cloud site and a **Scrum** software project.
+2. Name it `Student Task Organizer` with key `STO`.
+
+## 2. Import the backlog
+
+1. Go to **Issues → Import issues → CSV**.
+2. Upload `docs/jira-backlog.csv`.
+3. Map the columns:
+   - `Summary` → Summary
+   - `Issue Type` → Issue Type
+   - `Epic Name` → Epic Name
+   - `Epic Link` → Epic Link
+   - `Description` → Description
+   - `Story Points` → Story Points
+   - `Sprint` → Sprint
+   - `Assignee` → Assignee
+   - `Labels` → Labels
+   - `Status` → Status
+   - `Priority` → Priority
+4. Import. The file contains **4 epics and 20 stories** (five per sprint), so
+   the 15+ story requirement is met with room to spare.
+
+If the import maps `Status` incorrectly, import everything as `To Do` and move
+the first three sprints to `Done` by hand — that matches the repository history.
+
+## 3. Create the sprints
+
+Create four sprints with these names and goals (also in
+`docs/sprint-goals.md`):
+
+| Sprint | Goal |
+| --- | --- |
+| Sprint 1 | Walking skeleton: one end-to-end slice per epic, CI on every PR. |
+| Sprint 2 | Harden and test: validation, filters, 80% coverage, five Gherkin scenarios. |
+| Sprint 3 | Workload intelligence and UX: polished pages and a public deployment. |
+| Sprint 4 | Release v1.0: deployed, documented, demo rehearsed, retro written. |
+
+## 4. Board and reports
+
+- Board columns: **To Do → In Progress → In Review → Done**.
+- Enable the **Epic panel** so the four epics are visible.
+- Open **Reports → Velocity** and select the four sprints; take a screenshot
+  for the evaluation form.
+- Open **Reports → Burndown** for the active sprint; the repository copy is
+  `docs/metrics/burndown-sprint-3.svg` and the velocity chart is
+  `docs/metrics/velocity.svg`.
+
+## 5. Links for the evaluation form
+
+- Repository: `https://github.com/LolzInZaHolz/student-task-organizer`
+- Deployed app: fill in after the Render deployment (see `README.md`)
+- Jira board: copy the board URL from your Jira site
