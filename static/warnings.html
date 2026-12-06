@@ -30,6 +30,12 @@
 
     <section class="card">
       <h2>Active warnings (<span id="count">0</span>)</h2>
+      <label for="type-filter">Show</label>
+      <select id="type-filter">
+        <option value="">All</option>
+        <option value="exam_clash">Exam clashes</option>
+        <option value="overload">Overloads</option>
+      </select>
       <ul id="warning-list"></ul>
       <p class="empty" id="empty" hidden>No warnings. Your week is clear.</p>
     </section>
@@ -39,6 +45,8 @@
     const list = document.querySelector("#warning-list");
     const empty = document.querySelector("#empty");
     const count = document.querySelector("#count");
+    const filter = document.querySelector("#type-filter");
+    const emptyText = empty.textContent;
 
     function render(warnings) {
       list.replaceChildren();
@@ -75,16 +83,22 @@
     }
 
     async function load() {
-      const response = await fetch("/api/warnings");
+      const url = filter.value
+        ? `/api/warnings?type=${encodeURIComponent(filter.value)}`
+        : "/api/warnings";
+      const response = await fetch(url);
       if (!response.ok) {
+        list.replaceChildren();
         empty.hidden = false;
         empty.textContent = "Could not load warnings.";
         return;
       }
       const body = await response.json();
+      empty.textContent = emptyText;
       render(body.warnings);
     }
 
+    filter.addEventListener("change", load);
     load();
   </script>
 </body>

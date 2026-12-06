@@ -113,3 +113,45 @@ def test_warnings_are_sorted_by_date(client, course):
 
     result = warnings(client)
     assert [warning["date"] for warning in result] == ["2026-12-05", "2026-12-20"]
+
+
+def add_clash_and_overload(client, course):
+    add_deadline(client, course, "DB final", "2026-12-10", "exam")
+    add_deadline(client, course, "Algorithms final", "2026-12-10", "exam")
+    add_deadline(client, course, "Essay", "2026-12-11")
+    add_deadline(client, course, "Lab report", "2026-12-11")
+
+
+def test_filter_exam_clash_returns_only_clashes(client, course):
+    add_clash_and_overload(client, course)
+
+    response = client.get("/api/warnings", params={"type": "exam_clash"})
+    assert response.status_code == 200
+    result = response.json()["warnings"]
+    assert len(result) == 1
+    assert result[0]["type"] == "exam_clash"
+
+
+def test_filter_overload_returns_only_overloads(client, course):
+    add_clash_and_overload(client, course)
+
+    response = client.get("/api/warnings", params={"type": "overload"})
+    assert response.status_code == 200
+    result = response.json()["warnings"]
+    assert len(result) == 1
+    assert result[0]["type"] == "overload"
+
+
+def test_unknown_warning_type_returns_422(client, course):
+    response = client.get("/api/warnings", params={"type": "banana"})
+    assert response.status_code == 422
+
+
+def test_no_type_returns_all_warnings_sorted(client, course):
+    add_clash_and_overload(client, course)
+
+    result = warnings(client)
+    assert [(warning["date"], warning["type"]) for warning in result] == [
+        ("2026-12-10", "exam_clash"),
+        ("2026-12-10", "overload"),
+    ]
