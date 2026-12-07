@@ -52,4 +52,5 @@ AI use is recorded here. The team reviews the log at the sprint retrospective.
 | 2026-12-07 | Member 3 | 2.4 | Coding assistant | "Sort tasks by due date, effort or title via GET /api/tasks?sort=..." | sort query param (Literal['due_date','effort','title']), UI <select>, 5 new tests | 72 passed at 97% coverage, flake8 clean | This PR |
 
 | 2026-12-07 | Member 5 | 5.4 | Coding assistant | "Create deployment smoke test script and v1.1 release notes" | scripts/smoke_test.py using urllib standard library, README badge + Railway URL, release notes | Smoke test passes against Railway URL | This PR |
+| 2026-12-07 | Member 4 | 4.4 verification | Coding assistant | "Verify warning type filter on the live Railway deployment" | Wrote docs/live-verification.md with 9 verification steps | All 9 checks passed on the live URL | This PR |
 
