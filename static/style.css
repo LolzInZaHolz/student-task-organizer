@@ -215,3 +215,8 @@ li.warning { align-items: flex-start; gap: 12px; }
   #task-form,
   .filters { grid-template-columns: 1fr 1fr; }
 }
+
+.today {
+  border: 2px solid var(--accent);
+  background: #eef2ff;
+}
