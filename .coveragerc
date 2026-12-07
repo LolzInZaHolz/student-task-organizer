@@ -9,6 +9,7 @@ omit =
     htmlcov/*
     test_*.py
     conftest.py
+    scripts/smoke_test.py
 
 [report]
 fail_under = 80
