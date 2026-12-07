@@ -61,3 +61,32 @@ def test_week_defaults_to_current_monday(client):
 
 def test_week_rejects_bad_date(client):
     assert client.get("/api/calendar/week?start=not-a-date").status_code == 422
+
+
+def test_sunday_task_stays_in_the_week_it_ends(client, course):
+    add_task(client, course, "Sunday deadline", "2026-12-13", 2.0)
+
+    body = client.get("/api/calendar/week?start=2026-12-07").json()
+    assert body["end"] == "2026-12-13"
+    assert body["days"][6]["weekday"] == "Sunday"
+    assert [task["title"] for task in body["days"][6]["tasks"]] == ["Sunday deadline"]
+
+    next_week = client.get("/api/calendar/week?start=2026-12-14").json()
+    assert next_week["start"] == "2026-12-14"
+    titles = [task["title"] for day in next_week["days"] for task in day["tasks"]]
+    assert "Sunday deadline" not in titles
+
+
+def test_monday_before_the_week_is_excluded(client, course):
+    add_task(client, course, "Monday deadline", "2026-12-07", 1.5)
+
+    body = client.get("/api/calendar/week?start=2026-12-14").json()
+    titles = [task["title"] for day in body["days"] for task in day["tasks"]]
+    assert "Monday deadline" not in titles
+    assert body["total_effort_hours"] == 0
+
+
+def test_week_page_marks_today(client):
+    page = client.get("/week").text
+    assert 'classList.add("today")' in page
+    assert "Today" in page
