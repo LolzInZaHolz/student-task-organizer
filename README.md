@@ -170,7 +170,7 @@ The PO and SM roles rotated at Sprint 3.
 | 1 | Scrum Master | **Product Owner** | 1.4 Delete course |
 | 2 | Developer | Developer | 2.4 Task sorting |
 | 3 | Developer | Developer | 3.4 Today highlight |
-| 4 | Developer | **Scrum Master** | 4.4 Type filter |
+| 4 | **Product Owner** | **Scrum Master** | 4.4 Type filter |
 | 5 | CI-CD | CI-CD | 5.4 Release + smoke test |
 
 Sprint goals and story details are in
