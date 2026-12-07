@@ -46,7 +46,7 @@ Roles after the Sprint 3 rotation: **Member 1 = Product Owner**,
 - **Why this design:** a week is a product concept, not a raw date range, so the
   API should accept any day and still return the same Monday-to-Sunday view.
 
-### Member 4 — Scrum Master (Developer in Sprints 1–2)
+### Member 4 — Scrum Master (Product Owner in Sprints 1–2)
 
 - **Stories:** 4.1 exam clash, 4.2 overload, and 4.4 warning filter (#15, PR #21).
 - **Process work:** runs the ceremonies, chases reviews, maintains the retro,

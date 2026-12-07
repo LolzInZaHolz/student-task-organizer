@@ -7,7 +7,7 @@ Roles after the Sprint 3 rotation:
 | 1 | `LolzInZaHolz` (Abdullah) | Scrum Master | **Product Owner** | 1.4 delete course — merged (#20) |
 | 2 | `nourezzelhawary2005-hue` | Developer | **Developer** | 2.4 task sorting (#13) |
 | 3 | `ahmedelgendy227` | Developer | **Developer** | 3.4 today highlight (#14) |
-| 4 | `ahmedramez04` (Ahmed Ramez) | Developer | **Scrum Master** | 4.4 warning filter — merged (#21), then process evidence |
+| 4 | `ahmedramez04` (Ahmed Ramez) | **Product Owner** | **Scrum Master** | 4.4 warning filter — merged (#21), then process evidence |
 | 5 | fifth member (CI/CD) | CI-CD | **CI-CD** | 5.4 release + smoke test (#16) |
 
 Send each person **only their block**. Every block is self-contained and assumes
@@ -203,9 +203,9 @@ CONSTRAINTS:
 You are helping me finish the Scrum Master work for Sprint 4 in the repository at
 C:\Users\<me>\Documents\student-task-organizer (GitHub:
 https://github.com/LolzInZaHolz/student-task-organizer). I am Member 4, the
-Scrum Master (rotated at Sprint 3; I was a developer in Sprints 1–2). My code
-story 4.4 (#15) is already merged in PR #21. This task is process evidence, not
-application code.
+Scrum Master (rotated at Sprint 3; I was the Product Owner in Sprints 1–2). My
+code story 4.4 (#15) is already merged in PR #21. This task is process
+evidence, not application code.
 
 CONTEXT:
 - Team: Member 1 = Product Owner (Abdullah, LolzInZaHolz), Member 2 = Developer,

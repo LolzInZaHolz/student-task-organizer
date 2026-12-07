@@ -33,6 +33,7 @@ AI use is recorded here. The team reviews the log at the sprint retrospective.
 | 2026-12-07 | Member 1 | PO / 5.3 | Coding assistant | "Set up Railway for the existing Dockerfile: add config as code, document the exact dashboard steps, the health check and the rollback." | `railway.json`, `docs/railway-deploy.md`, README deployment section | Checked the Railway docs for Dockerfile detection, the injected `PORT`, the health-check setting and the domain step; kept Render as an alternative | This PR |
 | 2026-12-07 | Member 1 | PO | Coding assistant | "Compare the practical evaluation form with the repository and correct the role rotation, demo script and viva answers." | Corrected role tables, 10+5 demo script, 11 viva answers | Checked every role against the actual commits and the form; made Member 1 the current PO and Member 4 the current SM | This PR |
 | 2026-12-07 | Member 1 | PO | Coding assistant | "Write one copy-paste prompt per remaining member for Sprint 4, with file ownership, acceptance criteria and commands." | `docs/sprint-4-prompts.md` | Checked each prompt against the current routers, tests and static pages; removed the completed stories and kept one owner per file | This PR |
+| 2026-12-07 | Member 1 | PO | Coding assistant | "Make the Sprint 1–2 Product Owner explicit so the Sprint 3 rotation is complete and consistent." | Corrected role tables in the playbook, sprint goals, README and prompts | Recorded the swap: Member 1 SM → PO, Member 4 PO → SM at Sprint 3 | This PR |
 
 ## Corrections we made to AI output
 

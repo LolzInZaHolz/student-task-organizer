@@ -13,7 +13,7 @@ Repository: <https://github.com/LolzInZaHolz/student-task-organizer>
 | 1 | `LolzInZaHolz` (Abdullah) | Scrum Master | **Product Owner** | 1.4 Delete a course — merged (#20) |
 | 2 | `nourezzelhawary2005-hue` | Developer | **Developer** | 2.4 Task sorting (#13) |
 | 3 | `ahmedelgendy227` | Developer | **Developer** | 3.4 Today highlight (#14) |
-| 4 | `ahmedramez04` (Ahmed Ramez) | Developer | **Scrum Master** | 4.4 Warning type filter — merged (#21) |
+| 4 | `ahmedramez04` (Ahmed Ramez) | **Product Owner** | **Scrum Master** | 4.4 Warning type filter — merged (#21) |
 | 5 | fifth member | CI-CD | **CI-CD** | 5.4 Release + smoke test (#16) |
 
 ### Role rotation at Sprint 3
@@ -22,15 +22,16 @@ The rubric checks that the PO and SM roles rotated at Sprint 3.
 
 | Member | Sprint 1–2 role | Sprint 3–4 role | What changed |
 | --- | --- | --- | --- |
-| 1 | Scrum Master | Product Owner | Took the product vision, backlog and Jira board. |
+| 1 | Scrum Master | Product Owner | Swapped SM for PO with Member 4; took the product vision, backlog and Jira board. |
 | 2 | Developer | Developer | Kept delivering stories. |
 | 3 | Developer | Developer | Kept delivering stories. |
-| 4 | Developer | Scrum Master | Took the ceremonies, reviews and retro. |
+| 4 | Product Owner | Scrum Master | Swapped PO for SM with Member 1; took the ceremonies, reviews and retro. |
 | 5 | CI-CD | CI-CD | Kept the pipeline and release. |
 
-The rotation is recorded in [`sprint-goals.md`](sprint-goals.md), in the Sprint 3
-commit history and in the Jira board. Member 1 opens the demo as PO; Member 4
-runs the process segment and the retro as SM.
+Member 1 and Member 4 swapped the PO and SM roles at Sprint 3. The change is
+recorded in [`sprint-goals.md`](sprint-goals.md), in the Sprint 3 commit history
+and in the Jira board. Member 1 opens the demo as PO; Member 4 runs the process
+segment and the retro as SM.
 
 ## Sprint 4 status
 
