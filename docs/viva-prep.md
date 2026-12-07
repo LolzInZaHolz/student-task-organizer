@@ -26,7 +26,20 @@ Roles after the Sprint 3 rotation: **Member 1 (Abdullah) = Product Owner**,
 
 ### Member 2 — Developer
 
+- **Story:** 3.1 week view and 3.4 today highlight (#14).
+- **Code:** `routers/calendar.py` — any date is normalised to the Monday of its
+  week, each day sums its own effort, and the week sums the days.
+  `static/week.html` compares each day with the local date and marks today.
+- **Test:** `test_calendar.py::test_week_normalises_any_day_to_monday` and the
+  Sunday/Monday boundary tests added in Sprint 4.
+- **Why this design:** a week is a product concept, not a raw date range, so the
+  API should accept any day and still return the same Monday-to-Sunday view.
+
+### Member 3 — Scrum Master (Product Owner in Sprints 1–2)
+
 - **Story:** 2.1 create/list tasks and 2.4 task sorting (#13).
+- **Process work:** runs the ceremonies, chases reviews, maintains the retro,
+  the review log and the feedback record, and presents the process evidence.
 - **Code:** `routers/tasks.py` — `_task_index` turns a missing id into `404`,
   `TaskUpdate` allows partial edits, the course-existence check protects the
   relationship, and `sort` composes with the existing filters.
@@ -34,19 +47,6 @@ Roles after the Sprint 3 rotation: **Member 1 (Abdullah) = Product Owner**,
   tests added in Sprint 4.
 - **Why this design:** partial updates avoid forcing the client to resend the
   whole task; sorting is a query concern and must not change the stored order.
-
-### Member 3 — Scrum Master (Product Owner in Sprints 1–2)
-
-- **Story:** 3.1 week view and 3.4 today highlight (#14).
-- **Process work:** runs the ceremonies, chases reviews, maintains the retro,
-  the review log and the feedback record, and presents the process evidence.
-- **Code:** `routers/calendar.py` — any date is normalised to the Monday of its
-  week, each day sums its own effort, and the week sums the days.
-  `static/week.html` compares each day with the local date and marks today.
-- **Test:** `test_calendar.py::test_week_normalises_any_day_to_monday` and the
-  Sunday-boundary tests added in Sprint 4.
-- **Why this design:** a week is a product concept, not a raw date range, so the
-  API should accept any day and still return the same Monday-to-Sunday view.
 
 ### Member 4 — Developer
 

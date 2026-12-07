@@ -20,8 +20,8 @@ review date.
 
 ## What is still in progress at the retro
 
-- Story 2.4 — task sorting (#13, Member 2 — Nour).
-- Story 3.4 — today highlight (#14, Member 3 — Eyad).
+- Story 2.4 — task sorting (#13, Member 3 — Eyad).
+- Story 3.4 — today highlight (#14, Member 2 — Nour).
 - Story 5.4 — release smoke test and v1.1 notes (#16, Member 5 — Ahmed El Gendy).
 - The `v1.1` tag.
 

@@ -5,15 +5,19 @@ Roles after the Sprint 3 rotation:
 | Member | Name / GitHub account | Sprint 1–2 role | Sprint 3–4 role | Sprint 4 work |
 | --- | --- | --- | --- | --- |
 | 1 | Abdullah — `LolzInZaHolz` | Scrum Master | **Product Owner** | 1.4 delete course — merged (#20) |
-| 2 | Nour — `nourezzelhawary2005-hue` | Developer | **Developer** | 2.4 task sorting (#13) |
-| 3 | Eyad — `Eyad079` | **Product Owner** | **Scrum Master** | 3.4 today highlight (#14) + process evidence |
+| 2 | Nour — `nourezzelhawary2005-hue` | Developer | **Developer** | 3.4 today highlight (#14) — code pushed; open the PR |
+| 3 | Eyad — `Eyad079` | **Product Owner** | **Scrum Master** | 2.4 task sorting (#13) + process evidence |
 | 4 | Ahmed Ramez — `ahmedramez04` | Developer | **Developer** | 4.4 warning filter — merged (#21); live verification and reviews |
 | 5 | Ahmed El Gendy — `ahmedelgendy227` | CI-CD | **CI-CD** | 5.4 release + smoke test (#16) |
+
+Nour and Eyad swapped the 2.4/3.4 delivery after the Sprint 3 rotation. Nour had
+already built 3.4, so he keeps it and opens the PR; Eyad takes 2.4 and the SM
+process evidence. Each member still delivers exactly one Sprint 4 story.
 
 Send each person **only their block**. Every block is self-contained and assumes
 the person is working in their own clone.
 
-> **Before you send these:** all five members are now collaborators:
+> **Before you send these:** all five members are collaborators:
 > `LolzInZaHolz` (Abdullah), `nourezzelhawary2005-hue` (Nour),
 > `Eyad079` (Eyad), `ahmedramez04` (Ahmed Ramez) and `ahmedelgendy227`
 > (Ahmed El Gendy). The evaluation form checks that five distinct accounts
@@ -21,15 +25,85 @@ the person is working in their own clone.
 
 ---
 
-## Member 2 — Nour — Developer — story 2.4 (task sorting)
+## Member 2 — Nour — Developer — story 3.4 (open the PR)
 
 ````text
-You are helping me deliver Sprint 4 story 2.4 in the repository at
+You are helping me finish Sprint 4 story 3.4 in the repository at
 C:\Users\<me>\Documents\student-task-organizer (GitHub:
 https://github.com/LolzInZaHolz/student-task-organizer). I am Nour (Member 2), a
-developer. Work only on my branch and my files.
+developer. I already implemented the story on the branch
+feature/3-4-today-highlight and pushed it to b6ca26d. The code is verified:
+70 tests pass, coverage is 96.95%, and flake8 is clean. This task is only to
+correct the AI-log attribution and open the pull request.
 
-STORY 2.4 — Sort tasks by due date, effort or title (#13)
+BRANCH: feature/3-4-today-highlight
+FILES ALREADY CHANGED: static/week.html, static/style.css, test_calendar.py,
+docs/ai-log.md
+Do not change the application code or any other file.
+
+WHY THE AI-LOG NEEDS A FIX:
+The row currently says "Member 3" because the old prompt used the old role
+mapping. I am Member 2, so the row must say "Member 2".
+
+PROCESS:
+1. Run:
+   git fetch origin
+   git switch feature/3-4-today-highlight
+   git pull
+2. Open docs/ai-log.md and change the row for story 3.4 from
+   "| 2026-12-07 | Member 3 | 3.4 |" to
+   "| 2026-12-07 | Member 2 | 3.4 |".
+   Change nothing else in the row.
+3. Run:
+   .\venv\Scripts\python.exe -m pytest -q
+   .\venv\Scripts\python.exe -m flake8 .
+   Both must pass. The expected result is 70 passed and 96.95% coverage.
+4. Amend the existing commit so the history stays to one commit:
+   git add docs/ai-log.md
+   git commit --amend --no-edit
+5. Rebase onto the latest dev, because the Product Owner has added rows to
+   docs/ai-log.md since your branch was pushed:
+   git fetch origin
+   git rebase origin/dev
+   If docs/ai-log.md conflicts, keep BOTH rows (the new PO row and your
+   corrected Member 2 row), then `git add docs/ai-log.md` and
+   `git rebase --continue`.
+6. Force-push your own branch:
+   git push --force-with-lease origin feature/3-4-today-highlight
+7. Open a PR into dev titled
+   "feat(calendar): highlight today and cover week boundaries".
+   In the body put:
+   - what changed: today's card gets a .today class and a "Today" label;
+   - the two Sunday/Monday boundary tests and the failing-then-passing page
+     test;
+   - the commands and results: 70 passed, 96.95%, flake8 clean;
+   - "Closes #14".
+   Request Eyad (`Eyad079`) as reviewer.
+8. Wait for lint-and-test to pass. After the review, squash-merge your PR,
+   switch to dev and pull.
+9. Send me: PR link, CI link, test output, and the commit hash on dev.
+
+CONSTRAINTS:
+- Do not push to dev or main.
+- Do not change the week API response shape.
+- Do not rewrite the code: it is already verified.
+- If the force-push is rejected, stop and tell me; do not use --force.
+````
+
+---
+
+## Member 3 — Eyad — Scrum Master — story 2.4 and process evidence
+
+````text
+You are helping me finish Sprint 4 in the repository at
+C:\Users\<me>\Documents\student-task-organizer (GitHub:
+https://github.com/LolzInZaHolz/student-task-organizer). I am Eyad (Member 3),
+the Scrum Master. I rotated into this role at Sprint 3; I was the Product Owner
+in Sprints 1–2. I have two jobs in this block: deliver story 2.4 and record the
+Sprint 4 process evidence. Do them in that order.
+
+PART A — STORY 2.4, SORT TASKS BY DUE DATE, EFFORT OR TITLE (#13)
+
 As a student I want to sort my tasks by due date, effort or title so the most
 urgent work is first.
 
@@ -47,7 +121,7 @@ Acceptance criteria (Given-When-Then):
 - Given the tasks page, When I choose a sort option, Then the list re-fetches in
   that order and the existing filters still work.
 
-FILES YOU OWN FOR THIS STORY:
+FILES YOU OWN FOR PART A:
 - routers/tasks.py
 - static/tasks.html
 - test_tasks.py
@@ -55,11 +129,11 @@ FILES YOU OWN FOR THIS STORY:
 Do not edit main.py, models.py, store.py, other routers, other static pages,
 conftest.py, CI files or requirements.txt.
 
-PROCESS:
+PART A PROCESS:
 1. Run:
    git switch dev
    git pull
-   git switch -c feature/2-4-task-sorting
+   git switch -c feature/3-2-task-sorting
 2. Read routers/tasks.py, models.py, test_tasks.py and static/tasks.html before
    changing anything.
 3. Write the failing tests in test_tasks.py first, using the existing add_task
@@ -85,108 +159,18 @@ PROCESS:
    .\venv\Scripts\python.exe -m pytest -q
    .\venv\Scripts\python.exe -m flake8 .
    Both must pass. Coverage must stay at or above 80%.
-7. Append one row to docs/ai-log.md: date, Member 2, 2.4, tool, prompt summary,
+7. Append one row to docs/ai-log.md: date, Member 3, 2.4, tool, prompt summary,
    what the AI produced, what you changed, PR number.
 8. Commit only your files:
    git add routers/tasks.py static/tasks.html test_tasks.py docs/ai-log.md
    git commit -m "feat(tasks): sort tasks by due date, effort or title"
 9. Push:
-   git push -u origin feature/2-4-task-sorting
+   git push -u origin feature/3-2-task-sorting
    Open a PR into dev titled
    "feat(tasks): sort tasks by due date, effort or title".
    In the body put: what changed, the five tests, the commands you ran, and
-   "Closes #13". Request the Scrum Master (Eyad — `Eyad079`) as reviewer,
-   with Ahmed Ramez as the fallback reviewer.
-10. Wait for lint-and-test to pass, get the review, squash-merge your own PR,
-    then switch to dev and pull. Tell me: PR link, CI link, test output, and the
-    commit hash on dev.
-
-CONSTRAINTS:
-- Do not push to dev or main.
-- Do not break the existing filters; sorting must compose with them.
-- Keep lines under 120 characters.
-- Show me the full diff and the test output before committing.
-- If a test fails for a reason outside your files, stop and explain instead of
-  editing another member's file.
-````
-
----
-
-## Member 3 — Eyad — Scrum Master — story 3.4 and process evidence
-
-````text
-You are helping me finish Sprint 4 in the repository at
-C:\Users\<me>\Documents\student-task-organizer (GitHub:
-https://github.com/LolzInZaHolz/student-task-organizer). I am Eyad (Member 3),
-the Scrum Master. I rotated into this role at Sprint 3; I was the Product Owner
-in Sprints 1–2. I have two jobs in this block: deliver story 3.4 and record the
-Sprint 4 process evidence. Do them in that order.
-
-PART A — STORY 3.4, HIGHLIGHT TODAY AND PROTECT WEEK BOUNDARIES (#14)
-
-As a student I want today highlighted in the week view, and I want tasks on the
-first and last day of the week to land in the right week.
-
-Acceptance criteria (Given-When-Then):
-- Given today falls inside the displayed week, When I open /week, Then today's
-  card has a visible "today" style and the heading includes "Today".
-- Given a task due on the Sunday that ends the week, When I request that week,
-  Then the task appears on Sunday and not in the following week.
-- Given a task due on the Monday before the requested week, When I request the
-  week, Then the task is not included.
-- Given any date in the week, When I request the week, Then the response starts
-  on that week's Monday (existing behaviour must keep passing).
-
-FILES YOU OWN FOR PART A:
-- static/week.html
-- static/style.css (add only a .day.today rule at the end)
-- test_calendar.py
-- docs/ai-log.md (append one row for this session)
-Do not edit main.py, models.py, store.py, routers/, other static pages,
-conftest.py, CI files or requirements.txt.
-
-PART A PROCESS:
-1. Run:
-   git switch dev
-   git pull
-   git switch -c feature/3-4-today-highlight
-2. Read routers/calendar.py, static/week.html, static/style.css and
-   test_calendar.py.
-3. Add the boundary tests in test_calendar.py using the existing add_task
-   helper:
-   - a task due on Sunday 2026-12-13 appears in the week starting 2026-12-07
-     at days[6], and is NOT in the week starting 2026-12-14
-   - a task due on Monday 2026-12-07 is NOT in the week starting 2026-12-14
-   Run: .\venv\Scripts\python.exe -m pytest -q
-   If the API already satisfies these tests, say so in the PR — the new tests
-   are the regression proof. Do not change the API response shape.
-4. In static/week.html, inside render(), compare day.date with the local date:
-   const today = iso(new Date());
-   if (day.date === today) {
-     card.classList.add("today");
-     heading.textContent = `${day.weekday} · Today`;
-   }
-   Add a .day.today rule at the END of static/style.css, for example a stronger
-   border and a subtle background using the existing --accent variable.
-5. Run:
-   .\venv\Scripts\python.exe -m pytest -q
-   .\venv\Scripts\python.exe -m flake8 .
-   Both must pass. Coverage must stay at or above 80%.
-6. Start the app and check visually:
-   .\venv\Scripts\python.exe -m uvicorn main:app --port 8000
-   Open http://127.0.0.1:8000/week and confirm today's card is marked.
-7. Append one row to docs/ai-log.md: date, Member 3, 3.4, tool, prompt summary,
-   what the AI produced, what you changed, PR number.
-8. Commit only your files:
-   git add static/week.html static/style.css test_calendar.py docs/ai-log.md
-   git commit -m "feat(calendar): highlight today and cover week boundaries"
-9. Push:
-   git push -u origin feature/3-4-today-highlight
-   Open a PR into dev titled
-   "feat(calendar): highlight today and cover week boundaries".
-   In the body put: what changed, the boundary tests, a screenshot of the
-   highlighted card, the commands you ran, and "Closes #14".
-   Request the Product Owner (Abdullah, LolzInZaHolz) as reviewer.
+   "Closes #13". Request Nour (`nourezzelhawary2005-hue`) or Ahmed Ramez
+   (`ahmedramez04`) as reviewer.
 10. Wait for lint-and-test to pass, get the review, squash-merge your own PR,
     then switch to dev and pull.
 
@@ -196,8 +180,9 @@ CONTEXT:
 - Team: Abdullah = Product Owner, Nour = Developer, Eyad = Scrum Master (me),
   Ahmed Ramez = Developer, Ahmed El Gendy = CI/CD.
 - Sprint 4 stories: #12 delete course (merged, PR #20), #15 warning filter
-  (merged, PR #21), #13 task sorting (Nour, in progress), #14 today highlight
-  (me, in progress), #16 release + smoke test (Ahmed El Gendy, in progress).
+  (merged, PR #21), #14 today highlight (Nour, branch pushed, PR pending),
+  #13 task sorting (me, Part A), #16 release + smoke test (Ahmed El Gendy,
+  in progress).
 - The evaluation form checks: 15+ Jira stories with GWT, PO/SM rotation at
   Sprint 3, velocity/burndown, Definition of Done, Sprint 4 retro, 3+ real
   users, 2+ feedback findings turned into Sprint 4 stories, PR reviews,
@@ -214,10 +199,14 @@ README.md. The Product Owner updates the README and the release notes.
 PART B TASKS, IN THIS ORDER:
 
 1. VERIFY JIRA (send the Product Owner the links and screenshots)
-   - Open the Jira board. Confirm 4 epics and at least 20 stories, each with
-     Given-When-Then acceptance criteria in the description.
+   - Open the live board:
+     https://n3ae.atlassian.net/jira/software/projects/STO/boards/1?filter=&groupBy=none
+   - Confirm 4 epics and at least 20 stories, each with Given-When-Then
+     acceptance criteria in the description.
    - Confirm Sprints 1–4 exist, Sprint 4 has its goal, and stories have story
      points and assignees.
+   - Reassign the two swapped stories in Jira: 2.4 task sorting to Eyad, 3.4
+     today highlight to Nour.
    - Confirm statuses: #12 and #15 Done; #13, #14 and #16 In Progress (or Done
      once merged).
    - Open Reports → Velocity and the Sprint 4 burndown. Screenshot both.
@@ -247,10 +236,12 @@ PART B TASKS, IN THIS ORDER:
    - Add the date of the retro and the attendees.
 
 4. REVIEW EVIDENCE
-   - Comment on PR #20 and PR #22 (both authored by the Product Owner) as the
-     Scrum Master: acceptance criteria met, tests pass, CI green.
-   - When #13 and #16 are opened, review them and leave an approval or a
-     specific comment. Do not approve your own PR (#14).
+   - Comment on PR #20, #22, #23, #24, #25, #26 and #27 (all authored by the
+     Product Owner) as the Scrum Master: acceptance criteria met, tests pass,
+     CI green. They are already merged, so leave a comment rather than a formal
+     approval.
+   - Review #14 (Nour) and #16 (Ahmed El Gendy) when they are open. Do not
+     approve your own PR (#13).
    - Update docs/review-log.md: PR, author, reviewer, decision, link, date.
    - Check branch protection:
        gh api repos/LolzInZaHolz/student-task-organizer/branches/dev/protection
@@ -264,6 +255,8 @@ PART B TASKS, IN THIS ORDER:
    - Prepare a 75-second process segment: Jira board, sprint goal, velocity,
      burndown, DoD, one retro action, one feedback finding and the story it
      created.
+   - Prepare a 90-second task segment: /tasks, filter by course, sort by due
+     date then effort, complete a task, delete a task.
    - Prepare 30-second answers to viva questions 5 (estimation/velocity),
      6 (retro action), and 7 (user feedback). Use docs/viva-prep.md.
    - Rehearse once with a timer.
@@ -314,7 +307,7 @@ CONTEXT:
   Ahmed El Gendy = CI/CD.
 - Live app: https://web-production-bb95bc5f.up.railway.app
 - Sprint 4 stories: #12 delete course (merged, PR #20), #15 warning filter
-  (merged, PR #21), #13 task sorting (Nour), #14 today highlight (Eyad),
+  (merged, PR #21), #13 task sorting (Eyad), #14 today highlight (Nour),
   #16 release + smoke test (Ahmed El Gendy).
 
 FILES YOU OWN:
@@ -347,9 +340,10 @@ TASKS:
      in tests.
 
 3. REVIEW THE OPEN PRs
-   - Review #13 (Nour) and #16 (Ahmed El Gendy) when they are open. Check the
-     acceptance criteria, read the diff, confirm lint-and-test is green, and
-     leave an approval or a specific comment. Do not approve your own PR.
+   - Review #13 (Eyad), #14 (Nour) and #16 (Ahmed El Gendy) when they are open.
+     Check the acceptance criteria, read the diff, confirm lint-and-test is
+     green, and leave an approval or a specific comment. Do not approve your
+     own PR.
    - Do not change branch protection or merge other people's PRs.
 
 4. AI LOG
@@ -382,7 +376,7 @@ PROCESS:
    Request the Product Owner (LolzInZaHolz) as reviewer.
 8. After the review, squash-merge your own PR, switch to dev and pull.
 9. Send the Product Owner: PR link, the live-verification file, the API status
-   codes, and the links to your reviews on #13 and #16.
+   codes, and the links to your reviews on #13, #14 and #16.
 
 CONSTRAINTS:
 - Do not push to dev or main.

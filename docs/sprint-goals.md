@@ -72,10 +72,14 @@ Docker image on Railway, tag `v1.1`, and rehearse the 15-minute evaluation
 | Story | Owner | Role | Outcome |
 | --- | --- | --- | --- |
 | 1.4 Delete a course safely | Member 1 | PO | `DELETE /api/courses/{id}` rejects courses that still have tasks |
-| 2.4 Task sorting | Member 2 | Dev | `?sort=due_date`, `?sort=effort`, `?sort=title` |
-| 3.4 Today highlight and boundary tests | Member 3 | SM | current day highlighted, week boundary tests |
+| 2.4 Task sorting | Member 3 | SM | `?sort=due_date`, `?sort=effort`, `?sort=title` |
+| 3.4 Today highlight and boundary tests | Member 2 | Dev | current day highlighted, week boundary tests |
 | 4.4 Warning type filter | Member 4 | Dev | `?type=exam_clash` / `?type=overload` |
 | 5.4 Release and deployment smoke test | Member 5 | CI-CD | `scripts/smoke_test.py`, Railway URL, `v1.1` notes |
+
+Nour and Eyad swapped the 2.4/3.4 delivery during Sprint 4: Nour had already
+built the week-view highlight, so he keeps 3.4 and Eyad takes 2.4 with the SM
+process evidence. Each member still delivers one Sprint 4 story.
 
 ### Sprint 4 metrics
 

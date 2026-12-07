@@ -11,8 +11,8 @@ Roles after the Sprint 3 rotation: **Member 1 (Abdullah) = Product Owner**,
 | --- | --- | --- |
 | 0:00–0:45 | Member 1 (PO) | The problem, the four epics, the Railway URL, the Jira board, the `v1.0` and `v1.1` tags. |
 | 0:45–2:15 | Member 1 (PO) | Story 1.1/1.4: add a course, show the colour, trigger the duplicate-name error, delete an empty course, show the `409` when a course still has tasks, point at the test. |
-| 2:15–3:45 | Member 2 (Dev) | Story 2.1/2.4: add an assignment and an exam, filter by course, sort by due date then effort, tick one complete, delete one, point at the tests. |
-| 3:45–5:15 | Member 3 (SM) | Story 3.1/3.4: open `/week`, point at today's highlighted card, move to next week, show per-day effort and the weekly total, mention the Sunday boundary test. |
+| 2:15–3:45 | Member 2 (Dev) | Story 3.1/3.4: open `/week`, point at today's highlighted card, move to next week, show per-day effort and the weekly total, mention the Sunday boundary test. |
+| 3:45–5:15 | Member 3 (SM) | Story 2.1/2.4: add an assignment and an exam, filter by course, sort by due date then effort, tick one complete, delete one, point at the tests. |
 | 5:15–6:45 | Member 4 (Dev) | Story 4.1/4.2/4.4: show an exam clash and an overload, filter to clashes only, complete a task and show the warning disappear. |
 | 6:45–8:00 | Member 3 (SM) | The process: Jira board with 4 epics and 20 stories, the Sprint 4 goal, velocity, burndown, Definition of Done, one retro action, one feedback finding and the story it created, `docs/ai-log.md`. |
 | 8:00–9:30 | Member 5 (CI/CD) | CI: flake8, 10 Gherkin scenarios, 67 tests and coverage above 80%, `docker build`, the container health check, the Railway deployment, `/api/health`, the smoke-test output, branch protection, rollback. |
