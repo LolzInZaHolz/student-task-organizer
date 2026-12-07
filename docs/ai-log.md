@@ -37,6 +37,7 @@ AI use is recorded here. The team reviews the log at the sprint retrospective.
 | 2026-12-07 | Member 1 | PO | Coding assistant | "Verify the Railway deployment and put the live URL into the docs." | `docs/railway-deploy.md`, README, release notes | Ran `/api/health`, `/`, `/tasks`, `/week`, `/warnings`, `/docs`; created and deleted a course and a task on the live URL | This PR |
 | 2026-12-07 | Member 1 | PO | Coding assistant | "Correct the team mapping: Abdullah PO, Nour Dev, Ahmed Ramez Dev, Eyad SM, Ahmed El Gendy CI/CD." | Corrected role tables, prompts, demo, viva, retro, review log and checklist | Re-checked each document for the old mapping; confirmed every member keeps one Sprint 4 story | This PR |
 | 2026-12-07 | Member 1 | PO | Coding assistant | "Audit the remaining Sprint 4 work and fix the story allocation." | Reassigned 3.4 to Nour and 2.4 to Eyad in the docs and prompts | Confirmed Nour's 3.4 branch passes 70 tests at 96.95%; kept one story per member | This PR |
+| 2026-12-07 | Member 2 | 3.4 | Coding assistant | "Highlight today in the week view and cover the Sunday and Monday week boundaries with tests." | Two boundary tests, a failing page test, a `today` class and label in `week.html`, and a `.today` rule | Confirmed the API already excluded out-of-week days; added the failing page test first, then made it pass; full suite 70 passed at 97% coverage | This PR |
 
 ## Corrections we made to AI output
 
