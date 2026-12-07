@@ -108,8 +108,8 @@ The prepared answers are in `docs/viva-prep.md`.
 | Member | Own work | Concept questions to prepare |
 | --- | --- | --- |
 | 1 (PO) | 1.4 delete course (#12, PR #20) | 4 DoD, 5 velocity, 7 feedback, 10 deployment |
-| 2 (Dev) | 2.4 task sorting (#13) | 8 CI, 9 Gherkin |
-| 3 (SM) | 3.4 today highlight (#14) + process evidence | 5 velocity, 6 retro, 7 feedback |
+| 2 (Dev) | 3.4 today highlight (#14) | 8 CI, 9 Gherkin |
+| 3 (SM) | 2.4 task sorting (#13) + process evidence | 5 velocity, 6 retro, 7 feedback |
 | 4 (Dev) | 4.4 warning filter (#15, PR #21) + live verification | 4 DoD, 8 CI, 11 AI |
 | 5 (CI-CD) | 5.4 smoke test (#16) | 8 CI, 10 deployment, 11 AI |
 
