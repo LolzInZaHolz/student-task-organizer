@@ -13,7 +13,7 @@ screenshot or a command you can open.
 | Date · hall / lab · start–end | to fill |
 | Repository | <https://github.com/LolzInZaHolz/student-task-organizer> |
 | Deployed app URL | <https://web-production-bb95bc5f.up.railway.app> |
-| Jira board link | add the Jira board URL |
+| Jira board link | <https://n3ae.atlassian.net/jira/software/projects/STO/boards/1?filter=&groupBy=none> |
 | Examiner | Dr Cherry Aly |
 
 | # | Student ID | Name | Role | Present |
@@ -119,7 +119,7 @@ The prepared answers are in `docs/viva-prep.md`.
       a branch, and Eyad and Ahmed El Gendy still need to author and merge
       theirs. All five accounts are now collaborators.
 - [x] **Live Railway URL** pasted into the README and the form.
-- [ ] **Jira board link** pasted into the README and the form.
+- [x] **Jira board link** pasted into the README and the form.
 - [ ] **Reviews** on #13, #14 and #16, plus comments on #20 and #22.
 - [ ] **`v1.1` tag** after the `dev → main` merge.
 - [ ] **Seed data** added after the final redeploy.
