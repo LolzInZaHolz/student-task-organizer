@@ -67,6 +67,12 @@
           <option value="false">Open</option>
           <option value="true">Completed</option>
         </select>
+        <select id="sort-by">
+          <option value="">Default</option>
+          <option value="due_date">Due date</option>
+          <option value="effort">Effort</option>
+          <option value="title">Title</option>
+        </select>
       </div>
     </section>
 
@@ -91,6 +97,7 @@
     const filterCourse = document.querySelector("#filter-course");
     const filterType = document.querySelector("#filter-type");
     const filterCompleted = document.querySelector("#filter-completed");
+    const sortSelect = document.querySelector("#sort-by");
 
     const courses = new Map();
 
@@ -159,6 +166,7 @@
       if (filterCourse.value) params.set("course_id", filterCourse.value);
       if (filterType.value) params.set("type", filterType.value);
       if (filterCompleted.value) params.set("completed", filterCompleted.value);
+      if (sortSelect.value) params.set("sort", sortSelect.value);
       const suffix = params.toString();
       return suffix ? `?${suffix}` : "";
     }
@@ -244,6 +252,7 @@
     for (const filter of [filterCourse, filterType, filterCompleted]) {
       filter.addEventListener("change", loadTasks);
     }
+    sortSelect.addEventListener("change", loadTasks);
 
     (async () => {
       await loadCourses();
