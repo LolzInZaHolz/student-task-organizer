@@ -4,9 +4,9 @@ The examiner asks each member **two questions**: one about their own work
 (questions 1–3) and one from the concept bank (4–11). Prepare your own answers;
 do not read this file aloud.
 
-Roles after the Sprint 3 rotation: **Member 1 = Product Owner**,
-**Member 2 = Developer**, **Member 3 = Developer**, **Member 4 = Scrum Master**,
-**Member 5 = CI-CD**.
+Roles after the Sprint 3 rotation: **Member 1 (Abdullah) = Product Owner**,
+**Member 2 (Nour) = Developer**, **Member 3 (Eyad) = Scrum Master**,
+**Member 4 (Ahmed Ramez) = Developer**, **Member 5 (Ahmed El Gendy) = CI-CD**.
 
 ## Own work (questions 1–3)
 
@@ -35,9 +35,11 @@ Roles after the Sprint 3 rotation: **Member 1 = Product Owner**,
 - **Why this design:** partial updates avoid forcing the client to resend the
   whole task; sorting is a query concern and must not change the stored order.
 
-### Member 3 — Developer
+### Member 3 — Scrum Master (Product Owner in Sprints 1–2)
 
 - **Story:** 3.1 week view and 3.4 today highlight (#14).
+- **Process work:** runs the ceremonies, chases reviews, maintains the retro,
+  the review log and the feedback record, and presents the process evidence.
 - **Code:** `routers/calendar.py` — any date is normalised to the Monday of its
   week, each day sums its own effort, and the week sums the days.
   `static/week.html` compares each day with the local date and marks today.
@@ -46,11 +48,11 @@ Roles after the Sprint 3 rotation: **Member 1 = Product Owner**,
 - **Why this design:** a week is a product concept, not a raw date range, so the
   API should accept any day and still return the same Monday-to-Sunday view.
 
-### Member 4 — Scrum Master (Product Owner in Sprints 1–2)
+### Member 4 — Developer
 
 - **Stories:** 4.1 exam clash, 4.2 overload, and 4.4 warning filter (#15, PR #21).
-- **Process work:** runs the ceremonies, chases reviews, maintains the retro,
-  the review log and the feedback record, and presents the process evidence.
+- **Verification:** re-ran the type filter on the live Railway deployment and
+  recorded the checks in `docs/live-verification.md`.
 - **Code:** `routers/warnings.py` — exams are grouped by date, the overload rule
   uses a two-day sliding window, completed tasks are excluded, and duplicate
   windows are suppressed with a key.

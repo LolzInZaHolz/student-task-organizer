@@ -11,12 +11,12 @@ The PO and SM roles rotate at Sprint 3 to satisfy the rubric:
 | ------ | ---------- | ---------- |
 | 1 | Scrum Master | **Product Owner** |
 | 2 | Developer | Developer |
-| 3 | Developer | Developer |
-| 4 | **Product Owner** | **Scrum Master** |
+| 3 | **Product Owner** | **Scrum Master** |
+| 4 | Developer | Developer |
 | 5 | CI-CD | CI-CD |
 
-Member 1 and Member 4 swapped the PO and SM roles at Sprint 3. Member 1 owns
-the product vision, backlog and Jira board from Sprint 3; Member 4 runs the
+Member 1 and Member 3 swapped the PO and SM roles at Sprint 3. Member 1 owns
+the product vision, backlog and Jira board from Sprint 3; Member 3 runs the
 ceremonies, reviews and the Sprint 4 retro. The story allocation below does not
 change — every member still delivers one story per sprint.
 
@@ -29,8 +29,8 @@ user can reach in the browser and that CI tests.
 | --- | --- | --- | --- |
 | 1.1 Add and list courses | Member 1 | SM | `POST/GET /api/courses` and the course page |
 | 2.1 Create and list tasks | Member 2 | Dev | `POST/GET /api/tasks` and the task page |
-| 3.1 Week view API | Member 3 | Dev | `GET /api/calendar/week` groups tasks by day |
-| 4.1 Exam clash warning | Member 4 | PO | `GET /api/warnings` flags two exams on one day |
+| 3.1 Week view API | Member 3 | PO | `GET /api/calendar/week` groups tasks by day |
+| 4.1 Exam clash warning | Member 4 | Dev | `GET /api/warnings` flags two exams on one day |
 | 5.1 CI pipeline and branch protection | Member 5 | CI-CD | `lint-and-test` runs on every pull request |
 
 ## Sprint 2 — Harden and test
@@ -42,8 +42,8 @@ coverage and Gherkin gates are enforced by CI.
 | --- | --- | --- | --- |
 | 1.2 Course validation and duplicate handling | Member 1 | SM | trimmed names, `409` on duplicates, colour format check |
 | 2.2 Edit, complete and delete tasks | Member 2 | Dev | `PATCH` and `DELETE /api/tasks/{id}` |
-| 3.2 Weekly effort totals | Member 3 | Dev | per-day and per-week effort hours |
-| 4.2 Overload warning rule | Member 4 | PO | more than three deadlines in two days |
+| 3.2 Weekly effort totals | Member 3 | PO | per-day and per-week effort hours |
+| 4.2 Overload warning rule | Member 4 | Dev | more than three deadlines in two days |
 | 5.2 Coverage gate and Gherkin suite | Member 5 | CI-CD | `--cov-fail-under=80` and ten passing scenarios |
 
 ## Sprint 3 — Workload intelligence and UX
@@ -55,13 +55,13 @@ deployment path and health check are in place.
 | --- | --- | --- | --- |
 | 1.3 Course colour and detail endpoint | Member 1 | PO | `GET /api/courses/{id}`, colour shown in lists |
 | 2.3 Task filters | Member 2 | Dev | filter by course, type and completion |
-| 3.3 Week page | Member 3 | Dev | seven-day grid with previous/next week |
-| 4.3 Warnings page | Member 4 | SM | clash and overload badges with affected tasks |
+| 3.3 Week page | Member 3 | SM | seven-day grid with previous/next week |
+| 4.3 Warnings page | Member 4 | Dev | clash and overload badges with affected tasks |
 | 5.3 Public deployment and health check | Member 5 | CI-CD | Docker build, Railway deployment, `/api/health` |
 
-Sprint 3 is also the rotation point: Member 1 moved from SM to PO and Member 4
-from Developer to SM. The change is visible in the Sprint 3 commit history and
-in the Jira board.
+Sprint 3 is also the rotation point: Member 1 moved from SM to PO and Member 3
+from PO to SM. The change is visible in the Sprint 3 commit history and in the
+Jira board.
 
 ## Sprint 4 — Release v1.0 and v1.1
 
@@ -73,8 +73,8 @@ Docker image on Railway, tag `v1.1`, and rehearse the 15-minute evaluation
 | --- | --- | --- | --- |
 | 1.4 Delete a course safely | Member 1 | PO | `DELETE /api/courses/{id}` rejects courses that still have tasks |
 | 2.4 Task sorting | Member 2 | Dev | `?sort=due_date`, `?sort=effort`, `?sort=title` |
-| 3.4 Today highlight and boundary tests | Member 3 | Dev | current day highlighted, week boundary tests |
-| 4.4 Warning type filter | Member 4 | SM | `?type=exam_clash` / `?type=overload` |
+| 3.4 Today highlight and boundary tests | Member 3 | SM | current day highlighted, week boundary tests |
+| 4.4 Warning type filter | Member 4 | Dev | `?type=exam_clash` / `?type=overload` |
 | 5.4 Release and deployment smoke test | Member 5 | CI-CD | `scripts/smoke_test.py`, Railway URL, `v1.1` notes |
 
 ### Sprint 4 metrics
