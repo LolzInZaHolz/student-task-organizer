@@ -48,11 +48,13 @@ jobs:
         run: pytest -q
 
       - name: Build Docker image
-        run: docker build -t student-task-organizer:ci .
+        # Disable GPU (CUDA_VISIBLE_DEVICES="") to avoid runner hardware errors
+        run: CUDA_VISIBLE_DEVICES="" docker build -t student-task-organizer:ci .
 
       - name: Smoke-test the Docker image
+        # Disable GPU in container to avoid runner hardware errors
         run: |
-          docker run -d --name sto -p 8000:8000 student-task-organizer:ci
+          docker run -d --name sto -p 8000:8000 --env CUDA_VISIBLE_DEVICES="" student-task-organizer:ci
           for i in $(seq 1 20); do
             if curl -fsS http://localhost:8000/api/health; then
               echo "container healthy"
