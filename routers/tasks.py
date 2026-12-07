@@ -1,4 +1,4 @@
-from typing import Optional
+from typing import Literal, Optional
 
 from fastapi import APIRouter, HTTPException, Query, Response
 
@@ -39,14 +39,22 @@ def get_tasks(
     course_id: Optional[int] = Query(default=None),
     task_type: Optional[TaskType] = Query(default=None, alias="type"),
     completed: Optional[bool] = Query(default=None),
+    sort: Optional[Literal["due_date", "effort", "title"]] = Query(default=None),
 ) -> list[Task]:
-    return [
+    results = [
         task
         for task in tasks_db
         if (course_id is None or task.course_id == course_id)
         and (task_type is None or task.type == task_type)
         and (completed is None or task.completed == completed)
     ]
+    if sort == "due_date":
+        results = sorted(results, key=lambda t: t.due_date)
+    elif sort == "effort":
+        results = sorted(results, key=lambda t: t.effort_hours, reverse=True)
+    elif sort == "title":
+        results = sorted(results, key=lambda t: t.title.lower())
+    return results
 
 
 @router.get("/{task_id}", response_model=Task)

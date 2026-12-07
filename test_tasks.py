@@ -1,4 +1,4 @@
-def add_task(client, course, **overrides):
+﻿def add_task(client, course, **overrides):
     payload = {
         "course_id": course["id"],
         "title": "Database coursework",
@@ -150,3 +150,53 @@ def test_delete_task(client, course):
 
 def test_delete_missing_task(client):
     assert client.delete("/api/tasks/999").status_code == 404
+
+
+def test_sort_by_due_date_earliest_first(client, course):
+    add_task(client, course, title="Later", due_date="2026-12-15", effort_hours=1.0)
+    add_task(client, course, title="Sooner", due_date="2026-12-10", effort_hours=2.0)
+    add_task(client, course, title="Now", due_date="2026-12-12", effort_hours=3.0)
+
+    body = client.get("/api/tasks?sort=due_date").json()
+    assert len(body) == 3
+    assert body[0]["title"] == "Sooner"
+    assert body[1]["title"] == "Now"
+    assert body[2]["title"] == "Later"
+
+
+def test_sort_by_effort_highest_first(client, course):
+    add_task(client, course, title="Small", due_date="2026-12-15", effort_hours=1.0)
+    add_task(client, course, title="Huge", due_date="2026-12-10", effort_hours=5.0)
+    add_task(client, course, title="Medium", due_date="2026-12-12", effort_hours=3.0)
+
+    body = client.get("/api/tasks?sort=effort").json()
+    assert len(body) == 3
+    assert body[0]["title"] == "Huge"
+    assert body[1]["title"] == "Medium"
+    assert body[2]["title"] == "Small"
+
+
+def test_sort_by_title_case_insensitive(client, course):
+    add_task(client, course, title="banana", due_date="2026-12-15", effort_hours=1.0)
+    add_task(client, course, title="Apple", due_date="2026-12-10", effort_hours=2.0)
+    add_task(client, course, title="Cherry", due_date="2026-12-12", effort_hours=3.0)
+
+    body = client.get("/api/tasks?sort=title").json()
+    assert len(body) == 3
+    assert body[0]["title"] == "Apple"
+    assert body[1]["title"] == "banana"
+    assert body[2]["title"] == "Cherry"
+
+
+def test_no_sort_keeps_insertion_order(client, course):
+    add_task(client, course, title="First", due_date="2026-12-15", effort_hours=1.0)
+    add_task(client, course, title="Second", due_date="2026-12-10", effort_hours=2.0)
+
+    body = client.get("/api/tasks").json()
+    titles = [t["title"] for t in body]
+    assert titles == ["First", "Second"]
+
+
+def test_unknown_sort_returns_422(client, course):
+    r = client.get("/api/tasks?sort=banana")
+    assert r.status_code == 422
