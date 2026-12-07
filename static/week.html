@@ -66,12 +66,18 @@
         `${week.start} to ${week.end} \u00b7 ` +
         `${week.total_effort_hours}h of effort across the week`;
 
+      const today = iso(new Date());
+
       for (const day of week.days) {
+        const isToday = day.date === today;
         const card = document.createElement("section");
         card.className = "card day";
+        if (isToday) {
+          card.classList.add("today");
+        }
 
         const heading = document.createElement("h2");
-        heading.textContent = `${day.weekday}`;
+        heading.textContent = isToday ? `${day.weekday} \u00b7 Today` : `${day.weekday}`;
         card.append(heading);
 
         const date = document.createElement("p");
