@@ -168,10 +168,14 @@ The PO and SM roles rotated at Sprint 3.
 | Member | Sprint 1–2 role | Sprint 3–4 role | Sprint 4 story |
 | ------ | --------------- | --------------- | -------------- |
 | 1 — Abdullah | Scrum Master | **Product Owner** | 1.4 Delete course |
-| 2 — Nour | Developer | Developer | 2.4 Task sorting |
-| 3 — Eyad | **Product Owner** | **Scrum Master** | 3.4 Today highlight |
+| 2 — Nour | Developer | Developer | 3.4 Today highlight |
+| 3 — Eyad | **Product Owner** | **Scrum Master** | 2.4 Task sorting |
 | 4 — Ahmed Ramez | Developer | Developer | 4.4 Type filter |
 | 5 — Ahmed El Gendy | CI-CD | CI-CD | 5.4 Release + smoke test |
+
+Nour and Eyad swapped the 2.4/3.4 delivery so each still owns exactly one Sprint
+4 story: Nour built the week-view highlight, and Eyad takes task sorting together
+with the Scrum Master process evidence.
 
 Sprint goals and story details are in
 [`docs/sprint-goals.md`](docs/sprint-goals.md). The role rotation is recorded in

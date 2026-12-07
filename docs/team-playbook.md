@@ -11,8 +11,8 @@ Repository: <https://github.com/LolzInZaHolz/student-task-organizer>
 | Member | Name / GitHub account | Sprint 1–2 role | Sprint 3–4 role | Sprint 4 story |
 | --- | --- | --- | --- | --- |
 | 1 | Abdullah — `LolzInZaHolz` | Scrum Master | **Product Owner** | 1.4 Delete a course — merged (#20) |
-| 2 | Nour — `nourezzelhawary2005-hue` | Developer | **Developer** | 2.4 Task sorting (#13) |
-| 3 | Eyad — `Eyad079` | **Product Owner** | **Scrum Master** | 3.4 Today highlight (#14) |
+| 2 | Nour — `nourezzelhawary2005-hue` | Developer | **Developer** | 3.4 Today highlight (#14) |
+| 3 | Eyad — `Eyad079` | **Product Owner** | **Scrum Master** | 2.4 Task sorting (#13) + process evidence |
 | 4 | Ahmed Ramez — `ahmedramez04` | Developer | **Developer** | 4.4 Warning type filter — merged (#21) |
 | 5 | Ahmed El Gendy — `ahmedelgendy227` | CI-CD | **CI-CD** | 5.4 Release + smoke test (#16) |
 
@@ -38,10 +38,14 @@ segment and the retro as SM.
 | Story | Owner | Branch / PR | Status |
 | --- | --- | --- | --- |
 | 1.4 Delete a course safely | Member 1 (Abdullah) | `feature/1-4-delete-course`, PR #20 | Merged |
-| 2.4 Sort tasks | Member 2 (Nour) | `feature/2-4-task-sorting` | In progress |
-| 3.4 Today highlight | Member 3 (Eyad) | `feature/3-4-today-highlight` | In progress |
+| 3.4 Today highlight | Member 2 (Nour) | `feature/3-4-today-highlight` | Branch pushed; PR pending |
+| 2.4 Sort tasks | Member 3 (Eyad) | `feature/3-2-task-sorting` | In progress |
 | 4.4 Filter warnings by type | Member 4 (Ahmed Ramez) | `feature/4-4-warning-filter`, PR #21 | Merged |
 | 5.4 Release + smoke test | Member 5 (Ahmed El Gendy) | `feature/5-4-release-smoke-test` | In progress |
+
+Nour and Eyad swapped the 3.4/2.4 delivery after the Sprint 3 rotation. Nour
+keeps the week-view story he built; Eyad takes task sorting with the SM process
+evidence. Each member still owns one Sprint 4 story.
 
 The copy-paste prompts for Members 2, 3, 4 and 5 are in
 [`sprint-4-prompts.md`](sprint-4-prompts.md).
@@ -81,7 +85,7 @@ The copy-paste prompts for Members 2, 3, 4 and 5 are in
    move it to *In progress* on the Jira board.
 2. **Update `dev`:** `git switch dev` then `git pull`.
 3. **Branch:** `git switch -c feature/<story>-<slug>` (for example
-   `feature/2-4-task-sorting`).
+   `feature/3-2-task-sorting`).
 4. **Read first, then change.** Read the files you own and the existing tests
    before editing. Do not touch files owned by other members.
 5. **Write the failing test first.** Run `pytest -q` and watch it fail.
