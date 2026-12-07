@@ -1,4 +1,6 @@
-# Student Task Organizer
+﻿# Student Task Organizer
+
+![CI](https://github.com/LolzInZaHolz/student-task-organizer/actions/workflows/ci.yml/badge.svg)](https://github.com/LolzInZaHolz/student-task-organizer/actions/workflows/ci.yml)
 
 A student planner built as a course project: register your courses, add
 assignments and exams with due dates and estimated effort, see the week ahead,
@@ -60,15 +62,15 @@ CI builds the image and smoke-tests `/api/health` inside the container.
 | Method | Path                      | Purpose                       | Responses             |
 | ------ | ------------------------- | ----------------------------- | --------------------- |
 | GET    | `/api/health`             | Deployment health check       | 200                   |
-| POST   | `/api/courses`            | Register a course             | 201 · 400 · 409 · 422 |
+| POST   | `/api/courses`            | Register a course             | 201 Â· 400 Â· 409 Â· 422 |
 | GET    | `/api/courses`            | List courses                  | 200                   |
-| GET    | `/api/courses/{id}`       | Fetch one course              | 200 · 404             |
-| POST   | `/api/tasks`              | Create a task                 | 201 · 404 · 422       |
+| GET    | `/api/courses/{id}`       | Fetch one course              | 200 Â· 404             |
+| POST   | `/api/tasks`              | Create a task                 | 201 Â· 404 Â· 422       |
 | GET    | `/api/tasks`              | List/filter tasks             | 200                   |
-| GET    | `/api/tasks/{id}`         | Fetch one task                | 200 · 404             |
-| PATCH  | `/api/tasks/{id}`         | Edit or complete a task       | 200 · 404 · 422       |
-| DELETE | `/api/tasks/{id}`         | Delete a task                 | 204 · 404             |
-| GET    | `/api/calendar/week`      | Week view (`?start=YYYY-MM-DD`) | 200 · 422           |
+| GET    | `/api/tasks/{id}`         | Fetch one task                | 200 Â· 404             |
+| PATCH  | `/api/tasks/{id}`         | Edit or complete a task       | 200 Â· 404 Â· 422       |
+| DELETE | `/api/tasks/{id}`         | Delete a task                 | 204 Â· 404             |
+| GET    | `/api/calendar/week`      | Week view (`?start=YYYY-MM-DD`) | 200 Â· 422           |
 | GET    | `/api/warnings`           | Exam clashes and overloads    | 200                   |
 
 Task filters: `?course_id=`, `?type=assignment|exam`, `?completed=true|false`.
@@ -112,32 +114,32 @@ or `?sort=title` (case-insensitive). Sorting composes with the filters.
 
 ```text
 .
-├── .github/workflows/ci.yml   # lint, Gherkin count and coverage on every PR
-├── .coveragerc                # coverage scope and 80% gate
-├── .flake8                    # linter configuration
-├── main.py                    # app setup, router wiring, page routes
-├── models.py                  # Pydantic models shared by every feature
-├── store.py                   # in-memory lists (the seam for a database)
-├── conftest.py                # shared pytest fixtures
-├── routers/
-│   ├── courses.py             # EPIC-01 - Member 1
-│   ├── tasks.py               # EPIC-02 - Members 2 and 5
-│   ├── calendar.py            # EPIC-03 - Member 3
-│   └── warnings.py            # EPIC-04 - Member 4
-├── features/                  # Gherkin scenarios (pytest-bdd)
-├── test_bdd.py                # step definitions for the features
-├── test_courses.py            # course tests
-├── test_tasks.py              # task tests
-├── test_calendar.py           # week view tests
-├── test_warnings.py           # warning rule tests
-├── test_pages.py              # page and health smoke tests
-├── static/                    # shared CSS and one page per epic
-├── docs/                      # process artefacts (see below)
-├── scripts/                   # deployment smoke test (story 5.4)
-├── railway.json               # Railway Docker build and health check
-├── render.yaml                # Render alternative blueprint
-├── Procfile                   # generic process definition
-└── requirements.txt           # pinned dependencies (CI uses the same file)
+â”œâ”€â”€ .github/workflows/ci.yml   # lint, Gherkin count and coverage on every PR
+â”œâ”€â”€ .coveragerc                # coverage scope and 80% gate
+â”œâ”€â”€ .flake8                    # linter configuration
+â”œâ”€â”€ main.py                    # app setup, router wiring, page routes
+â”œâ”€â”€ models.py                  # Pydantic models shared by every feature
+â”œâ”€â”€ store.py                   # in-memory lists (the seam for a database)
+â”œâ”€â”€ conftest.py                # shared pytest fixtures
+â”œâ”€â”€ routers/
+â”‚   â”œâ”€â”€ courses.py             # EPIC-01 - Member 1
+â”‚   â”œâ”€â”€ tasks.py               # EPIC-02 - Members 2 and 5
+â”‚   â”œâ”€â”€ calendar.py            # EPIC-03 - Member 3
+â”‚   â””â”€â”€ warnings.py            # EPIC-04 - Member 4
+â”œâ”€â”€ features/                  # Gherkin scenarios (pytest-bdd)
+â”œâ”€â”€ test_bdd.py                # step definitions for the features
+â”œâ”€â”€ test_courses.py            # course tests
+â”œâ”€â”€ test_tasks.py              # task tests
+â”œâ”€â”€ test_calendar.py           # week view tests
+â”œâ”€â”€ test_warnings.py           # warning rule tests
+â”œâ”€â”€ test_pages.py              # page and health smoke tests
+â”œâ”€â”€ static/                    # shared CSS and one page per epic
+â”œâ”€â”€ docs/                      # process artefacts (see below)
+â”œâ”€â”€ scripts/                   # deployment smoke test (story 5.4)
+â”œâ”€â”€ railway.json               # Railway Docker build and health check
+â”œâ”€â”€ render.yaml                # Render alternative blueprint
+â”œâ”€â”€ Procfile                   # generic process definition
+â””â”€â”€ requirements.txt           # pinned dependencies (CI uses the same file)
 ```
 
 ## Branching and CI
@@ -165,13 +167,13 @@ red build cannot be merged. The per-member runbook is in
 Five members, one story per member per sprint, four sprints (twenty stories).
 The PO and SM roles rotated at Sprint 3.
 
-| Member | Sprint 1–2 role | Sprint 3–4 role | Sprint 4 story |
+| Member | Sprint 1â€“2 role | Sprint 3â€“4 role | Sprint 4 story |
 | ------ | --------------- | --------------- | -------------- |
-| 1 — Abdullah | Scrum Master | **Product Owner** | 1.4 Delete course |
-| 2 — Nour | Developer | Developer | 3.4 Today highlight |
-| 3 — Eyad | **Product Owner** | **Scrum Master** | 2.4 Task sorting |
-| 4 — Ahmed Ramez | Developer | Developer | 4.4 Type filter |
-| 5 — Ahmed El Gendy | CI-CD | CI-CD | 5.4 Release + smoke test |
+| 1 â€” Abdullah | Scrum Master | **Product Owner** | 1.4 Delete course |
+| 2 â€” Nour | Developer | Developer | 3.4 Today highlight |
+| 3 â€” Eyad | **Product Owner** | **Scrum Master** | 2.4 Task sorting |
+| 4 â€” Ahmed Ramez | Developer | Developer | 4.4 Type filter |
+| 5 â€” Ahmed El Gendy | CI-CD | CI-CD | 5.4 Release + smoke test |
 
 Nour and Eyad swapped the 2.4/3.4 delivery so each still owns exactly one Sprint
 4 story: Nour built the week-view highlight, and Eyad takes task sorting together
@@ -182,10 +184,10 @@ Sprint goals and story details are in
 [`docs/team-playbook.md`](docs/team-playbook.md).
 
 Sprint 4 issues (one per member, open for their own commit):
-[#12 delete a course](https://github.com/LolzInZaHolz/student-task-organizer/issues/12) ·
-[#13 task sorting](https://github.com/LolzInZaHolz/student-task-organizer/issues/13) ·
-[#14 today highlight](https://github.com/LolzInZaHolz/student-task-organizer/issues/14) ·
-[#15 warning filter](https://github.com/LolzInZaHolz/student-task-organizer/issues/15) ·
+[#12 delete a course](https://github.com/LolzInZaHolz/student-task-organizer/issues/12) Â·
+[#13 task sorting](https://github.com/LolzInZaHolz/student-task-organizer/issues/13) Â·
+[#14 today highlight](https://github.com/LolzInZaHolz/student-task-organizer/issues/14) Â·
+[#15 warning filter](https://github.com/LolzInZaHolz/student-task-organizer/issues/15) Â·
 [#16 release smoke test](https://github.com/LolzInZaHolz/student-task-organizer/issues/16).
 
 ## Deployment
@@ -198,7 +200,7 @@ guide is in [`docs/railway-deploy.md`](docs/railway-deploy.md).
    branch (switch to `main` at release).
 2. Railway detects the `Dockerfile`; `railway.json` sets the Dockerfile builder
    and the `/api/health` health check.
-3. **Settings → Networking → Generate Domain** to get the public
+3. **Settings â†’ Networking â†’ Generate Domain** to get the public
    `https://<service>.up.railway.app` URL.
 4. Confirm `<url>/api/health` returns `{"status":"ok"}` and open `/`, `/tasks`,
    `/week` and `/warnings`.
@@ -207,7 +209,7 @@ guide is in [`docs/railway-deploy.md`](docs/railway-deploy.md).
 `render.yaml` is kept as an alternative blueprint (Docker runtime, same
 `/api/health` check). The `Procfile` is a generic fallback.
 
-To roll back on Railway, open **Deployments → Redeploy** on the last good
+To roll back on Railway, open **Deployments â†’ Redeploy** on the last good
 deployment, or revert the bad commit on `main` and let Railway redeploy.
 
 > The in-memory store resets when the service restarts. That is acceptable for
@@ -261,3 +263,4 @@ deployment, or revert the bad commit on `main` and let Railway redeploy.
 - [ ] PR reviews recorded in `docs/review-log.md`.
 - [ ] `v1.1` tag after the Sprint 4 stories merge.
 - [ ] Ten-minute demo rehearsed with every member speaking.
+
