@@ -6,7 +6,7 @@ list in Sprint 1 and applies it to every story in every sprint.
 ## Code
 
 - [ ] The behaviour in the story's Given-When-Then criteria is implemented.
-- [ ] The code is on a feature branch named `story/<id>-<slug>` and reaches
+- [ ] The code is on a feature branch named `feature/<story>-<slug>` and reaches
       `dev` through a pull request.
 - [ ] At least one teammate has reviewed the pull request and the
       `lint-and-test` check is green.
@@ -38,7 +38,11 @@ list in Sprint 1 and applies it to every story in every sprint.
 
 ## Release
 
-- [ ] The change is deployed to the public URL and smoke-tested there.
+- [ ] The Docker image builds (`docker build`) and the container serves
+      `/api/health` before the change is deployed.
+- [ ] The change is deployed to the Railway URL and smoke-tested there.
 - [ ] The version in `main.py` is bumped when the release is cut.
 - [ ] `v1.0` is tagged only when all four epics pass this checklist on the
       deployed app.
+- [ ] `v1.1` is tagged after the Sprint 4 stories pass this checklist; a
+      published tag is never moved.

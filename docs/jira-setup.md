@@ -11,22 +11,26 @@ contains everything needed to recreate the board in a few minutes.
 
 ## 2. Import the backlog
 
-1. Go to **Issues → Import issues → CSV**.
-2. Upload `docs/jira-backlog.csv`.
+Use `docs/jira-import.csv`. It is the import-safe file with **4 epics and 20
+stories** (five per sprint).
+
+1. Go to **Settings → System → External system import → CSV** (or
+   **Issues → Import issues → CSV**).
+2. Upload `docs/jira-import.csv`.
 3. Map the columns:
+   - `Work item ID` → Work item ID
+   - `Work type` → Work type
    - `Summary` → Summary
-   - `Issue Type` → Issue Type
-   - `Epic Name` → Epic Name
-   - `Epic Link` → Epic Link
    - `Description` → Description
-   - `Story Points` → Story Points
-   - `Sprint` → Sprint
-   - `Assignee` → Assignee
-   - `Labels` → Labels
-   - `Status` → Status
+   - `Parent` → Parent
    - `Priority` → Priority
-4. Import. The file contains **4 epics and 20 stories** (five per sprint), so
-   the 15+ story requirement is met with room to spare.
+   - `Story Points` → Story Points
+4. Value mapping: `Epic → Epic`, `Story → Story`.
+5. Import. The 15+ story requirement is met with room to spare.
+
+`docs/jira-backlog.csv` is the older flat file kept for reference; it uses
+`Issue Type`, `Epic Name`, `Epic Link`, `Sprint` and `Assignee` columns. Either
+file works, but `jira-import.csv` preserves the epic → story hierarchy.
 
 If the import maps `Status` incorrectly, import everything as `To Do` and move
 the first three sprints to `Done` by hand — that matches the repository history.
@@ -41,7 +45,7 @@ Create four sprints with these names and goals (also in
 | Sprint 1 | Walking skeleton: one end-to-end slice per epic, CI on every PR. |
 | Sprint 2 | Harden and test: validation, filters, 80% coverage, five Gherkin scenarios. |
 | Sprint 3 | Workload intelligence and UX: polished pages and a public deployment. |
-| Sprint 4 | Release v1.0: deployed, documented, demo rehearsed, retro written. |
+| Sprint 4 | Release v1.0, then v1.1: Sprint 4 stories, Railway deployment, demo rehearsed, retro written. |
 
 ## 4. Board and reports
 
@@ -56,5 +60,5 @@ Create four sprints with these names and goals (also in
 ## 5. Links for the evaluation form
 
 - Repository: `https://github.com/LolzInZaHolz/student-task-organizer`
-- Deployed app: fill in after the Render deployment (see `README.md`)
+- Deployed app: fill in after the Railway deployment (see `README.md`)
 - Jira board: copy the board URL from your Jira site
