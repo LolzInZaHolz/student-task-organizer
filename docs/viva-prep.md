@@ -1,79 +1,138 @@
-# Viva preparation
+# Viva preparation — Part B
 
-The examiner asks each member to show a story, explain their code and its test,
-and answer one Agile or engineering-practice question. Use the prompts below to
-prepare; answer from your own work, not from memory of this file.
+The examiner asks each member **two questions**: one about their own work
+(questions 1–3) and one from the concept bank (4–11). Prepare your own answers;
+do not read this file aloud.
 
-## For every member
+Current roles after the Sprint 3 rotation: **Member 3 = PO**, **Member 4 = SM**.
 
-Be ready to open:
+## Own work (questions 1–3)
 
-1. Your Jira story with its Given-When-Then criteria.
-2. The pull request that delivered it and your commit in the history.
-3. The test file that proves it, and run `pytest -q` on the spot.
+### Member 1 — Developer (PO in Sprint 1–2)
 
-## Member 1 — Product Owner
+- **Story:** 1.1 add/list courses and 1.4 delete a course safely (#12, PR #20).
+- **Code:** `routers/courses.py` — duplicate names return `409`, ids come from
+  `max(id) + 1`, colour is validated as `#RRGGBB`, and delete refuses with `409`
+  when `tasks_db` still holds a task for the course.
+- **Test:** `test_courses.py::test_duplicate_name_is_rejected` and the delete
+  tests added in Sprint 4.
+- **Why this design:** the course id is the parent key for every task, so it must
+  never be reused; deleting a course with tasks would orphan work, so it is
+  blocked.
 
-- **Story to show:** 1.1 add and list courses (PR #1), 1.3 course detail.
-- **Code to explain:** `routers/courses.py` — why duplicates return `409`, why
-  the id is `max(id) + 1`, why the colour is validated as `#RRGGBB`.
-- **Test to show:** `test_courses.py::test_duplicate_name_is_rejected`.
-- **Process question:** *How did you decide the MVP scope?* Answer: four epics,
-  one vertical slice each, chosen because a student cannot plan work without
-  courses, tasks, a week view and a warning about clashes.
+### Member 2 — Developer (SM in Sprint 1–2)
 
-## Member 2 — Scrum Master
+- **Story:** 2.1 create/list tasks and 2.4 task sorting (#13).
+- **Code:** `routers/tasks.py` — `_task_index` turns a missing id into `404`,
+  `TaskUpdate` allows partial edits, and the course-existence check protects the
+  relationship.
+- **Test:** `test_tasks.py::test_patch_effort_and_completion` and the sorting
+  tests added in Sprint 4.
+- **Why this design:** partial updates avoid forcing the client to resend the
+  whole task, and sorting composes with the existing filters.
 
-- **Story to show:** 2.1 create and list tasks, 2.2 edit/complete/delete.
-- **Code to explain:** `routers/tasks.py` — `_task_index` for `404`, the
-  `TaskUpdate` model for partial updates, the course-existence check.
-- **Test to show:** `test_tasks.py::test_patch_effort_and_completion`.
-- **Process question:** *How do you run the sprint?* Answer: one story per
-  member, daily 10-minute stand-up, board updated before stand-up, PR review
-  within a day, retro action items with an owner and a due date.
+### Member 3 — Product Owner (Developer in Sprint 1–2)
 
-## Member 3 — Developer
+- **Story:** 3.1 week view and 3.4 today highlight (#14).
+- **Code:** `routers/calendar.py` — any date is normalised to the Monday of its
+  week, each day sums its own effort, and the week sums the days.
+- **Test:** `test_calendar.py::test_week_normalises_any_day_to_monday` and the
+  Sunday-boundary tests added in Sprint 4.
+- **Why this design:** a week is a product concept, not a raw date range, so the
+  API should accept any day and still return the same Monday-to-Sunday view.
 
-- **Story to show:** 3.1 week view, 3.3 week page.
-- **Code to explain:** `routers/calendar.py` — why any date is normalised to
-  Monday, how per-day and weekly effort are summed, why the response nests days.
-- **Test to show:** `test_calendar.py::test_week_normalises_any_day_to_monday`.
-- **Process question:** *What is your Definition of Done?* Answer: code, tests,
-  green CI, coverage at or above 80%, a working page, updated docs, a reviewed
-  PR and a deployed smoke test — see `docs/definition-of-done.md`.
+### Member 4 — Scrum Master (Developer in Sprint 1–2)
 
-## Member 4 — Developer
+- **Story:** 4.1 exam clash, 4.2 overload, and 4.4 warning filter (#15, PR #21).
+- **Code:** `routers/warnings.py` — exams are grouped by date, the overload rule
+  uses a two-day sliding window, completed tasks are excluded, and duplicate
+  windows are suppressed with a key.
+- **Test:** `test_warnings.py::test_four_deadlines_in_two_days_is_an_overload`.
+- **Why this design:** the key rule is “more than three deadlines in any two
+  days”; the window slides so every pair of consecutive days is checked.
 
-- **Story to show:** 4.1 exam clash, 4.2 overload.
-- **Code to explain:** `routers/warnings.py` — grouping exams by date, the
-  two-day sliding window, why completed tasks are excluded, how duplicate
-  overload windows are suppressed with a key.
-- **Test to show:** `test_warnings.py::test_four_deadlines_in_two_days_is_an_overload`.
-- **Process question:** *How did user feedback change the product?* Answer: a
-  tester said completed exams should stop warning; we excluded completed tasks
-  from both rules and added a regression test.
+### Member 5 — CI-CD
 
-## Member 5 — CI-CD
+- **Story:** 5.1 CI, 5.2 coverage/BDD, 5.3 deployment, 5.4 release (#16).
+- **Code:** `.github/workflows/ci.yml`, `.coveragerc`, `pytest.ini`, `Dockerfile`
+  and `render.yaml` — coverage omits tests/labs, the gate is 80%, the Gherkin
+  count must be 5+, and CI builds and smoke-tests the Docker image.
+- **Test:** the CI run itself plus `features/warnings.feature`.
+- **Why this design:** every gate runs on the same commit and the container is
+  tested before deployment, so a green build is deployable evidence.
 
-- **Story to show:** 5.1 CI, 5.2 coverage and Gherkin, 5.3 deployment.
-- **Code to explain:** `.github/workflows/ci.yml`, `.coveragerc`, `pytest.ini`
-  and `render.yaml` — the coverage omit list, the 80% gate, the Gherkin count
-  step and the health check.
-- **Test to show:** the CI run and `pytest --cov` output, plus
-  `features/warnings.feature`.
-- **Process question:** *What does the pipeline block?* Answer: flake8 errors,
-  failing tests, coverage below 80%, fewer than five Gherkin scenarios, and any
-  merge to `main` or `dev` without a green `lint-and-test` check.
+## Concept bank (questions 4–11)
 
-## Likely engineering questions
+### 4. What is your Definition of Done? Did your last story meet it?
 
-- **Why in-memory storage?** It keeps the MVP small and the tests fast; the
-  store module is the single seam where a database would replace the lists.
-- **Why FastAPI?** Typed request models give validation and OpenAPI docs for
-  free, which made the API contract easy to test.
-- **Why pytest-bdd?** The examiner asked for Gherkin, and the step definitions
-  reuse the same fixtures as the unit tests, so there is one source of truth.
-- **How do you know coverage is real?** `.coveragerc` omits tests, virtual
-  environments and lab folders, so only application code is measured.
-- **What would you do with more time?** Persist to SQLite, add authentication,
-  and let users drag tasks between days.
+`docs/definition-of-done.md`. Code, tests (happy + failure), green CI, coverage
+≥80%, a working page, updated docs, a reviewed PR, and a deployed smoke test.
+For your last story, name each item and show the evidence: PR, test, CI run,
+coverage report.
+
+### 5. How did you estimate this story, and what was your velocity?
+
+The team used story points (1, 2, 3, 5) and relative sizing against a known
+small story. Velocity is completed points per sprint: Sprint 1 = 14, Sprint 2 =
+21, Sprint 3 = 14. Point at `docs/metrics/velocity.svg` or the Jira velocity
+report. If asked why Sprint 2 is higher, say the stories were smaller and the
+team had learned the codebase.
+
+### 6. Name one retro action item and what changed after it.
+
+From `docs/sprint-4-retro.md`:
+- “Review every PR within one working day” → the SM chases stale PRs at stand-up.
+- “Write GWT criteria before code” → feature files are written first and copied
+  into Jira.
+- “Add a deployment smoke test” → `scripts/smoke_test.py` runs against the live
+  URL before the release tag.
+
+### 7. What did you learn from user feedback, and which story came out of it?
+
+`docs/user-feedback.md`. At least two findings became Sprint 4 stories:
+- “I want the most urgent task first” → 2.4 task sorting.
+- “I cannot tell which day is today” → 3.4 today highlight.
+- “Warnings are mixed together” → 4.4 warning type filter.
+- “I want to remove a course I dropped” → 1.4 delete a course.
+Name the participant, the quote and the story.
+
+### 8. What happens in CI when you open a PR? What if it turns red?
+
+`.github/workflows/ci.yml` runs:
+1. flake8;
+2. a Gherkin scenario count (must be ≥5);
+3. pytest with `--cov-fail-under=80`;
+4. `docker build` and a `/api/health` smoke test inside the container.
+
+If red: open the failing step’s log, reproduce locally with
+`pytest -q`/`flake8 .`, fix on the same branch, push; the check re-runs. Branch
+protection blocks the merge until `lint-and-test` is green.
+
+### 9. Read one Gherkin scenario and show the step code.
+
+Open `features/warnings.feature`, read “Two exams on the same day clash”, then
+open `test_bdd.py` and point at `have_two_exams`, `load_warnings` and
+`exam_clash`. Explain that `scenarios(...)` binds the feature to the steps and
+the `client` fixture comes from `conftest.py`.
+
+### 10. How is the app deployed, and how would you roll back?
+
+Docker image built from `Dockerfile`, deployed on Render via `render.yaml`
+(`runtime: docker`), health check at `/api/health`. Rollback: Render →
+Deploys → Rollback to the previous successful deploy, or `git revert` the bad
+commit on `main`, push, and let Render redeploy. Tags `v1.0` and `v1.1` mark the
+known-good commits.
+
+### 11. Where did you use AI, and how did you check it?
+
+`docs/ai-log.md`. For each entry, name the prompt, what the tool produced, and
+what you changed. Examples: the week calculation needed a deterministic start
+date; the warning rule initially counted completed tasks; CI initially ran
+without a coverage gate. Each correction has a test.
+
+## Rules for the room
+
+- Have tabs open: Jira story, PR/commit, test file, CI run, deployed app.
+- Answer from your own work; if you do not know, say what you would check.
+- Keep answers to about 30 seconds, then stop.
+- Do not claim work you cannot explain.
