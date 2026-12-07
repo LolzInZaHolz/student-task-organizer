@@ -133,7 +133,7 @@ PART A PROCESS:
 1. Run:
    git switch dev
    git pull
-   git switch -c feature/3-2-task-sorting
+   git switch -c feature/2-4-task-sorting
 2. Read routers/tasks.py, models.py, test_tasks.py and static/tasks.html before
    changing anything.
 3. Write the failing tests in test_tasks.py first, using the existing add_task
@@ -165,7 +165,7 @@ PART A PROCESS:
    git add routers/tasks.py static/tasks.html test_tasks.py docs/ai-log.md
    git commit -m "feat(tasks): sort tasks by due date, effort or title"
 9. Push:
-   git push -u origin feature/3-2-task-sorting
+   git push -u origin feature/2-4-task-sorting
    Open a PR into dev titled
    "feat(tasks): sort tasks by due date, effort or title".
    In the body put: what changed, the five tests, the commands you ran, and
