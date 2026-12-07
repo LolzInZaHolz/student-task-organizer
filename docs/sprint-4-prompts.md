@@ -6,20 +6,18 @@ Roles after the Sprint 3 rotation:
 | --- | --- | --- | --- | --- |
 | 1 | Abdullah — `LolzInZaHolz` | Scrum Master | **Product Owner** | 1.4 delete course — merged (#20) |
 | 2 | Nour — `nourezzelhawary2005-hue` | Developer | **Developer** | 2.4 task sorting (#13) |
-| 3 | Eyad — GitHub handle to confirm | **Product Owner** | **Scrum Master** | 3.4 today highlight (#14) + process evidence |
+| 3 | Eyad — `Eyad079` | **Product Owner** | **Scrum Master** | 3.4 today highlight (#14) + process evidence |
 | 4 | Ahmed Ramez — `ahmedramez04` | Developer | **Developer** | 4.4 warning filter — merged (#21); live verification and reviews |
 | 5 | Ahmed El Gendy — `ahmedelgendy227` | CI-CD | **CI-CD** | 5.4 release + smoke test (#16) |
 
 Send each person **only their block**. Every block is self-contained and assumes
 the person is working in their own clone.
 
-> **Before you send these:** Eyad is the only member without a collaborator
-> account. Ask him for his GitHub username, then invite him at
-> **Settings → Collaborators** (or tell him to fork the public repository and
-> open a PR from the fork). The evaluation form checks that five distinct
-> accounts appear in the commit history. The four current collaborators are
+> **Before you send these:** all five members are now collaborators:
 > `LolzInZaHolz` (Abdullah), `nourezzelhawary2005-hue` (Nour),
-> `ahmedramez04` (Ahmed Ramez) and `ahmedelgendy227` (Ahmed El Gendy).
+> `Eyad079` (Eyad), `ahmedramez04` (Ahmed Ramez) and `ahmedelgendy227`
+> (Ahmed El Gendy). The evaluation form checks that five distinct accounts
+> appear in the commit history.
 
 ---
 
@@ -97,8 +95,8 @@ PROCESS:
    Open a PR into dev titled
    "feat(tasks): sort tasks by due date, effort or title".
    In the body put: what changed, the five tests, the commands you ran, and
-   "Closes #13". Request the Scrum Master (Eyad — ask the PO for his GitHub
-   handle) as reviewer, with Ahmed Ramez as the fallback reviewer.
+   "Closes #13". Request the Scrum Master (Eyad — `Eyad079`) as reviewer,
+   with Ahmed Ramez as the fallback reviewer.
 10. Wait for lint-and-test to pass, get the review, squash-merge your own PR,
     then switch to dev and pull. Tell me: PR link, CI link, test output, and the
     commit hash on dev.
@@ -312,7 +310,7 @@ reviewing the remaining PRs, and preparing my demo and viva answers.
 
 CONTEXT:
 - Team: Abdullah = Product Owner (LolzInZaHolz), Nour = Developer,
-  Eyad = Scrum Master (GitHub handle to confirm), Ahmed Ramez = Developer (me),
+  Eyad = Scrum Master (`Eyad079`), Ahmed Ramez = Developer (me),
   Ahmed El Gendy = CI/CD.
 - Live app: https://web-production-bb95bc5f.up.railway.app
 - Sprint 4 stories: #12 delete course (merged, PR #20), #15 warning filter
