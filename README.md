@@ -9,7 +9,7 @@ is deployed on Railway (see [Deployment](#deployment)) and is released as
 **v1.0**, with **v1.1** after the Sprint 4 stories.
 
 **Deployed app:** <https://web-production-bb95bc5f.up.railway.app>
-**Jira board:** _add your Jira board URL here._
+**Jira board:** <https://n3ae.atlassian.net/jira/software/projects/STO/boards/1?filter=&groupBy=none>
 
 ## What works today
 
@@ -251,7 +251,7 @@ deployment, or revert the bad commit on `main` and let Railway redeploy.
 - [x] Definition of Done, Sprint 4 retro, user feedback and AI log.
 - [x] PO/SM rotation at Sprint 3 documented and shown in Jira.
 - [x] Public Railway deployment URL: <https://web-production-bb95bc5f.up.railway.app>
-- [ ] Jira board URL pasted at the top of this README.
+- [x] Jira board URL pasted at the top of this README.
 - [ ] Commits from every member (each member runs their prompt in
       [`docs/sprint-4-prompts.md`](docs/sprint-4-prompts.md)).
 - [ ] PR reviews recorded in `docs/review-log.md`.

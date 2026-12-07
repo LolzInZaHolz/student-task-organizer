@@ -9,6 +9,10 @@ contains everything needed to recreate the board in a few minutes.
 1. Create a free Jira Cloud site and a **Scrum** software project.
 2. Name it `Student Task Organizer` with key `STO`.
 
+The live board used for the evaluation is:
+
+<https://n3ae.atlassian.net/jira/software/projects/STO/boards/1?filter=&groupBy=none>
+
 ## 2. Import the backlog
 
 Use `docs/jira-import.csv`. It is the import-safe file with **4 epics and 20
