@@ -8,6 +8,9 @@ All four MVP epics work end to end in the browser and against the API. The app
 is designed for a public deployment (see [Deployment](#deployment)) and is
 released as **v1.0**.
 
+**Deployed app:** _add the public Render URL here._
+**Jira board:** _add your Jira board URL here._
+
 ## What works today
 
 - **Courses:** add, list and fetch a course, with an optional `#RRGGBB` colour.
@@ -42,6 +45,15 @@ flake8 .         # style gate
 `pytest.ini` adds `--cov-fail-under=80`; `.coveragerc` measures application
 code only (tests, virtual environments and lab folders are omitted). The
 Gherkin features live in `features/` and are wired up by `test_bdd.py`.
+
+## Docker
+
+```powershell
+docker build -t student-task-organizer .
+docker run --rm -p 8000:8000 -e PORT=8000 student-task-organizer
+```
+
+CI builds the image and smoke-tests `/api/health` inside the container.
 
 ## API
 
@@ -168,14 +180,18 @@ Sprint 4 issues (one per member, open for their own commit):
 
 ## Deployment
 
-The repository includes a Render blueprint (`render.yaml`) and a `Procfile`.
+The repository includes a Render blueprint (`render.yaml`), a `Dockerfile` and a
+`Procfile`. Render builds the Docker image and runs the container.
 
 1. Push `main` with the release changes.
 2. In Render, choose **New → Blueprint**, connect this repository and apply.
-3. Render installs `requirements.txt` and starts
+3. Render builds `Dockerfile`, installs `requirements.txt` and runs
    `uvicorn main:app --host 0.0.0.0 --port $PORT`.
 4. Confirm `https://<service>.onrender.com/api/health` returns `{"status":"ok"}`.
 5. Put the public URL in the evaluation form and in this README.
+
+To roll back, use **Render → Deploys → Rollback** to the previous successful
+image, or revert the bad commit on `main` and redeploy.
 
 > The in-memory store resets when the service restarts. That is acceptable for
 > the MVP demo; SQLite persistence is the first post-v1.0 item.
@@ -193,6 +209,7 @@ The repository includes a Render blueprint (`render.yaml`) and a `Procfile`.
 | Definition of Done | [`docs/definition-of-done.md`](docs/definition-of-done.md) |
 | Sprint goals | [`docs/sprint-goals.md`](docs/sprint-goals.md) |
 | Jira backlog (24 issues, GWT) | [`docs/jira-backlog.csv`](docs/jira-backlog.csv) |
+| Jira import file (4 epics + 20 stories) | [`docs/jira-import.csv`](docs/jira-import.csv) |
 | Jira setup and reports | [`docs/jira-setup.md`](docs/jira-setup.md) |
 | Velocity chart | [`docs/metrics/velocity.svg`](docs/metrics/velocity.svg) |
 | Burndown chart | [`docs/metrics/burndown-sprint-3.svg`](docs/metrics/burndown-sprint-3.svg) |

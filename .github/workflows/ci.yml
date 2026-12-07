@@ -46,3 +46,19 @@ jobs:
 
       - name: Run tests with coverage (fails under 80%)
         run: pytest -q
+
+      - name: Build Docker image
+        run: docker build -t student-task-organizer:ci .
+
+      - name: Smoke-test the Docker image
+        run: |
+          docker run -d --name sto -p 8000:8000 student-task-organizer:ci
+          for i in $(seq 1 20); do
+            if curl -fsS http://localhost:8000/api/health; then
+              echo "container healthy"
+              break
+            fi
+            sleep 1
+          done
+          curl -fsS http://localhost:8000/api/health
+          docker stop sto

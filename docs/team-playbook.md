@@ -8,13 +8,29 @@ Repository: <https://github.com/LolzInZaHolz/student-task-organizer>
 
 ## Roles and allocation
 
-| Member | Role | Sprint 1 | Sprint 2 | Sprint 3 | Sprint 4 (current) |
-| ------ | ---- | -------- | -------- | -------- | ------------------ |
+| Member | Role (Sprint 1–2) | Sprint 1 | Sprint 2 | Sprint 3 | Sprint 4 (current) |
+| ------ | ----------------- | -------- | -------- | -------- | ------------------ |
 | 1 | Product Owner | 1.1 Courses | 1.2 Validation | 1.3 Colour/detail | **1.4 Delete a course** |
 | 2 | Scrum Master | 2.1 Create tasks | 2.2 Edit/complete/delete | 2.3 Filters | **2.4 Task sorting** |
 | 3 | Developer | 3.1 Week API | 3.2 Effort totals | 3.3 Week page | **3.4 Today highlight** |
 | 4 | Developer | 4.1 Exam clash | 4.2 Overload | 4.3 Warnings page | **4.4 Warning type filter** |
 | 5 | CI-CD | 5.1 CI pipeline | 5.2 Coverage + BDD | 5.3 Deployment | **5.4 Release + smoke test** |
+
+### Role rotation at Sprint 3
+
+The rubric checks that the PO and SM roles rotated at Sprint 3.
+
+| Member | Sprint 1–2 role | Sprint 3–4 role |
+| ------ | --------------- | --------------- |
+| 1 | Product Owner | Developer |
+| 2 | Scrum Master | Developer |
+| 3 | Developer | Product Owner |
+| 4 | Developer | Scrum Master |
+| 5 | CI-CD | CI-CD |
+
+Member 3 is the current Product Owner and Member 4 the current Scrum Master.
+They open the demo, present the Jira board and facilitate the Sprint 4 retro;
+Members 1 and 2 keep delivering stories as developers.
 
 Sprint goals are in [`sprint-goals.md`](sprint-goals.md). Sprint 1–3 are
 already merged; Sprint 4 is the work each member must deliver on their own

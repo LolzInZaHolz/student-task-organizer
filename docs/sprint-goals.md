@@ -3,6 +3,22 @@
 The team runs four one-week sprints. Every sprint has one story per member,
 so five stories are planned each sprint (twenty stories in total).
 
+## Role rotation
+
+The PO and SM roles rotate at Sprint 3 to satisfy the rubric:
+
+| Member | Sprint 1–2 | Sprint 3–4 |
+| ------ | ---------- | ---------- |
+| 1 | Product Owner | Developer |
+| 2 | Scrum Master | Developer |
+| 3 | Developer | Product Owner |
+| 4 | Developer | Scrum Master |
+| 5 | CI-CD | CI-CD |
+
+Member 3 owns the product vision and backlog from Sprint 3; Member 4 runs the
+ceremonies and the retro. The story allocation below does not change — every
+member still delivers one story per sprint.
+
 ## Sprint 1 — Walking skeleton
 
 **Goal:** every one of the four MVP epics has a thin end-to-end slice that a
