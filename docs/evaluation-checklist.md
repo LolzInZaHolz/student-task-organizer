@@ -12,17 +12,17 @@ screenshot or a command you can open.
 | Project idea | Student Task Organizer |
 | Date · hall / lab · start–end | to fill |
 | Repository | <https://github.com/LolzInZaHolz/student-task-organizer> |
-| Deployed app URL | add the Railway URL |
+| Deployed app URL | <https://web-production-bb95bc5f.up.railway.app> |
 | Jira board link | add the Jira board URL |
 | Examiner | Dr Cherry Aly |
 
 | # | Student ID | Name | Role | Present |
 | --- | --- | --- | --- | --- |
 | 1 | to fill | Abdullah Hesham | PO | yes |
-| 2 | to fill | to fill | Dev | yes |
-| 3 | to fill | to fill | Dev | yes |
-| 4 | to fill | Ahmed Ramez | SM | yes |
-| 5 | to fill | to fill | CI-CD | yes |
+| 2 | to fill | Nour | Dev | yes |
+| 3 | to fill | Eyad | SM | yes |
+| 4 | to fill | Ahmed Ramez | Dev | yes |
+| 5 | to fill | Ahmed El Gendy | CI-CD | yes |
 
 ## Part A — team evaluation (10 marks)
 
@@ -30,12 +30,12 @@ screenshot or a command you can open.
 
 | Evidence | Where | Status |
 | --- | --- | --- |
-| Courses: add, list, colour, duplicate `409`, delete empty, `409` with tasks | `/` and `routers/courses.py` | Code done; live check pending |
+| Courses: add, list, colour, duplicate `409`, delete empty, `409` with tasks | `/` and `routers/courses.py` | Code done; live check done |
 | Tasks: add assignment/exam, filter, sort, complete, delete | `/tasks` and `routers/tasks.py` | Code done; sort pending #13 |
 | Week: Monday–Sunday, per-day and weekly effort, today highlight | `/week` and `routers/calendar.py` | Code done; highlight pending #14 |
-| Warnings: exam clash, overload (>3 deadlines in 2 days), type filter | `/warnings` and `routers/warnings.py` | Code done; live check pending |
+| Warnings: exam clash, overload (>3 deadlines in 2 days), type filter | `/warnings` and `routers/warnings.py` | Code and live check done |
 | Key rule enforced | `routers/warnings.py`, `test_warnings.py` | Done |
-| No crash in the live demo | Railway URL + seeded data | Pending domain |
+| No crash in the live demo | <https://web-production-bb95bc5f.up.railway.app> | Verified: all pages `200` |
 
 **Demo:** add a course, add two tasks, open `/week`, open `/warnings`, show the
 clash and overload. Keep the seeded data ready.
@@ -62,12 +62,12 @@ clash and overload. Keep the seeded data ready.
 | 5+ Gherkin scenarios | 10 scenarios in `features/` | Done |
 | Docker build | CI step `Build Docker image` | Done |
 | Container smoke test | CI step `Smoke-test the Docker image` | Done |
-| Live deployment | Railway URL, `/api/health` | Pending domain |
+| Live deployment | <https://web-production-bb95bc5f.up.railway.app>, `/api/health` | Verified |
 | PRs reviewed | PRs #20–#22 + #13/#14/#16, `docs/review-log.md` | In progress |
 | Branch protection | `main` and `dev` require `lint-and-test` | On; approvals optional |
 | `v1.0` tag | GitHub tags / releases | Done |
 | `v1.1` tag | after Sprint 4 merges | Pending |
-| Commits from all five members | `git log origin/dev --format="%an"` | 2 authors now; 3 pending |
+| Commits from all five members | `git log origin/dev --format="%an"` | 2 authors now; Nour, Eyad and Ahmed El Gendy pending |
 
 ### 4. User feedback (1 mark) — 3+ real users, recorded, 2+ findings → Sprint 4
 
@@ -109,15 +109,16 @@ The prepared answers are in `docs/viva-prep.md`.
 | --- | --- | --- |
 | 1 (PO) | 1.4 delete course (#12, PR #20) | 4 DoD, 5 velocity, 7 feedback, 10 deployment |
 | 2 (Dev) | 2.4 task sorting (#13) | 8 CI, 9 Gherkin |
-| 3 (Dev) | 3.4 today highlight (#14) | 4 DoD, 9 Gherkin |
-| 4 (SM) | 4.4 warning filter (#15, PR #21) + process | 5 velocity, 6 retro, 7 feedback |
+| 3 (SM) | 3.4 today highlight (#14) + process evidence | 5 velocity, 6 retro, 7 feedback |
+| 4 (Dev) | 4.4 warning filter (#15, PR #21) + live verification | 4 DoD, 8 CI, 11 AI |
 | 5 (CI-CD) | 5.4 smoke test (#16) | 8 CI, 10 deployment, 11 AI |
 
 ## Red flags to clear before you enter the room
 
-- [ ] **Five distinct commit authors.** Currently two; the three remaining PRs
-      must be authored and merged by Members 2, 3 and 5.
-- [ ] **Live Railway URL** pasted into the README and the form.
+- [ ] **Five distinct commit authors.** Currently two; Nour, Eyad and Ahmed El
+      Gendy still need to author and merge their PRs. Invite Eyad as a
+      collaborator first — he is the only member without an account.
+- [x] **Live Railway URL** pasted into the README and the form.
 - [ ] **Jira board link** pasted into the README and the form.
 - [ ] **Reviews** on #13, #14 and #16, plus comments on #20 and #22.
 - [ ] **`v1.1` tag** after the `dev → main` merge.

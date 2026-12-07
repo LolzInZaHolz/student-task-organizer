@@ -8,7 +8,7 @@ All four MVP epics work end to end in the browser and against the API. The app
 is deployed on Railway (see [Deployment](#deployment)) and is released as
 **v1.0**, with **v1.1** after the Sprint 4 stories.
 
-**Deployed app:** _add the public Railway URL here._
+**Deployed app:** <https://web-production-bb95bc5f.up.railway.app>
 **Jira board:** _add your Jira board URL here._
 
 ## What works today
@@ -167,11 +167,11 @@ The PO and SM roles rotated at Sprint 3.
 
 | Member | Sprint 1–2 role | Sprint 3–4 role | Sprint 4 story |
 | ------ | --------------- | --------------- | -------------- |
-| 1 | Scrum Master | **Product Owner** | 1.4 Delete course |
-| 2 | Developer | Developer | 2.4 Task sorting |
-| 3 | Developer | Developer | 3.4 Today highlight |
-| 4 | **Product Owner** | **Scrum Master** | 4.4 Type filter |
-| 5 | CI-CD | CI-CD | 5.4 Release + smoke test |
+| 1 — Abdullah | Scrum Master | **Product Owner** | 1.4 Delete course |
+| 2 — Nour | Developer | Developer | 2.4 Task sorting |
+| 3 — Eyad | **Product Owner** | **Scrum Master** | 3.4 Today highlight |
+| 4 — Ahmed Ramez | Developer | Developer | 4.4 Type filter |
+| 5 — Ahmed El Gendy | CI-CD | CI-CD | 5.4 Release + smoke test |
 
 Sprint goals and story details are in
 [`docs/sprint-goals.md`](docs/sprint-goals.md). The role rotation is recorded in
@@ -250,7 +250,8 @@ deployment, or revert the bad commit on `main` and let Railway redeploy.
 - [x] Velocity and burndown charts.
 - [x] Definition of Done, Sprint 4 retro, user feedback and AI log.
 - [x] PO/SM rotation at Sprint 3 documented and shown in Jira.
-- [ ] Public Railway deployment URL.
+- [x] Public Railway deployment URL: <https://web-production-bb95bc5f.up.railway.app>
+- [ ] Jira board URL pasted at the top of this README.
 - [ ] Commits from every member (each member runs their prompt in
       [`docs/sprint-4-prompts.md`](docs/sprint-4-prompts.md)).
 - [ ] PR reviews recorded in `docs/review-log.md`.

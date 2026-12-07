@@ -2,7 +2,7 @@
 
 **Release date:** to confirm (target: 8 December 2026)
 **Tag:** `v1.1` (do not move `v1.0`)
-**Deployed at:** add the public Railway URL here.
+**Deployed at:** <https://web-production-bb95bc5f.up.railway.app>
 
 ## Highlights
 
@@ -41,7 +41,7 @@ starts `uvicorn main:app --host 0.0.0.0 --port $PORT`.
 ```powershell
 .\venv\Scripts\python.exe -m pytest -q
 .\venv\Scripts\python.exe -m flake8 .
-.\venv\Scripts\python.exe scripts\smoke_test.py https://<railway-url>
+.\venv\Scripts\python.exe scripts\smoke_test.py https://web-production-bb95bc5f.up.railway.app
 ```
 
 Expected: 67+ tests pass, coverage at or above 80%, flake8 clean, and a
@@ -50,6 +50,6 @@ Expected: 67+ tests pass, coverage at or above 80%, flake8 clean, and a
 ## Evidence
 
 - CI run: add the link to the green `lint-and-test` run on `main`.
-- Live health check: `<railway-url>/api/health` returns `{"status":"ok"}`.
+- Live health check: <https://web-production-bb95bc5f.up.railway.app/api/health> returns `{"status":"ok"}`.
 - Railway deployment: add a screenshot showing **Active** and the health check.
 - Tags: `v1.0` and `v1.1` on the repository.
