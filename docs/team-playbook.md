@@ -8,13 +8,13 @@ Repository: <https://github.com/LolzInZaHolz/student-task-organizer>
 
 ## Roles and allocation
 
-| Member | GitHub account | Sprint 1–2 role | Sprint 3–4 role | Sprint 4 story |
+| Member | Name / GitHub account | Sprint 1–2 role | Sprint 3–4 role | Sprint 4 story |
 | --- | --- | --- | --- | --- |
-| 1 | `LolzInZaHolz` (Abdullah) | Scrum Master | **Product Owner** | 1.4 Delete a course — merged (#20) |
-| 2 | `nourezzelhawary2005-hue` | Developer | **Developer** | 2.4 Task sorting (#13) |
-| 3 | `ahmedelgendy227` | Developer | **Developer** | 3.4 Today highlight (#14) |
-| 4 | `ahmedramez04` (Ahmed Ramez) | **Product Owner** | **Scrum Master** | 4.4 Warning type filter — merged (#21) |
-| 5 | fifth member | CI-CD | **CI-CD** | 5.4 Release + smoke test (#16) |
+| 1 | Abdullah — `LolzInZaHolz` | Scrum Master | **Product Owner** | 1.4 Delete a course — merged (#20) |
+| 2 | Nour — `nourezzelhawary2005-hue` | Developer | **Developer** | 2.4 Task sorting (#13) |
+| 3 | Eyad — GitHub handle to confirm | **Product Owner** | **Scrum Master** | 3.4 Today highlight (#14) |
+| 4 | Ahmed Ramez — `ahmedramez04` | Developer | **Developer** | 4.4 Warning type filter — merged (#21) |
+| 5 | Ahmed El Gendy — `ahmedelgendy227` | CI-CD | **CI-CD** | 5.4 Release + smoke test (#16) |
 
 ### Role rotation at Sprint 3
 
@@ -22,26 +22,26 @@ The rubric checks that the PO and SM roles rotated at Sprint 3.
 
 | Member | Sprint 1–2 role | Sprint 3–4 role | What changed |
 | --- | --- | --- | --- |
-| 1 | Scrum Master | Product Owner | Swapped SM for PO with Member 4; took the product vision, backlog and Jira board. |
+| 1 | Scrum Master | Product Owner | Swapped SM for PO with Member 3; took the product vision, backlog and Jira board. |
 | 2 | Developer | Developer | Kept delivering stories. |
-| 3 | Developer | Developer | Kept delivering stories. |
-| 4 | Product Owner | Scrum Master | Swapped PO for SM with Member 1; took the ceremonies, reviews and retro. |
+| 3 | Product Owner | Scrum Master | Swapped PO for SM with Member 1; took the ceremonies, reviews and retro. |
+| 4 | Developer | Developer | Kept delivering stories. |
 | 5 | CI-CD | CI-CD | Kept the pipeline and release. |
 
-Member 1 and Member 4 swapped the PO and SM roles at Sprint 3. The change is
+Member 1 and Member 3 swapped the PO and SM roles at Sprint 3. The change is
 recorded in [`sprint-goals.md`](sprint-goals.md), in the Sprint 3 commit history
-and in the Jira board. Member 1 opens the demo as PO; Member 4 runs the process
+and in the Jira board. Member 1 opens the demo as PO; Member 3 runs the process
 segment and the retro as SM.
 
 ## Sprint 4 status
 
 | Story | Owner | Branch / PR | Status |
 | --- | --- | --- | --- |
-| 1.4 Delete a course safely | Member 1 | `feature/1-4-delete-course`, PR #20 | Merged |
-| 4.4 Filter warnings by type | Member 4 | `feature/4-4-warning-filter`, PR #21 | Merged |
-| 5.4 Release + smoke test | Member 5 | `feature/5-4-release-smoke-test` | In progress |
-| 2.4 Sort tasks | Member 2 | `feature/2-4-task-sorting` | In progress |
-| 3.4 Today highlight | Member 3 | `feature/3-4-today-highlight` | In progress |
+| 1.4 Delete a course safely | Member 1 (Abdullah) | `feature/1-4-delete-course`, PR #20 | Merged |
+| 2.4 Sort tasks | Member 2 (Nour) | `feature/2-4-task-sorting` | In progress |
+| 3.4 Today highlight | Member 3 (Eyad) | `feature/3-4-today-highlight` | In progress |
+| 4.4 Filter warnings by type | Member 4 (Ahmed Ramez) | `feature/4-4-warning-filter`, PR #21 | Merged |
+| 5.4 Release + smoke test | Member 5 (Ahmed El Gendy) | `feature/5-4-release-smoke-test` | In progress |
 
 The copy-paste prompts for Members 2, 3, 4 and 5 are in
 [`sprint-4-prompts.md`](sprint-4-prompts.md).

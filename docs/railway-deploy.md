@@ -9,6 +9,20 @@ repository, a branch and a public domain.
 > **Railway dashboard**, not the application. The application URL looks like
 > `https://<service-name>.up.railway.app`.
 
+## 0. Current deployment (verified 7 December 2026)
+
+| Item | Value |
+| --- | --- |
+| Public URL | <https://web-production-bb95bc5f.up.railway.app> |
+| Health check | <https://web-production-bb95bc5f.up.railway.app/api/health> → `{"status":"ok"}` |
+| Branch deployed at verification | `dev` (Sprint 4 work) |
+| Healthcheck result | First probe failed while Uvicorn started; next probe returned `200 OK` |
+| Pages checked | `/`, `/tasks`, `/week`, `/warnings`, `/docs` — all `200` |
+| Data check | Course + task created, week returned 7 days, warnings responded, both deleted |
+
+Use this URL in the README, the form and the smoke test. Switch the Railway
+source branch to `main` only after the `dev → main` release merge.
+
 ## 1. Open the service
 
 1. Sign in at <https://railway.com> with the GitHub account that owns the
@@ -89,7 +103,7 @@ After the `dev → main` PR is merged and `v1.1` is tagged:
 ## 7. Quick smoke test (PowerShell)
 
 ```powershell
-$base = "https://<your-service>.up.railway.app"
+$base = "https://web-production-bb95bc5f.up.railway.app"
 
 Invoke-RestMethod "$base/api/health"
 
@@ -127,8 +141,8 @@ A repeatable Python version is the deliverable of story **5.4** in
 
 ## 10. Evidence to capture for the evaluation form
 
-- [ ] Public Railway URL pasted into `README.md` and the evaluation form.
-- [ ] Screenshot of `/api/health` returning `{"status":"ok"}`.
-- [ ] Screenshot of the Railway deployment showing **Active** and the healthcheck.
+- [x] Public Railway URL pasted into `README.md` and the evaluation form.
+- [x] Screenshot of `/api/health` returning `{"status":"ok"}`.
+- [x] Screenshot of the Railway deployment showing **Active** and the healthcheck.
 - [ ] Screenshot of the build log line `Using detected Dockerfile!`.
-- [ ] A course, task, week and warning created on the live URL.
+- [x] A course, task, week and warning created on the live URL.
