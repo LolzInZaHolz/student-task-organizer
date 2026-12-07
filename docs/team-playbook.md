@@ -39,7 +39,7 @@ segment and the retro as SM.
 | --- | --- | --- | --- |
 | 1.4 Delete a course safely | Member 1 (Abdullah) | `feature/1-4-delete-course`, PR #20 | Merged |
 | 3.4 Today highlight | Member 2 (Nour) | `feature/3-4-today-highlight` | Branch pushed; PR pending |
-| 2.4 Sort tasks | Member 3 (Eyad) | `feature/3-2-task-sorting` | In progress |
+| 2.4 Sort tasks | Member 3 (Eyad) | `feature/2-4-task-sorting` | In progress |
 | 4.4 Filter warnings by type | Member 4 (Ahmed Ramez) | `feature/4-4-warning-filter`, PR #21 | Merged |
 | 5.4 Release + smoke test | Member 5 (Ahmed El Gendy) | `feature/5-4-release-smoke-test` | In progress |
 
@@ -85,7 +85,7 @@ The copy-paste prompts for Members 2, 3, 4 and 5 are in
    move it to *In progress* on the Jira board.
 2. **Update `dev`:** `git switch dev` then `git pull`.
 3. **Branch:** `git switch -c feature/<story>-<slug>` (for example
-   `feature/3-2-task-sorting`).
+   `feature/2-4-task-sorting`).
 4. **Read first, then change.** Read the files you own and the existing tests
    before editing. Do not touch files owned by other members.
 5. **Write the failing test first.** Run `pytest -q` and watch it fail.
