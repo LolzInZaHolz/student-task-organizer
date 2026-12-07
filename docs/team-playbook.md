@@ -12,7 +12,7 @@ Repository: <https://github.com/LolzInZaHolz/student-task-organizer>
 | --- | --- | --- | --- | --- |
 | 1 | Abdullah — `LolzInZaHolz` | Scrum Master | **Product Owner** | 1.4 Delete a course — merged (#20) |
 | 2 | Nour — `nourezzelhawary2005-hue` | Developer | **Developer** | 2.4 Task sorting (#13) |
-| 3 | Eyad — GitHub handle to confirm | **Product Owner** | **Scrum Master** | 3.4 Today highlight (#14) |
+| 3 | Eyad — `Eyad079` | **Product Owner** | **Scrum Master** | 3.4 Today highlight (#14) |
 | 4 | Ahmed Ramez — `ahmedramez04` | Developer | **Developer** | 4.4 Warning type filter — merged (#21) |
 | 5 | Ahmed El Gendy — `ahmedelgendy227` | CI-CD | **CI-CD** | 5.4 Release + smoke test (#16) |
 

@@ -67,7 +67,7 @@ clash and overload. Keep the seeded data ready.
 | Branch protection | `main` and `dev` require `lint-and-test` | On; approvals optional |
 | `v1.0` tag | GitHub tags / releases | Done |
 | `v1.1` tag | after Sprint 4 merges | Pending |
-| Commits from all five members | `git log origin/dev --format="%an"` | 2 authors now; Nour, Eyad and Ahmed El Gendy pending |
+| Commits from all five members | `git log origin/dev --format="%an"` | 2 authors on `dev`; Nour's #14 branch is pushed; Eyad and Ahmed El Gendy pending |
 
 ### 4. User feedback (1 mark) — 3+ real users, recorded, 2+ findings → Sprint 4
 
@@ -115,9 +115,9 @@ The prepared answers are in `docs/viva-prep.md`.
 
 ## Red flags to clear before you enter the room
 
-- [ ] **Five distinct commit authors.** Currently two; Nour, Eyad and Ahmed El
-      Gendy still need to author and merge their PRs. Invite Eyad as a
-      collaborator first — he is the only member without an account.
+- [ ] **Five distinct commit authors.** Currently two on `dev`; Nour has pushed
+      a branch, and Eyad and Ahmed El Gendy still need to author and merge
+      theirs. All five accounts are now collaborators.
 - [x] **Live Railway URL** pasted into the README and the form.
 - [ ] **Jira board link** pasted into the README and the form.
 - [ ] **Reviews** on #13, #14 and #16, plus comments on #20 and #22.
