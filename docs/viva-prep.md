@@ -4,13 +4,17 @@ The examiner asks each member **two questions**: one about their own work
 (questions 1–3) and one from the concept bank (4–11). Prepare your own answers;
 do not read this file aloud.
 
-Current roles after the Sprint 3 rotation: **Member 3 = PO**, **Member 4 = SM**.
+Roles after the Sprint 3 rotation: **Member 1 = Product Owner**,
+**Member 2 = Developer**, **Member 3 = Developer**, **Member 4 = Scrum Master**,
+**Member 5 = CI-CD**.
 
 ## Own work (questions 1–3)
 
-### Member 1 — Developer (PO in Sprint 1–2)
+### Member 1 — Product Owner (Scrum Master in Sprints 1–2)
 
-- **Story:** 1.1 add/list courses and 1.4 delete a course safely (#12, PR #20).
+- **Stories:** 1.1 add/list courses and 1.4 delete a course safely (#12, PR #20).
+- **Product work:** owns the backlog, the Jira board, the Sprint 4 goal, the
+  feedback-to-story mapping and the release decision.
 - **Code:** `routers/courses.py` — duplicate names return `409`, ids come from
   `max(id) + 1`, colour is validated as `#RRGGBB`, and delete refuses with `409`
   when `tasks_db` still holds a task for the course.
@@ -20,30 +24,33 @@ Current roles after the Sprint 3 rotation: **Member 3 = PO**, **Member 4 = SM**.
   never be reused; deleting a course with tasks would orphan work, so it is
   blocked.
 
-### Member 2 — Developer (SM in Sprint 1–2)
+### Member 2 — Developer
 
 - **Story:** 2.1 create/list tasks and 2.4 task sorting (#13).
 - **Code:** `routers/tasks.py` — `_task_index` turns a missing id into `404`,
-  `TaskUpdate` allows partial edits, and the course-existence check protects the
-  relationship.
+  `TaskUpdate` allows partial edits, the course-existence check protects the
+  relationship, and `sort` composes with the existing filters.
 - **Test:** `test_tasks.py::test_patch_effort_and_completion` and the sorting
   tests added in Sprint 4.
 - **Why this design:** partial updates avoid forcing the client to resend the
-  whole task, and sorting composes with the existing filters.
+  whole task; sorting is a query concern and must not change the stored order.
 
-### Member 3 — Product Owner (Developer in Sprint 1–2)
+### Member 3 — Developer
 
 - **Story:** 3.1 week view and 3.4 today highlight (#14).
 - **Code:** `routers/calendar.py` — any date is normalised to the Monday of its
   week, each day sums its own effort, and the week sums the days.
+  `static/week.html` compares each day with the local date and marks today.
 - **Test:** `test_calendar.py::test_week_normalises_any_day_to_monday` and the
   Sunday-boundary tests added in Sprint 4.
 - **Why this design:** a week is a product concept, not a raw date range, so the
   API should accept any day and still return the same Monday-to-Sunday view.
 
-### Member 4 — Scrum Master (Developer in Sprint 1–2)
+### Member 4 — Scrum Master (Developer in Sprints 1–2)
 
-- **Story:** 4.1 exam clash, 4.2 overload, and 4.4 warning filter (#15, PR #21).
+- **Stories:** 4.1 exam clash, 4.2 overload, and 4.4 warning filter (#15, PR #21).
+- **Process work:** runs the ceremonies, chases reviews, maintains the retro,
+  the review log and the feedback record, and presents the process evidence.
 - **Code:** `routers/warnings.py` — exams are grouped by date, the overload rule
   uses a two-day sliding window, completed tasks are excluded, and duplicate
   windows are suppressed with a key.
@@ -53,11 +60,13 @@ Current roles after the Sprint 3 rotation: **Member 3 = PO**, **Member 4 = SM**.
 
 ### Member 5 — CI-CD
 
-- **Story:** 5.1 CI, 5.2 coverage/BDD, 5.3 deployment, 5.4 release (#16).
-- **Code:** `.github/workflows/ci.yml`, `.coveragerc`, `pytest.ini`, `Dockerfile`
-  and `render.yaml` — coverage omits tests/labs, the gate is 80%, the Gherkin
-  count must be 5+, and CI builds and smoke-tests the Docker image.
-- **Test:** the CI run itself plus `features/warnings.feature`.
+- **Stories:** 5.1 CI, 5.2 coverage/BDD, 5.3 deployment, 5.4 release (#16).
+- **Code:** `.github/workflows/ci.yml`, `.coveragerc`, `pytest.ini`, `Dockerfile`,
+  `railway.json` and `scripts/smoke_test.py` — coverage omits tests/labs, the
+  gate is 80%, the Gherkin count must be 5+, and CI builds and smoke-tests the
+  Docker image.
+- **Test:** the CI run itself, the container health check and the live
+  `scripts/smoke_test.py` output.
 - **Why this design:** every gate runs on the same commit and the container is
   tested before deployment, so a green build is deployable evidence.
 
@@ -68,32 +77,34 @@ Current roles after the Sprint 3 rotation: **Member 3 = PO**, **Member 4 = SM**.
 `docs/definition-of-done.md`. Code, tests (happy + failure), green CI, coverage
 ≥80%, a working page, updated docs, a reviewed PR, and a deployed smoke test.
 For your last story, name each item and show the evidence: PR, test, CI run,
-coverage report.
+coverage report, live URL.
 
 ### 5. How did you estimate this story, and what was your velocity?
 
 The team used story points (1, 2, 3, 5) and relative sizing against a known
 small story. Velocity is completed points per sprint: Sprint 1 = 14, Sprint 2 =
-21, Sprint 3 = 14. Point at `docs/metrics/velocity.svg` or the Jira velocity
-report. If asked why Sprint 2 is higher, say the stories were smaller and the
-team had learned the codebase.
+21, Sprint 3 = 14, Sprint 4 = 12 committed (completed total updated after the
+last PRs). Point at `docs/metrics/velocity.svg` or the Jira velocity report. If
+asked why Sprint 2 is higher, say the stories were smaller and the team had
+learned the codebase.
 
 ### 6. Name one retro action item and what changed after it.
 
 From `docs/sprint-4-retro.md`:
-- “Review every PR within one working day” → the SM chases stale PRs at stand-up.
-- “Write GWT criteria before code” → feature files are written first and copied
-  into Jira.
-- “Add a deployment smoke test” → `scripts/smoke_test.py` runs against the live
-  URL before the release tag.
+- “Review every pull request within one working day” → the SM chases stale PRs
+  at stand-up and records the review in `docs/review-log.md`.
+- “Write GWT criteria before code” → the Jira stories carry GWT descriptions
+  and the feature files are written first.
+- “Add a deployment smoke test” → CI builds the image and runs the container
+  health check; `scripts/smoke_test.py` runs against the live Railway URL.
 
 ### 7. What did you learn from user feedback, and which story came out of it?
 
 `docs/user-feedback.md`. At least two findings became Sprint 4 stories:
-- “I want the most urgent task first” → 2.4 task sorting.
-- “I cannot tell which day is today” → 3.4 today highlight.
-- “Warnings are mixed together” → 4.4 warning type filter.
-- “I want to remove a course I dropped” → 1.4 delete a course.
+- “I want the most urgent task first” → 2.4 task sorting (#13).
+- “I cannot tell which day is today” → 3.4 today highlight (#14).
+- “Warnings are mixed together” → 4.4 warning type filter (#15).
+- “I want to remove a course I dropped” → 1.4 delete a course (#12).
 Name the participant, the quote and the story.
 
 ### 8. What happens in CI when you open a PR? What if it turns red?
@@ -104,9 +115,9 @@ Name the participant, the quote and the story.
 3. pytest with `--cov-fail-under=80`;
 4. `docker build` and a `/api/health` smoke test inside the container.
 
-If red: open the failing step’s log, reproduce locally with
-`pytest -q`/`flake8 .`, fix on the same branch, push; the check re-runs. Branch
-protection blocks the merge until `lint-and-test` is green.
+If red: open the failing step's log, reproduce locally with `pytest -q` or
+`flake8 .`, fix on the same branch, push; the check re-runs. Branch protection
+blocks the merge until `lint-and-test` is green.
 
 ### 9. Read one Gherkin scenario and show the step code.
 
@@ -117,22 +128,23 @@ the `client` fixture comes from `conftest.py`.
 
 ### 10. How is the app deployed, and how would you roll back?
 
-Docker image built from `Dockerfile`, deployed on Render via `render.yaml`
-(`runtime: docker`), health check at `/api/health`. Rollback: Render →
-Deploys → Rollback to the previous successful deploy, or `git revert` the bad
-commit on `main`, push, and let Render redeploy. Tags `v1.0` and `v1.1` mark the
-known-good commits.
+Railway builds the committed `Dockerfile` (configured by `railway.json`), runs
+the container, and health-checks `/api/health`. The public domain is generated
+in **Settings → Networking**. Rollback: **Deployments → Redeploy** the previous
+good deployment, or `git revert` the bad commit on `main`, push, and let Railway
+redeploy. Tags `v1.0` and `v1.1` mark the known-good commits.
 
 ### 11. Where did you use AI, and how did you check it?
 
 `docs/ai-log.md`. For each entry, name the prompt, what the tool produced, and
 what you changed. Examples: the week calculation needed a deterministic start
 date; the warning rule initially counted completed tasks; CI initially ran
-without a coverage gate. Each correction has a test.
+without a coverage gate; the first Dockerfile did not pin the runtime. Each
+correction has a test.
 
 ## Rules for the room
 
-- Have tabs open: Jira story, PR/commit, test file, CI run, deployed app.
+- Have tabs open: Jira story, PR/commit, test file, CI run, live Railway app.
 - Answer from your own work; if you do not know, say what you would check.
 - Keep answers to about 30 seconds, then stop.
 - Do not claim work you cannot explain.

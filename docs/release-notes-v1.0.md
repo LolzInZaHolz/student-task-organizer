@@ -2,7 +2,7 @@
 
 **Release date:** 6 December 2026
 **Tag:** `v1.0`
-**Deployed at:** add the public Render URL here after deployment.
+**Deployed at:** see the v1.1 release notes for the live Railway URL.
 
 ## Highlights
 

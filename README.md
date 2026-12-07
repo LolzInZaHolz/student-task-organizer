@@ -5,10 +5,10 @@ assignments and exams with due dates and estimated effort, see the week ahead,
 and get warned when your workload is unrealistic.
 
 All four MVP epics work end to end in the browser and against the API. The app
-is designed for a public deployment (see [Deployment](#deployment)) and is
-released as **v1.0**.
+is deployed on Railway (see [Deployment](#deployment)) and is released as
+**v1.0**, with **v1.1** after the Sprint 4 stories.
 
-**Deployed app:** _add the public Render URL here._
+**Deployed app:** _add the public Railway URL here._
 **Jira board:** _add your Jira board URL here._
 
 ## What works today
@@ -18,7 +18,7 @@ released as **v1.0**.
 - **Week view:** a Monday-to-Sunday grid with per-day and weekly effort totals.
 - **Warnings:** exam clashes and deadline overloads, excluding completed work.
 - **Pages:** `/` courses, `/tasks`, `/week`, `/warnings`, all talking to the API.
-- **Quality gates:** flake8, 60 tests, 10 Gherkin scenarios and 80%+ coverage in CI.
+- **Quality gates:** flake8, 67 tests, 10 Gherkin scenarios and 80%+ coverage in CI.
 
 ## Quick start
 
@@ -72,6 +72,8 @@ CI builds the image and smoke-tests `/api/health` inside the container.
 | GET    | `/api/warnings`           | Exam clashes and overloads    | 200                   |
 
 Task filters: `?course_id=`, `?type=assignment|exam`, `?completed=true|false`.
+Task sorting: `?sort=due_date` (earliest first), `?sort=effort` (highest first)
+or `?sort=title` (case-insensitive). Sorting composes with the filters.
 
 ### Course contract
 
@@ -131,7 +133,9 @@ Task filters: `?course_id=`, `?type=assignment|exam`, `?completed=true|false`.
 ├── test_pages.py              # page and health smoke tests
 ├── static/                    # shared CSS and one page per epic
 ├── docs/                      # process artefacts (see below)
-├── render.yaml                # Render deployment blueprint
+├── scripts/                   # deployment smoke test (story 5.4)
+├── railway.json               # Railway Docker build and health check
+├── render.yaml                # Render alternative blueprint
 ├── Procfile                   # generic process definition
 └── requirements.txt           # pinned dependencies (CI uses the same file)
 ```
@@ -159,17 +163,19 @@ red build cannot be merged. The per-member runbook is in
 ## Team and sprint allocation
 
 Five members, one story per member per sprint, four sprints (twenty stories).
+The PO and SM roles rotated at Sprint 3.
 
-| Member | Role | Sprint 1 | Sprint 2 | Sprint 3 | Sprint 4 |
-| ------ | ---- | -------- | -------- | -------- | -------- |
-| 1 | Product Owner | 1.1 Courses | 1.2 Validation | 1.3 Colour/detail | 1.4 Delete course |
-| 2 | Scrum Master | 2.1 Create tasks | 2.2 Edit/complete/delete | 2.3 Filters | 2.4 Sorting |
-| 3 | Developer | 3.1 Week API | 3.2 Effort totals | 3.3 Week page | 3.4 Today highlight |
-| 4 | Developer | 4.1 Exam clash | 4.2 Overload | 4.3 Warnings page | 4.4 Type filter |
-| 5 | CI-CD | 5.1 CI pipeline | 5.2 Coverage + BDD | 5.3 Deployment | 5.4 Release + demo |
+| Member | Sprint 1–2 role | Sprint 3–4 role | Sprint 4 story |
+| ------ | --------------- | --------------- | -------------- |
+| 1 | Scrum Master | **Product Owner** | 1.4 Delete course |
+| 2 | Developer | Developer | 2.4 Task sorting |
+| 3 | Developer | Developer | 3.4 Today highlight |
+| 4 | Developer | **Scrum Master** | 4.4 Type filter |
+| 5 | CI-CD | CI-CD | 5.4 Release + smoke test |
 
 Sprint goals and story details are in
-[`docs/sprint-goals.md`](docs/sprint-goals.md).
+[`docs/sprint-goals.md`](docs/sprint-goals.md). The role rotation is recorded in
+[`docs/team-playbook.md`](docs/team-playbook.md).
 
 Sprint 4 issues (one per member, open for their own commit):
 [#12 delete a course](https://github.com/LolzInZaHolz/student-task-organizer/issues/12) ·
@@ -180,27 +186,35 @@ Sprint 4 issues (one per member, open for their own commit):
 
 ## Deployment
 
-The repository includes a Render blueprint (`render.yaml`), a `Dockerfile` and a
-`Procfile`. Render builds the Docker image and runs the container.
+The repository includes a `Dockerfile`, a `.dockerignore` and `railway.json`.
+Railway builds the Docker image and runs the container. The full click-by-click
+guide is in [`docs/railway-deploy.md`](docs/railway-deploy.md).
 
-1. Push `main` with the release changes.
-2. In Render, choose **New → Blueprint**, connect this repository and apply.
-3. Render builds `Dockerfile`, installs `requirements.txt` and runs
-   `uvicorn main:app --host 0.0.0.0 --port $PORT`.
-4. Confirm `https://<service>.onrender.com/api/health` returns `{"status":"ok"}`.
+1. In Railway, connect this repository to the service and choose the `dev`
+   branch (switch to `main` at release).
+2. Railway detects the `Dockerfile`; `railway.json` sets the Dockerfile builder
+   and the `/api/health` health check.
+3. **Settings → Networking → Generate Domain** to get the public
+   `https://<service>.up.railway.app` URL.
+4. Confirm `<url>/api/health` returns `{"status":"ok"}` and open `/`, `/tasks`,
+   `/week` and `/warnings`.
 5. Put the public URL in the evaluation form and in this README.
 
-To roll back, use **Render → Deploys → Rollback** to the previous successful
-image, or revert the bad commit on `main` and redeploy.
+`render.yaml` is kept as an alternative blueprint (Docker runtime, same
+`/api/health` check). The `Procfile` is a generic fallback.
+
+To roll back on Railway, open **Deployments → Redeploy** on the last good
+deployment, or revert the bad commit on `main` and let Railway redeploy.
 
 > The in-memory store resets when the service restarts. That is acceptable for
-> the MVP demo; SQLite persistence is the first post-v1.0 item.
+> the MVP demo; SQLite persistence is the first post-v1.1 item.
 
 ## Release
 
-- Version in `main.py`: `1.0.0`.
-- Tag: `v1.0` on the `main` commit that passed CI and the deployed smoke test.
-- Release notes: [`docs/release-notes-v1.0.md`](docs/release-notes-v1.0.md).
+- Version in `main.py`: `1.0.0`; the v1.1 release PR bumps it to `1.1.0`.
+- Tags: `v1.0` (MVP) and `v1.1` (Sprint 4 polish). Do not move a published tag.
+- Release notes: [`docs/release-notes-v1.0.md`](docs/release-notes-v1.0.md) and
+  [`docs/release-notes-v1.1.md`](docs/release-notes-v1.1.md).
 
 ## Process artefacts
 
@@ -214,22 +228,31 @@ image, or revert the bad commit on `main` and redeploy.
 | Velocity chart | [`docs/metrics/velocity.svg`](docs/metrics/velocity.svg) |
 | Burndown chart | [`docs/metrics/burndown-sprint-3.svg`](docs/metrics/burndown-sprint-3.svg) |
 | Sprint 4 retrospective | [`docs/sprint-4-retro.md`](docs/sprint-4-retro.md) |
-| User feedback (3 users) | [`docs/user-feedback.md`](docs/user-feedback.md) |
+| User feedback (3 users, two rounds) | [`docs/user-feedback.md`](docs/user-feedback.md) |
 | AI usage log | [`docs/ai-log.md`](docs/ai-log.md) |
-| Demo script | [`docs/demo-script.md`](docs/demo-script.md) |
+| Demo script (10 min + 5 min Q&A) | [`docs/demo-script.md`](docs/demo-script.md) |
 | Viva preparation | [`docs/viva-prep.md`](docs/viva-prep.md) |
 | Per-member runbook | [`docs/team-playbook.md`](docs/team-playbook.md) |
+| Sprint 4 copy-paste prompts | [`docs/sprint-4-prompts.md`](docs/sprint-4-prompts.md) |
+| Railway deployment guide | [`docs/railway-deploy.md`](docs/railway-deploy.md) |
+| Evaluation evidence checklist | [`docs/evaluation-checklist.md`](docs/evaluation-checklist.md) |
+| PR review log | [`docs/review-log.md`](docs/review-log.md) |
+| Release notes v1.1 | [`docs/release-notes-v1.1.md`](docs/release-notes-v1.1.md) |
 
 ## Evaluation checklist
 
 - [x] Four MVP epics work end to end, including the exam-clash key rule.
-- [x] CI runs flake8, 60 tests, 10 Gherkin scenarios and an 80% coverage gate.
-- [x] `v1.0` release tag (created after the release PR merges).
-- [x] Jira-ready backlog: 4 epics + 20 stories with Given-When-Then criteria.
+- [x] CI runs flake8, 67 tests, 10 Gherkin scenarios and an 80% coverage gate.
+- [x] Docker image builds and the container serves `/api/health` in CI.
+- [x] `v1.0` release tag.
+- [x] Jira board: 4 epics + 20 stories with Given-When-Then criteria.
 - [x] Sprint goals for all four sprints.
 - [x] Velocity and burndown charts.
 - [x] Definition of Done, Sprint 4 retro, user feedback and AI log.
-- [ ] Public deployment URL (owner: Member 5).
+- [x] PO/SM rotation at Sprint 3 documented and shown in Jira.
+- [ ] Public Railway deployment URL.
 - [ ] Commits from every member (each member runs their prompt in
-      `docs/team-playbook.md`).
+      [`docs/sprint-4-prompts.md`](docs/sprint-4-prompts.md)).
+- [ ] PR reviews recorded in `docs/review-log.md`.
+- [ ] `v1.1` tag after the Sprint 4 stories merge.
 - [ ] Ten-minute demo rehearsed with every member speaking.
