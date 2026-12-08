@@ -10,7 +10,7 @@
 | 4 | CI green: lint + tests, 80%+ coverage | ✅ | 76 tests, 97.08% coverage, flake8 clean |
 | 5 | 5+ Gherkin scenarios pass | ✅ | 10 scenarios across courses.feature, tasks.feature, calendar.feature, warnings.feature |
 | 6 | Docker build + deployment working | ✅ | CI `Build Docker image` + `Smoke-test the Docker image` steps |
-| 7 | PRs reviewed with branch protection | ✅ | All `dev` PRs gated by `lint-and-test`; formal PO review on #21, review comments on #20, #22–#29, story PRs #30–#33 reviewed — see `docs/review-log.md` |
+| 7 | PRs reviewed with branch protection | ✅ | All `dev` PRs gated by `lint-and-test`; formal PO review on #21, review comment on #20, and #30–#33 reviewed against their feature files — exactly as recorded in `docs/review-log.md` |
 | 8 | v1.0 release tag | ✅ | `git tag v1.0` on main |
 | 9 | v1.1 release tag | ✅ | `git tag v1.1` on main |
 | 10 | Jira: 15+ stories with GWT | ✅ | 20 stories across 4 epics, each with Given-When-Then criteria |
@@ -21,7 +21,7 @@
 | 15 | Sprint 4 retro with action items | ✅ | docs/sprint-4-retro.md |
 | 16 | 3+ real users tested MVP | ✅ | docs/user-feedback.md: 3 participants, 2 rounds |
 | 17 | 2+ findings turned into Sprint 4 stories | ✅ | #12 delete, #13 sort, #14 today, #15 filter — all merged |
-| 18 | docs/ai-log.md with verification notes | ✅ | 40+ rows across all members |
+| 18 | docs/ai-log.md with verification notes | ✅ | 24 logged entries across all five members, each with the prompt and the correction |
 | 19 | Commits from all five members | ✅ | Abdullah, Nour, Eyad, Ahmed Ramez, Ahmed El Gendy |
 | 20 | 10-min demo, every member speaks | ✅ | docs/demo-script.md: 5 speakers, timed segments |
 | 21 | Repository README with links | ✅ | CI badge, Railway URL, Jira link, team table |
