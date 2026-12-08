@@ -88,7 +88,7 @@ process evidence. Each member still delivers one Sprint 4 story.
 | Sprint 1 | 14 | 14 |
 | Sprint 2 | 21 | 21 |
 | Sprint 3 | 14 | 14 |
-| Sprint 4 | 12 | update after the remaining PRs merge |
+| Sprint 4 | 12 | 12 |
 
 The velocity and burndown charts are in [`metrics/`](metrics/). The Jira reports
 are the live source for the demo.

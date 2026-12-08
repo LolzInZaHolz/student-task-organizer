@@ -10,7 +10,7 @@ BASE_DIR = Path(__file__).resolve().parent
 
 app = FastAPI(
     title="Student Task Organizer API",
-    version="1.0.0",
+    version="1.1.0",
     description="Plan courses, tasks and the week ahead, with deadline warnings.",
 )
 
