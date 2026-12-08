@@ -38,10 +38,10 @@ segment and the retro as SM.
 | Story | Owner | Branch / PR | Status |
 | --- | --- | --- | --- |
 | 1.4 Delete a course safely | Member 1 (Abdullah) | `feature/1-4-delete-course`, PR #20 | Merged |
-| 3.4 Today highlight | Member 2 (Nour) | `feature/3-4-today-highlight` | Branch pushed; PR pending |
-| 2.4 Sort tasks | Member 3 (Eyad) | `feature/2-4-task-sorting` | In progress |
-| 4.4 Filter warnings by type | Member 4 (Ahmed Ramez) | `feature/4-4-warning-filter`, PR #21 | Merged |
-| 5.4 Release + smoke test | Member 5 (Ahmed El Gendy) | `feature/5-4-release-smoke-test` | In progress |
+| 3.4 Today highlight | Member 2 (Nour) | `feature/3-4-today-highlight` | Merged (PR #30) |
+| 2.4 Sort tasks | Member 3 (Eyad) | `feature/2-4-task-sorting` | Merged (PR #31) |
+| 4.4 Filter warnings by type | Member 4 (Ahmed Ramez) | `feature/4-4-warning-filter`, PR #21 | Merged (PR #21) |
+| 5.4 Release + smoke test | Member 5 (Ahmed El Gendy) | `feature/5-4-release-smoke-test` | Merged (PR #32) |
 
 Nour and Eyad swapped the 3.4/2.4 delivery after the Sprint 3 rotation. Nour
 keeps the week-view story he built; Eyad takes task sorting with the SM process
@@ -77,7 +77,7 @@ The copy-paste prompts for Members 2, 3, 4 and 5 are in
    flake8 .
    ```
 
-   You should see **67 passed** and coverage above **80%**.
+   You should see **76 passed** and coverage at **97.08%** (well above the 80% gate).
 
 ## The loop for every story
 

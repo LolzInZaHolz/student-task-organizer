@@ -31,8 +31,8 @@ screenshot or a command you can open.
 | Evidence | Where | Status |
 | --- | --- | --- |
 | Courses: add, list, colour, duplicate `409`, delete empty, `409` with tasks | `/` and `routers/courses.py` | Code done; live check done |
-| Tasks: add assignment/exam, filter, sort, complete, delete | `/tasks` and `routers/tasks.py` | Code done; sort pending #13 |
-| Week: Monday–Sunday, per-day and weekly effort, today highlight | `/week` and `routers/calendar.py` | Code done; highlight pending #14 |
+| Tasks: add assignment/exam, filter, sort, complete, delete | `/tasks` and `routers/tasks.py` | Code and live check done (sort in PR #31) |
+| Week: Monday–Sunday, per-day and weekly effort, today highlight | `/week` and `routers/calendar.py` | Code and live check done (highlight in PR #30) |
 | Warnings: exam clash, overload (>3 deadlines in 2 days), type filter | `/warnings` and `routers/warnings.py` | Code and live check done |
 | Key rule enforced | `routers/warnings.py`, `test_warnings.py` | Done |
 | No crash in the live demo | <https://web-production-bb95bc5f.up.railway.app> | Verified: all pages `200` |
@@ -50,24 +50,24 @@ clash and overload. Keep the seeded data ready.
 | Burndown / velocity | Jira reports + `docs/metrics/velocity.svg` | Charts exist; Jira reports to screenshot |
 | Definition of Done, applied | `docs/definition-of-done.md` | Done |
 | PO/SM rotated at Sprint 3 | `docs/team-playbook.md`, `docs/sprint-goals.md`, Sprint 3 commits, Jira | Done |
-| Sprint 4 retro with action items | `docs/sprint-4-retro.md` | Updated; finalise after merges |
-| Review log | `docs/review-log.md` (SM) | In progress |
+| Sprint 4 retro with action items | `docs/sprint-4-retro.md` | Done |
+| Review log | `docs/review-log.md` (SM) | Done |
 
 ### 3. Engineering quality (2.5 marks) — CI, Gherkin, Docker, deployment, reviews, tag
 
 | Evidence | Where | Status |
 | --- | --- | --- |
 | CI green: flake8 + tests | GitHub Actions `lint-and-test` | Done |
-| Coverage 80%+ | 67 tests, 96.95% | Done |
+| Coverage 80%+ | 76 tests, 97.08% | Done |
 | 5+ Gherkin scenarios | 10 scenarios in `features/` | Done |
 | Docker build | CI step `Build Docker image` | Done |
 | Container smoke test | CI step `Smoke-test the Docker image` | Done |
 | Live deployment | <https://web-production-bb95bc5f.up.railway.app>, `/api/health` | Verified |
-| PRs reviewed | PRs #20–#22 + #13/#14/#16, `docs/review-log.md` | In progress |
+| PRs reviewed | `docs/review-log.md` — formal review on #21; post-merge review comments on #20, #22–#25, #27–#29; story PRs #30–#33 reviewed and `Co-authored-by` kept | Done |
 | Branch protection | `main` and `dev` require `lint-and-test` | On; approvals optional |
 | `v1.0` tag | GitHub tags / releases | Done |
-| `v1.1` tag | after Sprint 4 merges | Pending |
-| Commits from all five members | `git log origin/dev --format="%an"` | 2 authors on `dev`; Nour's #14 branch is pushed; Eyad and Ahmed El Gendy pending |
+| `v1.1` tag | `v1.1` (2026-12-07) + GitHub release | Done |
+| Commits from all five members | `git log main --format="%an"` | Done — Abdullah 25, Ahmed Ramez 3, Ahmed El Gendy 3, Nour 1, Eyad 1 on `main`; the Sprint 4 feature commits keep the `Co-authored-by:` trailers of Nour, Eyad and Ahmed El Gendy |
 
 ### 4. User feedback (1 mark) — 3+ real users, recorded, 2+ findings → Sprint 4
 
@@ -75,8 +75,8 @@ clash and overload. Keep the seeded data ready.
 | --- | --- | --- |
 | 3 real users tested the MVP | `docs/user-feedback.md` | Done |
 | Feedback recorded with quotes | `docs/user-feedback.md` | Done |
-| 2+ findings turned into Sprint 4 stories | #13 sorting, #14 today, #15 filter, #12 delete | #12/#15 merged; #13/#14 in progress |
-| Delivered in Sprint 4 | PRs #20, #21, #13, #14 | In progress |
+| 2+ findings turned into Sprint 4 stories | #13 sorting, #14 today, #15 filter, #12 delete | Done — all four merged |
+| Delivered in Sprint 4 | PRs #20, #21, #30, #31 | Done |
 
 ### 5. Demo and teamwork (1 mark) — 10 minutes, every member speaks, coordinated Q&A
 
@@ -92,7 +92,7 @@ clash and overload. Keep the seeded data ready.
 - [ ] README with the Railway URL, Jira link and CI badge.
 - [ ] `git log` or the GitHub contributors page showing five authors.
 - [ ] Latest green CI run, including the Docker build and container smoke test.
-- [ ] Coverage report (96.95%).
+- [ ] Coverage report (97.08%).
 - [ ] Jira board, backlog and the velocity/burndown report.
 - [ ] `docs/definition-of-done.md` and `docs/sprint-4-retro.md`.
 - [ ] `docs/user-feedback.md` and the Sprint 4 stories it produced.
@@ -115,13 +115,15 @@ The prepared answers are in `docs/viva-prep.md`.
 
 ## Red flags to clear before you enter the room
 
-- [ ] **Five distinct commit authors.** Currently two on `dev`; Nour has pushed
-      a branch, and Eyad and Ahmed El Gendy still need to author and merge
-      theirs. All five accounts are now collaborators.
+- [x] **Five distinct commit authors.** All five accounts commit on `main`
+      (25 / 3 / 3 / 1 / 1), and the Sprint 4 merge commits carry
+      `Co-authored-by:` trailers for Nour, Eyad and Ahmed El Gendy.
 - [x] **Live Railway URL** pasted into the README and the form.
 - [x] **Jira board link** pasted into the README and the form.
-- [ ] **Reviews** on #13, #14 and #16, plus comments on #20 and #22.
-- [ ] **`v1.1` tag** after the `dev → main` merge.
+- [x] **Reviews**: formal review on #21 (PO, third-party), post-merge review
+      comments on #20, #22–#25 and #27–#29, story PRs #30–#33 all reviewed,
+      recorded in `docs/review-log.md`.
+- [x] **`v1.1` tag** — cut on 2026-12-07 with a GitHub release.
 - [ ] **Seed data** added after the final redeploy.
 - [ ] **Peer evaluation form** completed by all five.
 - [ ] **Rehearsal** done twice with a timer; every member speaks.

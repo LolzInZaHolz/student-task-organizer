@@ -59,13 +59,13 @@ down?” The findings below became the Sprint 4 stories.
 
 | Participant | What they tried | Quote | Finding | Sprint 4 story | Status |
 | --- | --- | --- | --- | --- | --- |
-| Mariam K. | Open `/week` and find today | “I have to count the dates to work out which card is today.” | Today is not visually marked. | **#14** Today highlight | In progress |
-| Yousef A. | Add five tasks and choose what to do first | “The list is in the order I added it, not the order I need it.” | No sorting by due date, effort or title. | **#13** Task sorting | In progress |
+| Mariam K. | Open `/week` and find today | “I have to count the dates to work out which card is today.” | Today is not visually marked. | **#14** Today highlight | Merged (PR #30) |
+| Yousef A. | Add five tasks and choose what to do first | “The list is in the order I added it, not the order I need it.” | No sorting by due date, effort or title. | **#13** Task sorting | Merged (PR #31) |
 | Omar S. | Review the warnings page | “The clashes and the overloads are mixed together; I only want one kind at a time.” | No warning-type filter. | **#15** Filter warnings by type | Merged (PR #21) |
 | Yousef A. | Remove a course he had dropped | “I dropped a course but it stayed in my list.” | No safe way to delete a course. | **#12** Delete a course safely | Merged (PR #20) |
 
-**Result:** four Sprint 4 stories came directly from this round. Two are already
-merged and two are in progress. This is the evidence for the form criterion
+**Result:** four Sprint 4 stories came directly from this round. All four are
+merged (PRs #20, #21, #30 and #31). This is the evidence for the form criterion
 “at least two findings turned into Sprint 4 stories”.
 
 ## What we changed because of feedback
