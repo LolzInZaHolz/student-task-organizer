@@ -4,8 +4,6 @@ source = .
 omit =
     .venv/*
     venv/*
-    week5/*
-    lab6/*
     htmlcov/*
     test_*.py
     conftest.py
