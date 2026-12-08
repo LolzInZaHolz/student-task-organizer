@@ -24,7 +24,7 @@ is deployed on Railway (see [Deployment](#deployment)) and is released as
 
 ## Quick start
 
-Requires Python 3.14 (the same version CI uses).
+Requires Python 3.13 or newer (CI uses 3.14, the Docker image uses 3.13).
 
 ```powershell
 py -3.14 -m venv venv
@@ -159,7 +159,9 @@ or `?sort=title` (case-insensitive). Sorting composes with the filters.
 6. At the end of the sprint, `dev` is merged into `main`.
 
 Branch protection on `main` and `dev` requires the `lint-and-test` check, so a
-red build cannot be merged. The per-member runbook is in
+pull request cannot merge while CI is red (admin enforcement is off, so the
+team policy — not the setting alone — keeps direct pushes off the protected
+branches). The per-member runbook is in
 [`docs/team-playbook.md`](docs/team-playbook.md).
 
 ## Team and sprint allocation
@@ -230,6 +232,7 @@ deployment, or revert the bad commit on `main` and let Railway redeploy.
 | Sprint goals | [`docs/sprint-goals.md`](docs/sprint-goals.md) |
 | Jira backlog (24 issues, GWT) | [`docs/jira-backlog.csv`](docs/jira-backlog.csv) |
 | Jira import file (4 epics + 20 stories) | [`docs/jira-import.csv`](docs/jira-import.csv) |
+| Jira board export (live state, all Done) | [`docs/jira-export.csv`](docs/jira-export.csv) |
 | Jira setup and reports | [`docs/jira-setup.md`](docs/jira-setup.md) |
 | Velocity chart | [`docs/metrics/velocity.svg`](docs/metrics/velocity.svg) |
 | Burndown chart | [`docs/metrics/burndown-sprint-3.svg`](docs/metrics/burndown-sprint-3.svg) |
