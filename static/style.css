@@ -186,7 +186,7 @@ button.ghost:hover { background: #e0e7ff; }
   font-size: 0.9rem;
 }
 .day li { flex-wrap: wrap; gap: 4px 8px; padding: 8px 0; }
-.day .name { flex: 1; min-width: 0; font-size: 0.9rem; overflow-wrap: anywhere; }
+.day .name { flex: 1; min-width: 0; font-size: 0.8rem; overflow-wrap: break-word; }
 .day .meta { flex-basis: 100%; margin-left: 22px; font-size: 0.75rem; overflow-wrap: anywhere; }
 
 /* Warnings page */
