@@ -44,8 +44,8 @@ clash and overload. Keep the seeded data ready.
 
 | Evidence | Where | Status |
 | --- | --- | --- |
-| Jira backlog 15+ stories with GWT | Jira board; `docs/jira-import.csv` | Done (PO) |
-| 4 epics + 20 stories | Jira board | Done (PO) |
+| Jira backlog 15+ stories with GWT | Jira board; `docs/jira-export.csv` (live, all `Done`) | Done (PO) |
+| 4 epics + 20 stories | Jira board (export shows 4 epics + 20 real stories) | Done (PO) |
 | Sprint goals 1–4 | Jira + `docs/sprint-goals.md` | Done |
 | Burndown / velocity | Jira reports + `docs/metrics/velocity.svg` | Charts exist; Jira reports to screenshot |
 | Definition of Done, applied | `docs/definition-of-done.md` | Done |
@@ -67,7 +67,7 @@ clash and overload. Keep the seeded data ready.
 | Branch protection | `main` and `dev` require `lint-and-test` | On; approvals optional |
 | `v1.0` tag | GitHub tags / releases | Done |
 | `v1.1` tag | `v1.1` (2026-12-07) + GitHub release | Done |
-| Commits from all five members | `git log main --format="%an"` | Done — Abdullah 25, Ahmed Ramez 3, Ahmed El Gendy 3, Nour 1, Eyad 1 on `main`; the Sprint 4 feature commits keep the `Co-authored-by:` trailers of Nour, Eyad and Ahmed El Gendy |
+| Commits from all five members | `git log main --format="%an"` | Done — every member is attributed: Abdullah 25, Ahmed El Gendy 3, Ahmed Ramez 3, Nour 1, Eyad 1 on `main` (the Sprint 4 feature commits also keep the `Co-authored-by:` trailers) |
 
 ### 4. User feedback (1 mark) — 3+ real users, recorded, 2+ findings → Sprint 4
 
@@ -116,8 +116,8 @@ The prepared answers are in `docs/viva-prep.md`.
 ## Red flags to clear before you enter the room
 
 - [x] **Five distinct commit authors.** All five accounts commit on `main`
-      (25 / 3 / 3 / 1 / 1), and the Sprint 4 merge commits carry
-      `Co-authored-by:` trailers for Nour, Eyad and Ahmed El Gendy.
+      (25 / 3 / 3 / 1 / 1) and every author email resolves to that member's
+      GitHub account, so the contributors graph shows all five.
 - [x] **Live Railway URL** pasted into the README and the form.
 - [x] **Jira board link** pasted into the README and the form.
 - [x] **Reviews**: formal review on #21 (PO, third-party), post-merge review

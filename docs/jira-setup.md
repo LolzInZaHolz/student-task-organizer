@@ -18,6 +18,11 @@ The live board used for the evaluation is:
 Use `docs/jira-import.csv`. It is the import-safe file with **4 epics and 20
 stories** (five per sprint).
 
+`docs/jira-export.csv` is the **live export of the board used for the
+evaluation** (25 issues: 4 epics and 21 stories, all `Done`). It is the file to
+show if you need to prove the board state; the import file below is only needed
+to recreate the board from scratch.
+
 1. Go to **Settings → System → External system import → CSV** (or
    **Issues → Import issues → CSV**).
 2. Upload `docs/jira-import.csv`.
@@ -35,6 +40,10 @@ stories** (five per sprint).
 `docs/jira-backlog.csv` is the older flat file kept for reference; it uses
 `Issue Type`, `Epic Name`, `Epic Link`, `Sprint` and `Assignee` columns. Either
 file works, but `jira-import.csv` preserves the epic → story hierarchy.
+
+> **Cleanup:** the live export contains one stray, empty story named
+> `Sprint 1` (`STO-25`) with no description, points or assignee. Delete it on the
+> board — it is not part of the backlog.
 
 If the import maps `Status` incorrectly, import everything as `To Do` and move
 the first three sprints to `Done` by hand — that matches the repository history.
