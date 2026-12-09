@@ -5,7 +5,8 @@ from models import Course, Task
 courses_db: list[Course] = []
 tasks_db: list[Task] = []
 
-# Monotonic counters: a deleted id is never handed out again.
+# Monotonic counters: within one run a deleted id is not handed out again.
+# They live in memory, so they restart at 0 when the process restarts.
 _course_id_counter = 0
 _task_id_counter = 0
 
