@@ -166,8 +166,8 @@ evidence, not a GitHub approval. The per-member runbook is in
 [`docs/team-playbook.md`](docs/team-playbook.md).
 
 > Late Sprint 4 fixes (#36–#39) were opened directly against `main` rather than
-> `dev`, and `dev` has since diverged from `main`. Treat `main` as the source of
-> truth; the `dev` branch is historical.
+> `dev`. `dev` was fast-forwarded to `main` after #40, so both branches now
+> point at the same commit and Railway redeploys from either.
 
 ## Team and sprint allocation
 
