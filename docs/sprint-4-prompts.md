@@ -33,7 +33,7 @@ C:\Users\<me>\Documents\student-task-organizer (GitHub:
 https://github.com/LolzInZaHolz/student-task-organizer). I am Nour (Member 2), a
 developer. I already implemented the story on the branch
 feature/3-4-today-highlight and pushed it to b6ca26d. The code is verified:
-76 tests pass, coverage is 97.08%, and flake8 is clean. This task is only to
+79 tests pass, coverage is 97.57%, and flake8 is clean. This task is only to
 correct the AI-log attribution and open the pull request.
 
 BRANCH: feature/3-4-today-highlight
@@ -57,7 +57,7 @@ PROCESS:
 3. Run:
    .\venv\Scripts\python.exe -m pytest -q
    .\venv\Scripts\python.exe -m flake8 .
-   Both must pass. The expected result is 76 passed and 97.08% coverage.
+   Both must pass. The expected result is 79 passed and 97.57% coverage.
 4. Amend the existing commit so the history stays to one commit:
    git add docs/ai-log.md
    git commit --amend --no-edit
@@ -76,7 +76,7 @@ PROCESS:
    - what changed: today's card gets a .today class and a "Today" label;
    - the two Sunday/Monday boundary tests and the failing-then-passing page
      test;
-   - the commands and results: 76 passed, 97.08%, flake8 clean;
+   - the commands and results: 79 passed, 97.57%, flake8 clean;
    - "Closes #14".
    Request Eyad (`Eyad079`) as reviewer.
 8. Wait for lint-and-test to pass. After the review, squash-merge your PR,

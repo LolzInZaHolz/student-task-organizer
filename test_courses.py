@@ -122,6 +122,16 @@ def test_delete_missing_course_returns_404(client):
     assert response.status_code == 404
 
 
+def test_deleting_the_highest_course_does_not_free_its_id(client):
+    first = add_course(client, name="Algebra").json()
+    last = add_course(client, name="Biology").json()
+    assert client.delete(f"/api/courses/{last['id']}").status_code == 204
+
+    replacement = add_course(client, name="Chemistry").json()
+    assert replacement["id"] > last["id"]
+    assert replacement["id"] not in {first["id"], last["id"]}
+
+
 def test_index_serves_the_ui(client):
     response = client.get("/")
     assert response.status_code == 200

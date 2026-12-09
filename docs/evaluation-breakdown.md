@@ -7,7 +7,7 @@
 | 1 | App deployed live at public URL | ✅ | https://web-production-bb95bc5f.up.railway.app |
 | 2 | 4 MVP epics work end to end | ✅ | Courses, Tasks, Week, Warnings — all `/` 200, `/tasks` 200, `/week` 200, `/warnings` 200 |
 | 3 | Key rule enforced | ✅ | Exam clash (2+ exams same day), overload (>3 deadlines in 2 days), completed tasks excluded |
-| 4 | CI green: lint + tests, 80%+ coverage | ✅ | 76 tests, 97.08% coverage, flake8 clean |
+| 4 | CI green: lint + tests, 80%+ coverage | ✅ | 79 tests, 97.57% coverage, flake8 clean |
 | 5 | 5+ Gherkin scenarios pass | ✅ | 10 scenarios across courses.feature, tasks.feature, calendar.feature, warnings.feature |
 | 6 | Docker build + deployment working | ✅ | CI `Build Docker image` + `Smoke-test the Docker image` steps |
 | 7 | PRs reviewed with branch protection | ✅ | All `dev` PRs gated by `lint-and-test`; formal PO review on #21, review comment on #20, and #30–#33 reviewed against their feature files — exactly as recorded in `docs/review-log.md` |
@@ -55,28 +55,42 @@
 #### Code you wrote: `routers/courses.py` DELETE endpoint
 
 ```python
-@router.delete("/{course_id}", status_code=204)
+@router.delete("/{course_id}", status_code=204, response_class=Response)
 def delete_course(course_id: int) -> Response:
-    # Check if any task references this course
-    if any(task.course_id == course_id for task in tasks_db):
-        raise HTTPException(status_code=409, detail="Course has tasks")
-    # Remove the course
-    for i, course in enumerate(courses_db):
+    course_index = None
+    for index, course in enumerate(courses_db):
         if course.id == course_id:
-            courses_db.pop(i)
+            course_index = index
             break
+    if course_index is None:
+        raise HTTPException(status_code=404, detail="Course not found")
+
+    dependent_tasks = [
+        task for task in tasks_db if task.course_id == course_id
+    ]
+    if dependent_tasks:
+        raise HTTPException(
+            status_code=409,
+            detail=(
+                "Cannot delete course - it has tasks. "
+                f"{len(dependent_tasks)} task(s) found. Remove them first."
+            ),
+        )
+
+    courses_db.pop(course_index)
     return Response(status_code=204)
 ```
 
 **What it does:**
-- `DELETE /api/courses/{id}` checks if the course has tasks → returns 409 if yes
-- If no tasks, removes the course → returns 204
-- Also handles `GET /api/courses/{id}` (404 if not found)
+- `DELETE /api/courses/{id}` first looks the course up; an unknown id returns `404`
+- If any task references the course it returns `409` and names how many tasks block it
+- If no tasks reference it, the course is removed and the response is `204`
 
 **Why this design:**
-- The 409 conflict prevents orphaned tasks (referential integrity)
-- Using `pop(i)` instead of filtering keeps id reuse logic intact (test `test_ids_are_not_reused`)
-- FastAPI automatically returns 404 for missing IDs via the existing GET endpoint
+- The `404` check comes first so the caller gets the real reason a delete failed
+- The `409` conflict prevents orphaned tasks (referential integrity)
+- `pop(course_index)` removes exactly the course that was looked up
+- Course ids come from a counter in `store.py` (`next_course_id`), so a deleted id is never handed out again — `test_deleting_the_highest_course_does_not_free_its_id` pins that
 
 #### Tests you wrote (in `test_courses.py`)
 | Test | What it checks |
@@ -84,18 +98,19 @@ def delete_course(course_id: int) -> Response:
 | `test_delete_empty_course_returns_204` | Delete succeeds when no tasks |
 | `test_delete_course_with_task_returns_409` | Rejects when tasks exist |
 | `test_delete_missing_course_returns_404` | Returns 404 for unknown ID |
-| `test_ids_are_not_reused_after_a_middle_course_is_removed` | Idempotency of IDs |
+| `test_deleting_the_highest_course_does_not_free_its_id` | A deleted id is never reused |
+| `test_ids_are_not_reused_after_a_middle_course_is_removed` | Ids keep increasing after a middle delete |
 
 #### Agile/engineering questions you might get
 | Question | Your answer |
 |----------|-------------|
 | Q4: DoD? | "Every story must have: failing-then-passing tests, CI green, one review, updated docs. My DELETE story met all 5." |
-| Q5: Estimation/velocity? | "We used T-shirt sizes. Sprint 4 velocity: 12 committed, 12 delivered." |
+| Q5: Estimation/velocity? | "We estimated with story points (1, 2, 3, 5) against a known small story. Sprint 4 velocity: 12 committed, 12 delivered." |
 | Q7: User feedback? | "A user said 'I want to remove a course I no longer take.' That became #12. We showed the 409 protection." |
 | Q10: Deployment/rollback? | "Railway auto-builds from the Dockerfile. To rollback: Settings → Deployments → click a previous deployment." |
 
 #### How to explain your code in 30 seconds
-> "I wrote the DELETE endpoint for courses. It checks if any tasks reference the course first — if they do, it returns 409 with the message 'Course has tasks'. This prevents orphaned tasks. If the course is empty, it removes it and returns 204. The tests verify all three cases: success, conflict, and not-found."
+> "I wrote the DELETE endpoint for courses. It looks the course up first, so a missing id returns 404. If any tasks reference the course it returns 409 and says how many tasks block it, which prevents orphaned tasks. If the course is empty, it removes it and returns 204. The tests cover all three cases, plus one that proves a deleted id is never reused."
 
 #### Sprint 1 — Walking Skeleton (you wrote this)
 
@@ -254,36 +269,40 @@ def health() -> dict[str, str]:
 #### Code you wrote: `static/week.html` today highlight
 
 ```javascript
-// In the render function, comparing each day's date with today
-const today = new Date();
-const todayStr = today.toISOString().split('T')[0];
+// In render(): compare each day with today's local date
+const today = iso(new Date());
 
-// For each day in the week
-if (day.date === todayStr) {
-    card.classList.add('today');
-    const label = document.createElement('span');
-    label.className = 'today-label';
-    label.textContent = 'Today';
-    card.appendChild(label);
+for (const day of week.days) {
+    const isToday = day.date === today;
+    const card = document.createElement("section");
+    card.className = "card day";
+    if (isToday) {
+        card.classList.add("today");
+    }
+
+    const heading = document.createElement("h2");
+    heading.textContent = isToday ? `${day.weekday} \u00b7 Today` : `${day.weekday}`;
+    card.append(heading);
+    ...
 }
 ```
 
 **What it does:**
-- Compares each day's ISO date string with `today`
-- Adds `.today` CSS class → highlighted border + background
-- Appends a "Today" label badge
+- `iso(new Date())` builds today's `YYYY-MM-DD` in local time (not `toISOString()`, which would shift the date near midnight)
+- Adds the `.today` CSS class → highlighted border and background
+- Writes "· Today" into the day heading
 
 **Why this design:**
 - Client-side comparison is fast — no extra API call needed
 - `.today` class is separate from the card styling, so it doesn't affect other days
-- The label makes it immediately obvious which day is today
+- The local `iso()` helper avoids the timezone bug `toISOString()` causes
 
 #### Tests you wrote (in `test_calendar.py`)
 | Test | What it checks |
 |------|----------------|
 | `test_sunday_task_stays_in_the_week_it_ends` | A task due Sunday appears in its correct week, not the next |
 | `test_monday_before_the_week_is_excluded` | A task due Monday before the week doesn't leak in |
-| `test_week_page_marks_today` | The `/week` page HTML contains `.today` class when today is in range |
+| `test_week_page_marks_today` | The `/week` page HTML contains the `classList.add("today")` call and the word "Today" |
 
 **Note:** The Sunday/Monday boundary tests passed immediately — the API logic was already correct. The real gap was the UI never marked today.
 
@@ -291,10 +310,10 @@ if (day.date === todayStr) {
 | Question | Your answer |
 |----------|-------------|
 | Q8: CI pipeline? | "When I open a PR, GitHub Actions runs flake8, counts Gherkin scenarios, runs pytest with --cov-fail-under=80, builds the Docker image, and smokes the container. If it turns red, I fix the failing test first." |
-| Q9: Gherkin scenario? | "I can show `features/warnings.feature`: Scenario: Two exams on same day produces one warning. Given 2 exams on same date, When I GET /api/warnings, Then I get 1 exam_clash warning." |
+| Q9: Gherkin scenario? | "I can show `features/calendar.feature`: Scenario: Show a task on its due day. Given a task due on 2026-12-09, When I open the week starting 2026-12-07, Then the task appears on Wednesday and the week needs 3 hours of effort." |
 
 #### How to explain your code in 30 seconds
-> "I added the today highlight to the week view. The JS compares each day's ISO date with today's date, and if they match, it adds a `.today` CSS class and a 'Today' label. The CSS rule gives it a stronger border and background color. I wrote 3 tests: one for Sunday boundary, one for Monday boundary, and one page test that checks the HTML contains the `.today` class."
+> "I added the today highlight to the week view. The JS builds today's date with the same local `iso()` helper the page already uses, compares it with each day, and if they match it adds a `.today` CSS class and writes 'Today' into the heading. I avoided `toISOString()` because it shifts the date near midnight. I wrote 3 tests: one for the Sunday boundary, one for the Monday boundary, and one page test that checks the HTML contains the today logic."
 
 ---
 
@@ -362,7 +381,7 @@ def get_tasks(
 | Question | Your answer |
 |----------|-------------|
 | Q4: DoD? | "Our DoD: tests written first, CI green at 80%+, one review, docs updated, story moved to Done in Jira. My sorting story met all of them." |
-| Q5: Estimation/velocity? | "We estimated using relative sizing: small (1-2 pts), medium (3-5), large (8). Sprint 4 velocity was about 10 points completed out of 12 committed." |
+| Q5: Estimation/velocity? | "We estimated with story points (1, 2, 3, 5). Sprint 4 velocity: 12 committed, 12 delivered." |
 | Q6: Retro action? | "In the Sprint 4 retro, we identified that PRs weren't getting reviews quickly enough. The action item was: assign a reviewer when creating the PR, and the PO reviews all member PRs." |
 | Q7: User feedback? | "A user said 'I want the most urgent task first.' That became #13 — sort by due date. I also tracked the feedback in docs/user-feedback.md." |
 
@@ -531,12 +550,12 @@ PASSED https://web-production-bb95bc5f.up.railway.app
 #### Agile/engineering questions you might get
 | Question | Your answer |
 |----------|-------------|
-| Q8: CI pipeline? | "CI runs 6 steps: flake8, Gherkin count (≥5), pytest with coverage (≥80%), Docker build, container smoke test, and the smoke test hits /api/health inside the container. If it turns red, I check the failing step." |
+| Q8: CI pipeline? | "CI runs six steps: flake8, Gherkin count (>=5), pytest with coverage (>=80%), Docker build, then the container starts and `scripts/smoke_test.py` runs against it — it checks health, creates a course and a task, reads the week and reads warnings. If it turns red, I check the failing step." |
 | Q10: Deployment/rollback? | "Railway builds the Dockerfile automatically. To rollback: Settings → Deployments → click a previous deployment. The v1.0 tag is on main, and v1.1 is also tagged." |
 | Q11: AI use? | "I used AI to generate the smoke test script structure, then I verified it by running it locally against a uvicorn instance, then against the Railway URL. Both passed." |
 
 #### How to explain your code in 30 seconds
-> "I wrote smoke_test.py — an end-to-end deployment smoke test using only Python stdlib. It checks health, creates a course and task, reads the calendar week, and reads warnings. It exits 0 if all pass. I tested it locally against uvicorn and against the Railway URL. Both passed. I also added it to the CI pipeline."
+> "I wrote smoke_test.py — an end-to-end deployment smoke test using only Python stdlib. It checks health, creates a course and task, reads the calendar week, and reads warnings. It exits 0 if all pass. I tested it locally against uvicorn and against the Railway URL. Both passed. The CI workflow now starts the Docker container and runs this script against it, so a broken deployment fails the pipeline."
 
 ---
 

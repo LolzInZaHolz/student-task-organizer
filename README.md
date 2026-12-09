@@ -20,7 +20,7 @@ is deployed on Railway (see [Deployment](#deployment)) and is released as
 - **Week view:** a Monday-to-Sunday grid with per-day and weekly effort totals.
 - **Warnings:** exam clashes and deadline overloads, excluding completed work.
 - **Pages:** `/` courses, `/tasks`, `/week`, `/warnings`, all talking to the API.
-- **Quality gates:** flake8, 76 tests, 10 Gherkin scenarios and 80%+ coverage in CI.
+- **Quality gates:** flake8, 79 tests, 10 Gherkin scenarios and 80%+ coverage in CI.
 
 ## Quick start
 
@@ -91,7 +91,7 @@ or `?sort=title` (case-insensitive). Sorting composes with the filters.
 - `name` is required, trimmed, and unique (case-insensitive); duplicates return `409`.
 - `code` is optional; blank strings are stored as `null`.
 - `color` is optional and must be a six-digit hex value such as `#2563EB`.
-- `id` is generated from the highest existing id, so ids are never reused.
+- `id` is generated from a counter in `store.py`, so a deleted id is never reused.
 
 ### Task contract
 
@@ -161,8 +161,13 @@ or `?sort=title` (case-insensitive). Sorting composes with the filters.
 Branch protection on `main` and `dev` requires the `lint-and-test` check, so a
 pull request cannot merge while CI is red (admin enforcement is off, so the
 team policy — not the setting alone — keeps direct pushes off the protected
-branches). The per-member runbook is in
+branches). Required approvals are set to 0, so a reviewer comment is the review
+evidence, not a GitHub approval. The per-member runbook is in
 [`docs/team-playbook.md`](docs/team-playbook.md).
+
+> Late Sprint 4 fixes (#36–#39) were opened directly against `main` rather than
+> `dev`, and `dev` has since diverged from `main`. Treat `main` as the source of
+> truth; the `dev` branch is historical.
 
 ## Team and sprint allocation
 
@@ -251,7 +256,7 @@ deployment, or revert the bad commit on `main` and let Railway redeploy.
 ## Evaluation checklist
 
 - [x] Four MVP epics work end to end, including the exam-clash key rule.
-- [x] CI runs flake8, 76 tests, 10 Gherkin scenarios and an 80% coverage gate.
+- [x] CI runs flake8, 79 tests, 10 Gherkin scenarios and an 80% coverage gate.
 - [x] Docker image builds and the container serves `/api/health` in CI.
 - [x] `v1.0` release tag.
 - [x] Jira board: 4 epics + 20 stories with Given-When-Then criteria.
