@@ -58,7 +58,7 @@ clash and overload. Keep the seeded data ready.
 | Evidence | Where | Status |
 | --- | --- | --- |
 | CI green: flake8 + tests | GitHub Actions `lint-and-test` | Done |
-| Coverage 80%+ | 76 tests, 97.08% | Done |
+| Coverage 80%+ | 79 tests, 97.57% | Done |
 | 5+ Gherkin scenarios | 10 scenarios in `features/` | Done |
 | Docker build | CI step `Build Docker image` | Done |
 | Container smoke test | CI step `Smoke-test the Docker image` | Done |
@@ -67,7 +67,7 @@ clash and overload. Keep the seeded data ready.
 | Branch protection | `main` and `dev` require `lint-and-test` | On; approvals optional |
 | `v1.0` tag | GitHub tags / releases | Done |
 | `v1.1` tag | `v1.1` (2026-12-07) + GitHub release | Done |
-| Commits from all five members | `git log main --format="%an"` | Done — every member is attributed: Abdullah 25, Ahmed El Gendy 3, Ahmed Ramez 3, Nour 1, Eyad 1 on `main` (the Sprint 4 feature commits also keep the `Co-authored-by:` trailers) |
+| Commits from all five members | `git log main --format="%an"` | Done - every member is attributed: Abdullah 29, Ahmed El Gendy 3, Ahmed Ramez 3, Nour 1, Eyad 1 on `main` (the Sprint 4 feature commits also keep the `Co-authored-by:` trailers) |
 
 ### 4. User feedback (1 mark) — 3+ real users, recorded, 2+ findings → Sprint 4
 
@@ -92,7 +92,7 @@ clash and overload. Keep the seeded data ready.
 - [ ] README with the Railway URL, Jira link and CI badge.
 - [ ] `git log` or the GitHub contributors page showing five authors.
 - [ ] Latest green CI run, including the Docker build and container smoke test.
-- [ ] Coverage report (97.08%).
+- [ ] Coverage report (97.57%).
 - [ ] Jira board, backlog and the velocity/burndown report.
 - [ ] `docs/definition-of-done.md` and `docs/sprint-4-retro.md`.
 - [ ] `docs/user-feedback.md` and the Sprint 4 stories it produced.
@@ -116,7 +116,7 @@ The prepared answers are in `docs/viva-prep.md`.
 ## Red flags to clear before you enter the room
 
 - [x] **Five distinct commit authors.** All five accounts commit on `main`
-      (25 / 3 / 3 / 1 / 1) and every author email resolves to that member's
+      (29 / 3 / 3 / 1 / 1) and every author email resolves to that member's
       GitHub account, so the contributors graph shows all five.
 - [x] **Live Railway URL** pasted into the README and the form.
 - [x] **Jira board link** pasted into the README and the form.

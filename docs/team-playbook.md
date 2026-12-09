@@ -77,7 +77,7 @@ The copy-paste prompts for Members 2, 3, 4 and 5 are in
    flake8 .
    ```
 
-   You should see **76 passed** and coverage at **97.08%** (well above the 80% gate).
+   You should see **79 passed** and coverage at **97.57%** (well above the 80% gate).
 
 ## The loop for every story
 

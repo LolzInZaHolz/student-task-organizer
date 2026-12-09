@@ -15,7 +15,7 @@ Roles after the Sprint 3 rotation: **Member 1 (Abdullah) = Product Owner**,
 | 3:45–5:15 | Member 3 (SM) | Story 2.1/2.4: add an assignment and an exam, filter by course, sort by due date then effort, tick one complete, delete one, point at the tests. |
 | 5:15–6:45 | Member 4 (Dev) | Story 4.1/4.2/4.4: show an exam clash and an overload, filter to clashes only, complete a task and show the warning disappear. |
 | 6:45–8:00 | Member 3 (SM) | The process: Jira board with 4 epics and 20 stories, the Sprint 4 goal, velocity, burndown, Definition of Done, one retro action, one feedback finding and the story it created, `docs/ai-log.md`. |
-| 8:00–9:30 | Member 5 (CI/CD) | CI: flake8, 10 Gherkin scenarios, 76 tests and 97.08% coverage, `docker build`, the container health check, the Railway deployment, `/api/health`, the smoke-test output, branch protection, rollback. |
+| 8:00–9:30 | Member 5 (CI/CD) | CI: flake8, 10 Gherkin scenarios, 79 tests and 97.57% coverage, `docker build`, the container health check, the Railway deployment, `/api/health`, the smoke-test output, branch protection, rollback. |
 | 9:30–10:00 | Member 1 (PO) | What we would build next and one thing we learned from user feedback. Hand over to questions. |
 
 ## Five-minute Q&A
