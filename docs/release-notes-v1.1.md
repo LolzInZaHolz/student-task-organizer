@@ -35,9 +35,9 @@ Expected output:
 
 ```
 OK   GET /api/health
-OK   POST /api/courses (id=X)
-OK   POST /api/tasks (id=X)
-OK   /api/calendar/week (7 days)
-OK   /api/warnings (X warnings)
+OK   POST /api/courses
+OK   POST /api/tasks
+OK   GET /api/calendar/week
+OK   GET /api/warnings
 PASSED https://web-production-bb95bc5f.up.railway.app
 ```

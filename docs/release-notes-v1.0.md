@@ -13,7 +13,7 @@
 - Deadline warnings: exam clashes and more than three deadlines in two days,
   ignoring completed work.
 - A browser page for every epic.
-- CI gates: flake8, 60 tests, 10 Gherkin scenarios and 80%+ coverage.
+- CI gates: flake8, 61 tests, 10 Gherkin scenarios and 80%+ coverage.
 
 ## Breaking changes
 
@@ -32,7 +32,7 @@ starts with `uvicorn main:app --host 0.0.0.0 --port $PORT`.
 
 ## Verification
 
-- `pytest -q` — 60 passed, coverage above 80%.
+- `pytest -q` — 61 passed, coverage above 80%.
 - `flake8 .` — clean.
 - `GET /api/health` — `{"status":"ok"}` on the deployed service.
 - Smoke test on the deployed URL: add a course, add a task, open `/week` and
