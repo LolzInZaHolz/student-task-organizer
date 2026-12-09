@@ -12,21 +12,22 @@ Roles after the Sprint 3 rotation: **Member 1 (Abdullah) = Product Owner**,
 
 ### Member 1 — Product Owner (Scrum Master in Sprints 1–2)
 
-- **Stories:** 1.1 add/list courses and 1.4 delete a course safely (#12, PR #20).
+- **Stories:** 1.1 add/list courses and 1.4 delete a course safely (issue #12,
+  closed by PR #20).
 - **Product work:** owns the backlog, the Jira board, the Sprint 4 goal, the
   feedback-to-story mapping and the release decision.
-- **Code:** `routers/courses.py` — duplicate names return `409`, ids come from
-  `max(id) + 1`, colour is validated as `#RRGGBB`, and delete refuses with `409`
-  when `tasks_db` still holds a task for the course.
-- **Test:** `test_courses.py::test_duplicate_name_is_rejected` and the delete
-  tests added in Sprint 4.
+- **Code:** `routers/courses.py` — duplicate names return `409`, ids come from a
+  counter in `store.py` (`next_course_id`), colour is validated as `#RRGGBB`, and
+  delete refuses with `409` when `tasks_db` still holds a task for the course.
+- **Test:** `test_courses.py::test_add_course_rejects_duplicate_name` and the
+  delete tests added in Sprint 4.
 - **Why this design:** the course id is the parent key for every task, so it must
   never be reused; deleting a course with tasks would orphan work, so it is
   blocked.
 
 ### Member 2 — Developer
 
-- **Story:** 3.1 week view and 3.4 today highlight (#14).
+- **Story:** 3.1 week view and 3.4 today highlight (issue #14, closed by PR #30).
 - **Code:** `routers/calendar.py` — any date is normalised to the Monday of its
   week, each day sums its own effort, and the week sums the days.
   `static/week.html` compares each day with the local date and marks today.
@@ -37,7 +38,8 @@ Roles after the Sprint 3 rotation: **Member 1 (Abdullah) = Product Owner**,
 
 ### Member 3 — Scrum Master (Product Owner in Sprints 1–2)
 
-- **Story:** 2.1 create/list tasks and 2.4 task sorting (#13).
+- **Story:** 2.1 create/list tasks and 2.4 task sorting (issue #13, closed by
+  PR #31).
 - **Process work:** runs the ceremonies, chases reviews, maintains the retro,
   the review log and the feedback record, and presents the process evidence.
 - **Code:** `routers/tasks.py` — `_task_index` turns a missing id into `404`,
@@ -50,7 +52,8 @@ Roles after the Sprint 3 rotation: **Member 1 (Abdullah) = Product Owner**,
 
 ### Member 4 — Developer
 
-- **Stories:** 4.1 exam clash, 4.2 overload, and 4.4 warning filter (#15, PR #21).
+- **Stories:** 4.1 exam clash, 4.2 overload, and 4.4 warning filter (issue #15,
+  closed by PR #21).
 - **Verification:** re-ran the type filter on the live Railway deployment and
   recorded the checks in `docs/live-verification.md`.
 - **Code:** `routers/warnings.py` — exams are grouped by date, the overload rule
@@ -62,7 +65,8 @@ Roles after the Sprint 3 rotation: **Member 1 (Abdullah) = Product Owner**,
 
 ### Member 5 — CI-CD
 
-- **Stories:** 5.1 CI, 5.2 coverage/BDD, 5.3 deployment, 5.4 release (#16).
+- **Stories:** 5.1 CI, 5.2 coverage/BDD, 5.3 deployment, 5.4 release (issue #16,
+  closed by PR #32).
 - **Code:** `.github/workflows/ci.yml`, `.coveragerc`, `pytest.ini`, `Dockerfile`,
   `railway.json` and `scripts/smoke_test.py` — coverage omits tests/labs, the
   gate is 80%, the Gherkin count must be 5+, and CI builds and smoke-tests the
@@ -85,10 +89,9 @@ coverage report, live URL.
 
 The team used story points (1, 2, 3, 5) and relative sizing against a known
 small story. Velocity is completed points per sprint: Sprint 1 = 14, Sprint 2 =
-21, Sprint 3 = 14, Sprint 4 = 12 committed (completed total updated after the
-last PRs). Point at `docs/metrics/velocity.svg` or the Jira velocity report. If
-asked why Sprint 2 is higher, say the stories were smaller and the team had
-learned the codebase.
+21, Sprint 3 = 14, Sprint 4 = 12 of 12. Point at `docs/metrics/velocity.svg` or
+the Jira velocity report. If asked why Sprint 2 is higher, say the stories were
+smaller and the team had learned the codebase.
 
 ### 6. Name one retro action item and what changed after it.
 
@@ -103,10 +106,10 @@ From `docs/sprint-4-retro.md`:
 ### 7. What did you learn from user feedback, and which story came out of it?
 
 `docs/user-feedback.md`. At least two findings became Sprint 4 stories:
-- “I want the most urgent task first” → 2.4 task sorting (#13).
-- “I cannot tell which day is today” → 3.4 today highlight (#14).
-- “Warnings are mixed together” → 4.4 warning type filter (#15).
-- “I want to remove a course I dropped” → 1.4 delete a course (#12).
+- “I want the most urgent task first” → 2.4 task sorting (issue #13, PR #31).
+- “I cannot tell which day is today” → 3.4 today highlight (issue #14, PR #30).
+- “Warnings are mixed together” → 4.4 warning type filter (issue #15, PR #21).
+- “I want to remove a course I dropped” → 1.4 delete a course (issue #12, PR #20).
 Name the participant, the quote and the story.
 
 ### 8. What happens in CI when you open a PR? What if it turns red?
@@ -115,7 +118,7 @@ Name the participant, the quote and the story.
 1. flake8;
 2. a Gherkin scenario count (must be ≥5);
 3. pytest with `--cov-fail-under=80`;
-4. `docker build` and a `/api/health` smoke test inside the container.
+4. `docker build`, then `scripts/smoke_test.py` against the running container.
 
 If red: open the failing step's log, reproduce locally with `pytest -q` or
 `flake8 .`, fix on the same branch, push; the check re-runs. Branch protection
