@@ -140,6 +140,15 @@ def test_patch_missing_task(client):
     assert response.status_code == 404
 
 
+def test_deleting_the_highest_task_does_not_free_its_id(client, course):
+    add_task(client, course, title="First")
+    last = add_task(client, course, title="Second").json()
+    assert client.delete(f"/api/tasks/{last['id']}").status_code == 204
+
+    replacement = add_task(client, course, title="Third").json()
+    assert replacement["id"] > last["id"]
+
+
 def test_delete_task(client, course):
     task = add_task(client, course).json()
 

@@ -1,14 +1,9 @@
 from fastapi import APIRouter, HTTPException, Response
 
 from models import Course, CourseCreate
-from store import courses_db, tasks_db
+from store import courses_db, next_course_id, tasks_db
 
 router = APIRouter(prefix="/api/courses", tags=["courses"])
-
-
-def _next_course_id() -> int:
-    """Return an id that no current course uses."""
-    return max((course.id for course in courses_db), default=0) + 1
 
 
 @router.post("", response_model=Course, status_code=201)
@@ -25,7 +20,7 @@ def add_course(course: CourseCreate) -> Course:
         )
 
     new_course = Course(
-        id=_next_course_id(),
+        id=next_course_id(),
         name=course.name,
         code=course.code,
         color=course.color,

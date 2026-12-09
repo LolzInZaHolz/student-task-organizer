@@ -3,14 +3,9 @@ from typing import Literal, Optional
 from fastapi import APIRouter, HTTPException, Query, Response
 
 from models import Task, TaskCreate, TaskType, TaskUpdate
-from store import courses_db, tasks_db
+from store import courses_db, next_task_id, tasks_db
 
 router = APIRouter(prefix="/api/tasks", tags=["tasks"])
-
-
-def _next_task_id() -> int:
-    """Return an id that no current task uses."""
-    return max((task.id for task in tasks_db), default=0) + 1
 
 
 def _task_index(task_id: int) -> int:
@@ -29,7 +24,7 @@ def _require_course(course_id: int) -> None:
 def add_task(task: TaskCreate) -> Task:
     _require_course(task.course_id)
 
-    new_task = Task(id=_next_task_id(), **task.model_dump())
+    new_task = Task(id=next_task_id(), **task.model_dump())
     tasks_db.append(new_task)
     return new_task
 
