@@ -2,7 +2,7 @@ from datetime import date
 from enum import Enum
 from typing import Optional
 
-from pydantic import BaseModel, Field, field_validator
+from pydantic import BaseModel, Field, field_validator, model_validator
 
 COLOR_PATTERN = r"^#[0-9a-fA-F]{6}$"
 
@@ -73,6 +73,18 @@ class TaskUpdate(BaseModel):
     due_date: Optional[date] = None
     effort_hours: Optional[float] = Field(default=None, gt=0, le=100)
     completed: Optional[bool] = None
+
+    @model_validator(mode="before")
+    @classmethod
+    def reject_explicit_nulls(cls, data):
+        """A PATCH may omit a field, but must not set it to null."""
+        if isinstance(data, dict):
+            nulls = sorted(key for key, value in data.items() if value is None)
+            if nulls:
+                raise ValueError(
+                    f"{', '.join(nulls)} cannot be null; omit the field instead"
+                )
+        return data
 
     @field_validator("title")
     @classmethod

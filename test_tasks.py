@@ -135,6 +135,18 @@ def test_patch_rejects_blank_title(client, course):
     assert response.status_code == 422
 
 
+def test_patch_rejects_explicit_nulls(client, course):
+    task = add_task(client, course).json()
+
+    for field in ("title", "type", "due_date", "effort_hours", "course_id"):
+        response = client.patch(f"/api/tasks/{task['id']}", json={field: None})
+        assert response.status_code == 422, field
+
+    # The stored task is untouched and the warning rules still work.
+    assert client.get(f"/api/tasks/{task['id']}").json() == task
+    assert client.get("/api/warnings").status_code == 200
+
+
 def test_patch_missing_task(client):
     response = client.patch("/api/tasks/999", json={"completed": True})
     assert response.status_code == 404
