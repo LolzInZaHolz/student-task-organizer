@@ -14,6 +14,10 @@ AI use is recorded here. The team reviews the log at the sprint retrospective.
 
 ## Log
 
+> The test counts in this log are the counts **on the date of each row**, not
+> today's. The suite grew as later stories landed; today it is 79 tests at
+> 97.57%. Do not "correct" old rows — a log is a record of what was true then.
+
 | Date | Member | Story | Tool | Prompt summary | What the AI produced | What we changed or verified | Commit / PR |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | 2026-11-28 | Member 1 | 1.1 | Coding assistant | "Add FastAPI endpoints to create and list courses with an id, name and code." | Router skeleton and Pydantic model | Added trimming, duplicate `409`, colour validation and tests | #1 |

@@ -63,7 +63,7 @@ clash and overload. Keep the seeded data ready.
 | Docker build | CI step `Build Docker image` | Done |
 | Container smoke test | CI step `Smoke-test the Docker image` | Done |
 | Live deployment | <https://web-production-bb95bc5f.up.railway.app>, `/api/health` | Verified |
-| PRs reviewed | `docs/review-log.md` — formal review on #21; post-merge review comments on #20, #22–#25, #27–#29; story PRs #30–#33 reviewed and `Co-authored-by` kept | Done |
+| PRs reviewed | `docs/review-log.md` — one third-party review on #21; author-written post-merge comments on #20 and #22–#29; #30–#33 have no review or comment, only green CI | Partial — be honest about #30–#33 |
 | Branch protection | `main` and `dev` require `lint-and-test` | On; approvals optional |
 | `v1.0` tag | GitHub tags / releases | Done |
 | `v1.1` tag | `v1.1` (2026-12-07) + GitHub release | Done |
@@ -120,9 +120,9 @@ The prepared answers are in `docs/viva-prep.md`.
       GitHub account, so the contributors graph shows all five.
 - [x] **Live Railway URL** pasted into the README and the form.
 - [x] **Jira board link** pasted into the README and the form.
-- [x] **Reviews**: formal review on #21 (PO, third-party), post-merge review
-      comments on #20, #22–#25 and #27–#29, story PRs #30–#33 all reviewed,
-      recorded in `docs/review-log.md`.
+- [x] **Reviews**: one real third-party review on #21; author-written post-merge
+      comments on #20 and #22–#29; **no review on #30–#33**. The repo shows
+      exactly this, so say it the same way — see `docs/review-log.md`.
 - [x] **`v1.1` tag** — cut on 2026-12-07 with a GitHub release.
 - [ ] **Seed data** added after the final redeploy.
 - [ ] **Peer evaluation form** completed by all five.

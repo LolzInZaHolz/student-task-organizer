@@ -28,7 +28,7 @@ the concept bank. Keep answers to about 30 seconds and hand over cleanly.
   actually applied.
 - **Estimation/velocity:** say the story points and the completed points per
   sprint; point at the velocity chart. Sprint 1 = 14, Sprint 2 = 21,
-  Sprint 3 = 14.
+  Sprint 3 = 14, Sprint 4 = 12 of 12.
 - **Retro:** name one action item and the change it produced.
 - **User feedback:** name the finding and the Sprint 4 story it created
   (#13, #14, #15 or #12).

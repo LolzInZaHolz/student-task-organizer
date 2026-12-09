@@ -10,7 +10,7 @@
 | 4 | CI green: lint + tests, 80%+ coverage | ✅ | 79 tests, 97.57% coverage, flake8 clean |
 | 5 | 5+ Gherkin scenarios pass | ✅ | 10 scenarios across courses.feature, tasks.feature, calendar.feature, warnings.feature |
 | 6 | Docker build + deployment working | ✅ | CI `Build Docker image` + `Smoke-test the Docker image` steps |
-| 7 | PRs reviewed with branch protection | ✅ | All `dev` PRs gated by `lint-and-test`; formal PO review on #21, review comment on #20, and #30–#33 reviewed against their feature files — exactly as recorded in `docs/review-log.md` |
+| 7 | PRs reviewed with branch protection | Partial | Branch protection is on (`lint-and-test` required on `main` and `dev`). Reviews: one third-party review on #21; author-written post-merge comments on #20 and #22–#29; #30–#33 have no review on GitHub — only green CI. See `docs/review-log.md` |
 | 8 | v1.0 release tag | ✅ | `git tag v1.0` on main |
 | 9 | v1.1 release tag | ✅ | `git tag v1.1` on main |
 | 10 | Jira: 15+ stories with GWT | ✅ | 20 stories across 4 epics, each with Given-When-Then criteria |
@@ -124,6 +124,10 @@ This was the initial project. Everything was in a single `main.py`.
 | `test_main.py` | 3 tests: add course, empty name → 400, get courses |
 | `.github/workflows/ci.yml` | flake8 + pytest pipeline |
 
+> `test_main.py` was removed in the Sprint 2 split (#7) when the course tests
+> moved into `test_courses.py`. It is in the history, not in today's tree:
+> `git log --all --oneline -- test_main.py`.
+
 **Key code: `main.py` (Sprint 1)**
 
 ```python
@@ -161,13 +165,15 @@ def get_courses():
 - `GET /api/courses` returns the full list
 - IDs assigned via `len(courses_db) + 1` (sequential)
 
-**Tests you wrote (in `test_main.py`):**
+**Tests you wrote (in `test_main.py`, since removed):**
 
 | Test | What it checks |
 |------|----------------|
 | `test_add_course` | Creates a course, verifies name, code, and ID = 1 |
 | `test_add_course_empty_name` | Sends whitespace-only name → gets 400 |
 | `test_get_courses` | Creates a course, verifies GET returns it |
+
+These live on in `test_courses.py` as `test_add_course`, `test_add_course_empty_name` and `test_get_courses`.
 
 **Why this design for Sprint 1:**
 - "Walking skeleton" — minimal viable app that proves the architecture works end-to-end
@@ -237,10 +243,10 @@ def health() -> dict[str, str]:
 
 | Test | What it checks |
 |------|----------------|
-| `test_index_page` | GET `/` → 200 OK |
-| `test_tasks_page` | GET `/tasks` → 200 OK |
-| `test_week_page` | GET `/week` → 200 OK |
-| `test_warnings_page` | GET `/warnings` → 200 OK |
+| `test_pages_load` | Parametrised over `/`, `/tasks`, `/week`, `/warnings`: each returns 200 and contains "Student Task Organizer" |
+| `test_health_check` | `GET /api/health` → 200 `{"status": "ok"}` |
+
+`test_pages_load` counts as four cases in the suite (one per path), which is why the file reports 5 tests.
 
 **Why this design for Sprint 2:**
 - **Separation of concerns** — models, stores, routers, pages are all separate
@@ -540,10 +546,10 @@ def smoke_test():
 #### Smoke test output against Railway
 ```
 OK   GET /api/health
-OK   POST /api/courses (id=X)
-OK   POST /api/tasks (id=X)
-OK   /api/calendar/week (7 days)
-OK   /api/warnings (X warnings)
+OK   POST /api/courses
+OK   POST /api/tasks
+OK   GET /api/calendar/week
+OK   GET /api/warnings
 PASSED https://web-production-bb95bc5f.up.railway.app
 ```
 
@@ -567,7 +573,8 @@ The evaluation form asks: "Show one story you delivered." You can present your S
 
 **Sprint 1 — Walking skeleton:** You created the entire project from scratch.
 - `main.py` had **everything** — FastAPI app, `CourseCreate`/`Course` Pydantic models, `courses_db` list, `POST /api/courses` (creates course, rejects empty names with 400), `GET /api/courses` (returns list)
-- `test_main.py` had 3 tests: add course, empty name → 400, get courses
+- `test_main.py` had 3 tests: add course, empty name → 400, get courses. That
+  file was later folded into `test_courses.py` (still the same three tests)
 - `.github/workflows/ci.yml` — first CI pipeline: flake8 + pytest
 - ID assignment: `len(courses_db) + 1` (simple sequential counter)
 

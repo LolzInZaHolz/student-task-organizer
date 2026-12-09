@@ -1,5 +1,11 @@
 # Sprint 4 — copy-paste prompts for the four remaining members
 
+> **Historical record.** These are the task briefs that were handed out during
+> Sprint 4. Every story in them has since shipped (#20, #21, #30, #31, #32), so
+> statements like "PR pending" or "In Progress" describe the state *at the time
+> of writing*, not today. Read `docs/review-log.md` and the GitHub PRs for the
+> current state. Do not re-run these prompts.
+
 Roles after the Sprint 3 rotation:
 
 | Member | Name / GitHub account | Sprint 1–2 role | Sprint 3–4 role | Sprint 4 work |
@@ -236,13 +242,12 @@ PART B TASKS, IN THIS ORDER:
    - Add the date of the retro and the attendees.
 
 4. REVIEW EVIDENCE
-   - Comment on PR #20, #22, #23, #24, #25, #26 and #27 (all authored by the
-     Product Owner) as the Scrum Master: acceptance criteria met, tests pass,
-     CI green. They are already merged, so leave a comment rather than a formal
-     approval.
-   - Review #14 (Nour) and #16 (Ahmed El Gendy) when they are open. Do not
-     approve your own PR (#13).
-   - Update docs/review-log.md: PR, author, reviewer, decision, link, date.
+   - Do **not** write reviews on PRs you authored or on already-merged PRs to
+     manufacture a trail. Only #21 has a third-party review on GitHub.
+   - If a PR of yours is still open, ask a teammate who is not the author to
+     review it and leave a real comment.
+   - Update docs/review-log.md: PR, author, reviewer, decision, link, date, and
+     be explicit where no review exists.
    - Check branch protection:
        gh api repos/LolzInZaHolz/student-task-organizer/branches/dev/protection
      Record that lint-and-test is required. Do not change the protection rules.
