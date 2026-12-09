@@ -90,7 +90,8 @@ def delete_course(course_id: int) -> Response:
 - The `404` check comes first so the caller gets the real reason a delete failed
 - The `409` conflict prevents orphaned tasks (referential integrity)
 - `pop(course_index)` removes exactly the course that was looked up
-- Course ids come from a counter in `store.py` (`next_course_id`), so a deleted id is never handed out again — `test_deleting_the_highest_course_does_not_free_its_id` pins that
+- Course ids come from a counter in `store.py` (`next_course_id`), so within one run a deleted id is never handed out again — `test_deleting_the_highest_course_does_not_free_its_id` pins that
+- The counter lives in memory, so it restarts at 0 when the process restarts: ids are unique **within a run**, not across restarts (the same is true of the whole store)
 
 #### Tests you wrote (in `test_courses.py`)
 | Test | What it checks |
@@ -98,7 +99,7 @@ def delete_course(course_id: int) -> Response:
 | `test_delete_empty_course_returns_204` | Delete succeeds when no tasks |
 | `test_delete_course_with_task_returns_409` | Rejects when tasks exist |
 | `test_delete_missing_course_returns_404` | Returns 404 for unknown ID |
-| `test_deleting_the_highest_course_does_not_free_its_id` | A deleted id is never reused |
+| `test_deleting_the_highest_course_does_not_free_its_id` | Deleting the highest id does not hand that id out again in the same run |
 | `test_ids_are_not_reused_after_a_middle_course_is_removed` | Ids keep increasing after a middle delete |
 
 #### Agile/engineering questions you might get
@@ -110,7 +111,7 @@ def delete_course(course_id: int) -> Response:
 | Q10: Deployment/rollback? | "Railway auto-builds from the Dockerfile. To rollback: Settings → Deployments → click a previous deployment." |
 
 #### How to explain your code in 30 seconds
-> "I wrote the DELETE endpoint for courses. It looks the course up first, so a missing id returns 404. If any tasks reference the course it returns 409 and says how many tasks block it, which prevents orphaned tasks. If the course is empty, it removes it and returns 204. The tests cover all three cases, plus one that proves a deleted id is never reused."
+> "I wrote the DELETE endpoint for courses. It looks the course up first, so a missing id returns 404. If any tasks reference the course it returns 409 and says how many tasks block it, which prevents orphaned tasks. If the course is empty, it removes it and returns 204. The tests cover all three cases, plus one showing that within one run the deleted id is not handed out again. The counter is in memory, so a restart starts it from 0 — ids are unique per run, not permanent."
 
 #### Sprint 1 — Walking Skeleton (you wrote this)
 

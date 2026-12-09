@@ -91,7 +91,7 @@ or `?sort=title` (case-insensitive). Sorting composes with the filters.
 - `name` is required, trimmed, and unique (case-insensitive); duplicates return `409`.
 - `code` is optional; blank strings are stored as `null`.
 - `color` is optional and must be a six-digit hex value such as `#2563EB`.
-- `id` is generated from a counter in `store.py`, so a deleted id is never reused.
+- `id` is generated from a counter in `store.py`, so within one run a deleted id is not handed out again. The counter is in memory, so ids restart at 1 after a redeploy.
 
 ### Task contract
 
