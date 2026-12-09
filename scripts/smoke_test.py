@@ -43,13 +43,14 @@ def req(method, path, data=None):
     r = urllib.request.Request(url, data=body, headers=HEADERS, method=method)
     try:
         resp = urllib.request.urlopen(r, timeout=TIMEOUT, context=_SSL)
+        raw = resp.read()
         try:
-            return resp.status, json.loads(resp.read())
+            return resp.status, json.loads(raw)
         except json.JSONDecodeError:
-            return resp.status, resp.read().decode()
+            return resp.status, raw.decode(errors="replace")
     except urllib.error.HTTPError as e:
         try:
-            return e.code, e.read().decode()
+            return e.code, e.read().decode(errors="replace")
         except Exception:
             return e.code, ""
 
